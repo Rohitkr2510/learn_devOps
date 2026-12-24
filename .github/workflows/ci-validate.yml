@@ -1,0 +1,112 @@
+name: CI Validate
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+  schedule:
+    # Weekly Monday 06:00 UTC link & freshness health check
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-skills-and-scripts:
+    name: Validate Skills & Python Helpers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Validate Agent Skills (agentskills.io + safety checks)
+        run: python3 scripts/validate_skills.py
+
+      - name: Syntax-check Python helper scripts
+        run: python3 -m py_compile scripts/*.py
+
+  lint-markdown:
+    name: Lint Markdown Docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run markdownlint-cli2
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          globs: |
+            **/*.md
+            !.git/**
+          config: .markdownlint.json
+
+  check-links:
+    name: Check Internal & External Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run lychee link checker
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --accept 200..=299,403,429
+            --exclude "github\\.com/Rohitkr2510/learn_devOps"
+            --exclude "codespaces\\.new/Rohitkr2510/learn_devOps"
+            .
+          fail: true
+
+  secret-scan:
+    name: Gitleaks Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
+  lint-shell-and-docker:
+    name: ShellCheck & Hadolint (when files exist)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check for shell scripts and Dockerfiles
+        id: detect
+        run: |
+          sh_count=$(git ls-files '*.sh' | wc -l | tr -d ' ')
+          df_count=$(git ls-files '*Dockerfile*' | wc -l | tr -d ' ')
+          echo "has_sh=$([[ ${sh_count} -gt 0 ]] && echo true || echo false)" >> "${GITHUB_OUTPUT}"
+          echo "has_df=$([[ ${df_count} -gt 0 ]] && echo true || echo false)" >> "${GITHUB_OUTPUT}"
+
+      - name: Run ShellCheck
+        if: steps.detect.outputs.has_sh == 'true'
+        uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38 # 2.0.0
+        with:
+          severity: warning
+
+      - name: Run Hadolint
+        if: steps.detect.outputs.has_df == 'true'
+        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        with:
+          recursive: true

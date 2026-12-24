@@ -1,0 +1,47 @@
+# GLOSSARY.md
+
+Every DevOps term and acronym used in this repo, explained in **one plain sentence**. Add any new acronym here the first time you use it in a module.
+
+- **API (Application Programming Interface):** A structured menu of URLs that programs use to ask another program for data or actions.
+- **Artifact:** A built output produced by a pipeline (like a container image, ZIP archive, or compiled binary).
+- **CI (Continuous Integration):** Automatically running tests and checks every time code is pushed or a pull request is opened.
+- **CD (Continuous Delivery / Deployment):** Automatically packaging and shipping tested software to an environment.
+- **CLI (Command-Line Interface):** Typing text commands in a terminal instead of clicking buttons in a graphical window.
+- **Codespaces:** A ready-to-use coding computer running inside your web browser, hosted by GitHub.
+- **Container:** A lightweight, portable box holding an app and everything it needs to run the same way on any machine.
+- **Cron:** A built-in timer that runs a script or workflow automatically on a schedule (for example, every Sunday at midnight).
+- **CVE (Common Vulnerabilities and Exposures):** A public catalog ID number for a known security bug in software.
+- **DevOps:** The practices and automation that help developers and operations work together to ship reliable software fast.
+- **DevSecOps:** Building security checks directly into every step of coding, testing, and deployment instead of waiting until the end.
+- **DNS (Domain Name System):** The internet's phonebook that translates a human name like `github.com` into a numeric IP address.
+- **Docker:** The most popular tool for building, sharing, and running containers.
+- **Dockerfile:** A short recipe file listing the steps to build a container image.
+- **FastAPI:** A beginner-friendly Python framework for building clean web APIs with automatic documentation.
+- **Git:** A tool that tracks every change made to files in a project, like an unlimited undo history with branches.
+- **GitHub Actions:** GitHub's built-in automation runner that executes YAML workflow recipes when events happen in a repo.
+- **GitOps:** Managing live infrastructure and Kubernetes apps strictly through Git commits so Git is always the single source of truth.
+- **Helm:** A package manager for Kubernetes that bundles related YAML files into one reusable, customizable chart.
+- **HTTP:** The request-and-response language web browsers and APIs use to talk over a network.
+- **IaC (Infrastructure as Code):** Defining servers, networks, and cloud resources in text files instead of clicking around in web consoles.
+- **IAM (Identity and Access Management):** Rules controlling *who* (or *what service*) is allowed to do *which* action.
+- **Image (Container Image):** A read-only snapshot built from a Dockerfile that you can launch into one or more running containers.
+- **Ingress:** A Kubernetes traffic cop that routes external web requests to the right internal service.
+- **JSON / YAML:** Human-readable text formats used to store settings, API payloads, and configuration files.
+- **Kind (Kubernetes in Docker):** A free tool that runs a real local Kubernetes cluster inside Docker containers on your laptop.
+- **Kubernetes (K8s):** A system that automatically runs, scales, restarts, and connects containers across one or many machines.
+- **Lint / Linter:** An automated checker that spots formatting mistakes, typos, or bad habits in code and config files before you run them.
+- **LocalStack:** A free local emulator that mimics AWS services inside Docker so you can practice cloud skills for \$0.
+- **Log:** A timestamped diary of messages an app or server prints while running.
+- **Metric:** A number measured over time (like CPU usage, error count, or request speed).
+- **Observability:** Combining logs, metrics, and traces so you can figure out *why* a system broke without guessing.
+- **PR (Pull Request):** A polite proposal to merge changes from one Git branch into another after review and automated checks.
+- **RBAC (Role-Based Access Control):** Granting permissions to roles (like "viewer" or "deployer") rather than individual people.
+- **Reverse Proxy:** A front-door server (like Nginx) that receives incoming traffic and safely forwards it to backend apps.
+- **SBOM (Software Bill of Materials):** An ingredient list showing every library and package inside a built app or container image.
+- **Secret:** Sensitive data (passwords, API keys, tokens) that must **never** be committed to Git.
+- **SLO (Service Level Objective):** A clear reliability target, such as "99.9% of requests succeed each month."
+- **SRE (Site Reliability Engineering):** Applying software engineering and automation to keep systems reliable, measurable, and calm during outages.
+- **Terraform:** A popular IaC tool that creates, updates, and destroys infrastructure cleanly from declarative files.
+- **TLS (Transport Layer Security):** The encryption (the padlock in HTTPS) that keeps web traffic private in transit.
+- **VPC (Virtual Private Cloud):** Your own isolated private network inside a cloud provider (or emulated locally).
+- **WSL2 (Windows Subsystem for Linux):** A real Linux terminal built into Windows so Windows users can run native DevOps commands.

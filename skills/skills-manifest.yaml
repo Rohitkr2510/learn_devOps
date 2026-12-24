@@ -1,0 +1,75 @@
+# Pinned external Agent Skills & frameworks referenced by learn_devOps.
+# Policy: LINK + PIN + REVIEW. Do NOT blindly copy third-party scripts into this repo.
+#
+# Verified SHA snapshot date: 2026-12-24 (via `git ls-remote`)
+
+schema_version: 1
+policy: "reference-only-no-unvetted-vendoring"
+
+custom_skills:
+  - name: "devops-lesson-author"
+    path: "skills/devops-lesson-author/SKILL.md"
+    status: "active"
+  - name: "devops-tutor"
+    path: "skills/devops-tutor/SKILL.md"
+    status: "active"
+  - name: "beginner-readability-audit"
+    path: "skills/beginner-readability-audit/SKILL.md"
+    status: "active"
+  - name: "lab-verifier"
+    path: "skills/lab-verifier/SKILL.md"
+    status: "active"
+  - name: "repo-freshness-reviewer"
+    path: "skills/repo-freshness-reviewer/SKILL.md"
+    status: "active"
+
+external_references:
+  - name: "superpowers"
+    repo: "https://github.com/obra/superpowers"
+    pinned_head_sha: "522986dabe61efd8bee711a6ffe30df679cf6195"
+    tier: "tier-1-methodology"
+    category: "workflow-tdd-debugging"
+    mode: "reference-install-guide"
+    license_check: "verify-upstream-before-vendoring"
+    security_review: "link-only"
+
+  - name: "arjunprabhulal-devops-skills"
+    repo: "https://github.com/arjunprabhulal/devops-skills"
+    pinned_head_sha: "0c89b7ed911082d77b0674759fc3a7ac3814c354"
+    tier: "tier-2-devops"
+    category: "cicd-containers-k8s-iac-gitops-sre"
+    mode: "reference-only"
+    license_check: "verify-upstream-before-vendoring"
+    security_review: "link-only"
+
+  - name: "notharshhaa-devops-skills"
+    repo: "https://github.com/NotHarshhaa/devops-skills"
+    pinned_head_sha: "3605f9452e331d984a2a119e5a00763ecdff23e5"
+    tier: "tier-2-devops"
+    category: "read-only-infra-review"
+    mode: "reference-only"
+    license_check: "verify-upstream-before-vendoring"
+    security_review: "link-only"
+
+  - name: "anthropics-skills"
+    repo: "https://github.com/anthropics/skills"
+    pinned_head_sha: "719bc4d770751e89b8937629f83a2f87bcdef070"
+    tier: "tier-2-standard"
+    category: "official-agent-skills-examples"
+    mode: "reference-only"
+    license_check: "verify-upstream-before-vendoring"
+    security_review: "link-only"
+
+awesome_directories:
+  - name: "ComposioHQ/awesome-claude-skills"
+    repo: "https://github.com/ComposioHQ/awesome-claude-skills"
+    pinned_head_sha: "be2a406907dbc61b73e6827ded415c96139d13a2"
+  - name: "heilcheng/awesome-agent-skills"
+    repo: "https://github.com/heilcheng/awesome-agent-skills"
+    pinned_head_sha: "e6ecd764ae5593bc2595330f0226dcf7dadf1a4c"
+  - name: "VoltAgent/claude-code-skills"
+    repo: "https://github.com/VoltAgent/claude-code-skills"
+    pinned_head_sha: "ce4763dc3ae92b1b6d1afb95ac8fc3d3fcdabdad"
+  - name: "skillcreatorai/Awesome-Agent-Skills"
+    repo: "https://github.com/skillcreatorai/Awesome-Agent-Skills"
+    pinned_head_sha: "5875bf1b30d4d14ee776d1686ec3a9c02e1be971"

@@ -1,0 +1,31 @@
+name: "Lab Bug / Broken Command"
+description: "Report a command, verify.sh, or cleanup.sh that did not work"
+title: "[Lab Bug]: "
+labels: ["bug", "lab"]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module path
+      placeholder: "e.g., modules/04-docker-and-containers"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Environment
+      options:
+        - GitHub Codespaces
+        - Windows (WSL2)
+        - Windows (PowerShell)
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Command you ran & exact error output
+      description: Please remove any personal paths or secrets before pasting!
+    validations:
+      required: true
