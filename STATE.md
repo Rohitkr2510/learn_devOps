@@ -9,7 +9,7 @@
 ## What Exists Now
 
 - Initial commit `35557e1` pushed to `main` on `https://github.com/Rohitkr2510/learn_devOps`
-- Free CodeRabbit GitHub App installed (verifying via first PR)
+- Free CodeRabbit GitHub App installed (manual **Trigger review** checkbox until the repo reaches 10 stars); **ChatGPT Codex Connector** is also active on PRs
 - Secret Push Protection, Dependency graph, Dependabot alerts, and Copilot Autofix enabled
 - Complete root governance, onboarding (`00-start-here/`), GSD tracking (`PROJECT.md`, `ROADMAP.md`, `STATE.md`), and `GLOSSARY.md`
 - `.devcontainer/devcontainer.json` for zero-install GitHub Codespaces labs
