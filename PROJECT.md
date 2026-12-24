@@ -19,6 +19,7 @@ Make `learn_devOps` the easiest, safest, most practical **zero-to-advanced DevOp
 ## Target Learner
 
 Someone who:
+
 - Has **never** used Docker, Kubernetes, Terraform, CI/CD, or Linux admin commands.
 - May be on Windows (WSL2), macOS, Linux, or using only a browser (GitHub Codespaces).
 - Needs every acronym explained the first time it appears, every command copy-pasteable, and every expected output shown.

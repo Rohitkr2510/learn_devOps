@@ -10,10 +10,12 @@ Every module must let a beginner run `bash verify.sh` for instant pass/fail feed
 ## Rules for `verify.sh`
 
 1. Start with:
+
    ```bash
    #!/usr/bin/env bash
    set -euo pipefail
    ```
+
 2. Print friendly, clear checks (`[PASS]` / `[FAIL]` + one-line hint telling the learner *what* to fix when a check fails).
 3. Exit `0` only if every check passes; exit non-zero on failure.
 4. Never require internet payments, cloud credentials, or root privileges unless explicitly justified.
@@ -29,6 +31,7 @@ Every module must let a beginner run `bash verify.sh` for instant pass/fail feed
 ## Verification Step
 
 Before finishing, run:
+
 - `bash -n verify.sh && bash -n cleanup.sh`
 - `shellcheck verify.sh cleanup.sh` (if installed)
 - Execute `verify.sh` against `solution/` (expect pass) and clean state (expect friendly fail), then run `cleanup.sh`.
