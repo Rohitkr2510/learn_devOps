@@ -5,6 +5,7 @@
 **Never commit real secrets** (API keys, cloud access keys, passwords, SSH private keys, `.env` files, or tokens) to this repository or your public fork.
 
 If you accidentally push a secret:
+
 1. **Revoke/rotate it immediately** in the provider's dashboard (deleting the commit alone is not enough — Git remembers history).
 2. Clean it from history if needed (`git filter-repo`), then notify the maintainer if it touched this repo.
 

@@ -46,10 +46,12 @@ Enforces brainstorming → spec → planning → TDD → systematic debugging �
 
 - **Repo:** <https://github.com/obra/superpowers>
 - **Claude Code (from repo README):**
+
   ```text
   /plugin marketplace add obra/superpowers-marketplace
   /plugin install superpowers@superpowers
   ```
+
 - Even without installing the plugin, `AGENTS.md` already adopts Superpowers' core discipline for everyone in this repo.
 
 ### 2. GSD — Get Shit Done (Context-Engineering Workflow)

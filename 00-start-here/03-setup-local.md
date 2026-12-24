@@ -13,23 +13,29 @@ You only need **Git** and **Python 3.12+** to start Modules 01–03. Add Docker 
 DevOps runs on Linux. **WSL2** (Windows Subsystem for Linux) gives you a real Linux terminal right inside Windows.
 
 1. Open **PowerShell as Administrator** and run:
+
    ```powershell
    wsl --install
    ```
+
 2. Restart your computer when prompted and finish creating your Ubuntu username/password.
 3. Open **Ubuntu** from the Start Menu and install starter tools:
+
    ```bash
    sudo apt update && sudo apt install -y git python3 python3-venv python3-pip curl jq shellcheck
    ```
+
 4. For Module 04+, install **Docker Desktop for Windows** and turn on **Settings → Resources → WSL Integration** for your Ubuntu distro.
 
 ### macOS
 
 1. Install [Homebrew](https://brew.sh) if you do not have it.
 2. Install starter tools:
+
    ```bash
    brew install git python@3.12 curl jq shellcheck
    ```
+
 3. For Module 04+, install **Docker Desktop** (or **Colima** for a lightweight CLI-only option): `brew install --cask docker`.
 
 ### Linux (Ubuntu / Debian)

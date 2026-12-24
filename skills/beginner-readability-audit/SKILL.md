@@ -26,6 +26,7 @@ Read the target Markdown file pretending you **learned what a terminal is yester
 ## Output Format
 
 Group findings by severity:
+
 - **Must Fix (blocks a beginner)**
 - **Should Fix (reduces friction)**
 - **Nice Polish**

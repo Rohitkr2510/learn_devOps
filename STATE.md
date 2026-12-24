@@ -8,7 +8,9 @@
 
 ## What Exists Now
 
-- Local Git repository initialized on `main` pointing to `https://github.com/Rohitkr2510/learn_devOps.git`
+- Initial commit `35557e1` pushed to `main` on `https://github.com/Rohitkr2510/learn_devOps`
+- Free CodeRabbit GitHub App installed (verifying via first PR)
+- Secret Push Protection, Dependency graph, Dependabot alerts, and Copilot Autofix enabled
 - Complete root governance, onboarding (`00-start-here/`), GSD tracking (`PROJECT.md`, `ROADMAP.md`, `STATE.md`), and `GLOSSARY.md`
 - `.devcontainer/devcontainer.json` for zero-install GitHub Codespaces labs
 - `.coderabbit.yaml` configured for free open-source beginner-friendly PR reviews
@@ -18,8 +20,8 @@
 
 ## Immediate Next Actions
 
-1. **You (5 min):** Set `git config user.name` and `git config user.email`, commit, and push `main` to GitHub.
-2. **You (5 min on GitHub):** Install the free CodeRabbit GitHub App on `learn_devOps`, enable Secret Scanning + Push Protection, and turn on Branch Protection on `main`.
+1. **Merge PR `fix/ci-markdownlint-and-state`** once `CI Validate` is green and verify CodeRabbit posts its PR review.
+2. **You (2 min on GitHub):** Turn on Private Vulnerability Reporting, Malware Alerts, Dependabot security updates, CodeQL Default setup, and the `protect-main` branch ruleset. Check the Dependabot `devcontainers` update log (`network/updates/1821725041`) so we can fix that config too.
 3. **Together (`devops-tutor` mode):** Start **Phase 3** by building the tiny Python/FastAPI app in `app/` step by step!
 
 ## Deferred Until Phase 4
@@ -29,5 +31,5 @@
 
 ## Blockers
 
-- Local `git config user.name` / `user.email` are not yet set (needed before creating the first commit).
-- GitHub CLI (`gh`) is not installed locally (GitHub-side settings can be configured in the web UI, or after installing `gh`).
+- GitHub CLI (`gh`) is not installed locally (PR creation and GitHub-side settings use the web UI until `gh` is installed).
+- Dependabot `devcontainers` updater log requires repo write access to inspect why the first run errored (`https://github.com/Rohitkr2510/learn_devOps/network/updates/1821725041`).

@@ -3,14 +3,16 @@
 Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 
 ## Phase 0 — Git & GitHub Bootstrap
+
 - [x] Confirm target remote (`https://github.com/Rohitkr2510/learn_devOps.git`) is reachable and empty
 - [x] Initialize local Git repo on branch `main` with `origin`
-- [ ] Set local `git config user.name` and `user.email`
-- [ ] Push initial commit to GitHub
+- [x] Set local `git config user.name` and `user.email`
+- [x] Push initial commit to GitHub (`35557e1`)
 - [ ] Enable GitHub Secret Scanning, Push Protection, Dependabot alerts, and Branch Protection on `main`
-- [ ] Install free CodeRabbit GitHub App on `learn_devOps`
+- [x] Install free CodeRabbit GitHub App on `learn_devOps` *(pending live PR verification)*
 
 ## Phase 1 — Repo Foundation & Zero-Install Onboarding
+
 - [x] Root governance & GSD docs (`README.md`, `PROJECT.md`, `ROADMAP.md`, `STATE.md`, `GLOSSARY.md`, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`)
 - [x] Tool configs (`.gitignore`, `.editorconfig`, `.gitattributes`, `.markdownlint.json`, `.gitleaks.toml`, `.coderabbit.yaml`)
 - [x] GitHub templates & Copilot pointer (`.github/copilot-instructions.md`, Issue templates, PR template)
@@ -19,12 +21,14 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 - [x] Deterministic CI workflow (`.github/workflows/ci-validate.yml`) + Dependabot (`.github/dependabot.yml`)
 
 ## Phase 2 — Curated Skills Library & Tooling
+
 - [x] Custom repo skills (`devops-lesson-author`, `devops-tutor`, `beginner-readability-audit`, `lab-verifier`, `repo-freshness-reviewer`)
 - [x] Skills hub (`skills/README.md`, `skills/skills-manifest.yaml`, `skills/AWESOME-INDEX.md`)
 - [x] Pure-stdlib Python helpers (`scripts/validate_skills.py`, `scripts/new_module.py`)
 - [x] Wire `validate_skills.py` into `ci-validate.yml`
 
 ## Phase 3 — Sample FastAPI App + Beginner Track (`v0.1.0-beginner`)
+
 - [ ] Build tiny Python/FastAPI Task & Notes app in `app/` with pytest tests *(hands-on in `devops-tutor` mode)*
 - [ ] Module 01: Linux & Shell
 - [ ] Module 02: Git & GitHub
@@ -34,12 +38,14 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 - [ ] Tag `v0.1.0-beginner`
 
 ## Phase 4 — Scheduled AI Review & Smoke-Test Loop
+
 - [ ] Add `GEMINI_API_KEY` secret in GitHub repo settings
 - [ ] Add `.github/workflows/ai-content-reviewer.yml` (`google-github-actions/run-gemini-cli`, weekly cron + manual trigger, 1-2 modules per run, PR/Issue only)
 - [ ] Add `.github/workflows/lab-smoke-test.yml` to run safe `verify.sh` checks on Ubuntu runners
 - [ ] Run one manual dry-run and confirm CodeRabbit reviews the agent's PR cleanly
 
 ## Phase 5 — Intermediate Track (`v0.2.0-intermediate`)
+
 - [ ] Module 05: CI/CD with GitHub Actions & GHCR
 - [ ] Module 06: Infrastructure as Code with Terraform + LocalStack
 - [ ] Module 07: Cloud Fundamentals (\$0 emulated IAM, VPC, storage, secrets)
@@ -47,6 +53,7 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 - [ ] Tag `v0.2.0-intermediate`
 
 ## Phase 6 — Advanced & Capstone Track (`v1.0.0`)
+
 - [ ] Module 09: Helm & GitOps (Argo CD on Kind)
 - [ ] Module 10: Observability & SRE (Prometheus, Grafana, Loki, OpenTelemetry)
 - [ ] Module 11: DevSecOps & Supply-Chain Security (Gitleaks, Trivy, Syft/Cosign)
@@ -55,6 +62,7 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 - [ ] Tag `v1.0.0`
 
 ## Phase 7 — Public Launch & Community
+
 - [ ] Optional: GitHub Pages docs site (MkDocs Material)
 - [ ] Seed 5 `good first issue` tickets
 - [ ] Add live CI / CodeRabbit badges to `README.md`
