@@ -32,4 +32,4 @@
 ## Blockers
 
 - GitHub CLI (`gh`) is not installed locally (PR creation and GitHub-side settings use the web UI until `gh` is installed).
-- Dependabot `devcontainers` updater log requires repo write access to inspect why the first run errored (`https://github.com/Rohitkr2510/learn_devOps/network/updates/1821725041`).
+- Dependabot `devcontainers` failed on `ghcr.io/devcontainers/features/docker-in-docker:2` (`unknown_error`); upgraded to `:4` (`4.1.4` latest) on `fix/ci-markdownlint-and-state` — re-verify Dependabot after merging to `main`.
