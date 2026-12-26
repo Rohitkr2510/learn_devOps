@@ -96,3 +96,13 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **WSL** — Windows Subsystem for Linux runs a Linux environment on Windows.
 - **GET** — A web request method for reading a resource.
 - **POST** — A web request method for submitting data.
+
+## Delivery and automation terms
+
+- **Continuous integration (CI)** checks a change before it joins a shared project.
+- **Continuous delivery (CD)** keeps a tested application ready for release.
+- **Rollback** restores an earlier working release.
+- **Inventory** lists the machines to configure.
+- **Idempotence** means repeating the same successful operation leaves the result unchanged.
+- **OpenTofu** compares declared infrastructure with managed state and applies a plan.
+- **Ansible** uses task lists called playbooks to configure machines.

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why avoid rebuilding after the tests pass?",
+    "choices": [
+      "Dependencies could change between builds",
+      "Tags increase processor speed",
+      "Every build clears the database"
+    ],
+    "answer": 0,
+    "hint": "The corrected image returns 201 and the saved row. Both tags must point to the same image identifier.",
+    "explanation": "Check the status and read the task back. Compare image identifiers after promotion to prove which bytes were tested."
+  }
+]

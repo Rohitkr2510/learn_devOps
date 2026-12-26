@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "A task creation request returns 200 instead of the promised 201. How should the pipeline react?",
+    "choices": [
+      "Repair the contract and retest before promotion",
+      "Publish before running tests",
+      "Accept any successful response"
+    ],
+    "answer": 0,
+    "hint": "The client expects 201 for a newly created record. A healthy process can still break that promise.",
+    "explanation": "The corrected image returns 201 and the saved row. Both tags must point to the same image identifier. Check the status and read the task back. Compare image identifiers after promotion to prove which bytes were tested."
+  }
+]

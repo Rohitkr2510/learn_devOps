@@ -48,6 +48,38 @@ class RunnerTests(unittest.TestCase):
                     self.cli("lab", "stop", key)
                 self.assertFalse(self.root.exists())
 
+    @unittest.skipUnless(os.getenv("TEST_DELIVERY") == "1", "run ./devops prepare-delivery first")
+    def test_delivery(self):
+        for key, solution, evidence in [
+            ("M16", "2", "Blocked the broken candidate"),
+            ("M17", "3", "After recovery 200"),
+            ("M18", "1", "Final plan exit 0"),
+            ("M19", "2", "changed=0"),
+        ]:
+            with self.subTest(module=key):
+                self.cli("lab", "start", key)
+                try:
+                    wrong = str(int(solution) % 3 + 1)
+                    self.assertIn("[RETRY]", self.cli("lab", "verify", key, "--choice", wrong, code=1))
+                    result = self.cli("lab", "verify", key, "--choice", solution)
+                    self.assertIn(evidence, result)
+                    self.assertIn("[PASS] Verified " + key, result)
+                finally:
+                    self.cli("lab", "stop", key)
+                self.assertFalse(self.root.exists())
+
+    @unittest.skipUnless(os.getenv("TEST_DELIVERY") == "1", "run ./devops prepare-delivery first")
+    def test_release_handoff(self):
+        result = subprocess.run([sys.executable, "../../scripts/beginner.py", "--release"],
+                                cwd=runner.ROOT / "modules/M19-ansible", env=self.env, text=True,
+                                timeout=360, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        promoted = next(line.split()[1] for line in result.stdout.splitlines() if line.startswith("Promoted "))
+        self.assertIn("Deploying " + promoted, result.stdout)
+        self.assertIn("Inventory ['web1', 'web2'] Final plan exit 0", result.stdout)
+        self.assertEqual(result.stdout.count("changed=0"), 2)
+        self.assertIn("[PASS] Delivery rehearsal", result.stdout)
+
     def test_catalog_and_bad_inputs(self):
         listing = self.cli("modules")
         for key in ("01", "02", "03", "04"):

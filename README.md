@@ -29,6 +29,12 @@ Open `http://127.0.0.1:8765` when the terminal prints that address. Read the les
 
 The beginner path leads to a [task notebook](modules/M15-compose/README.md) served by Nginx, FastAPI and PostgreSQL. Choose **Original labs** for the earlier lessons and the Docker workshop. Each published module has an animated simulation and three quiz levels with hints, explanations and unlimited retries. The [Docker workshop](modules/04-docker-and-containers/workshop.md) adds three live exercises, five simulated incidents and an independent practical exam. Run `./devops prepare-offline` while connected to cache Docker images. Look for `[PASS] Offline images ready`.
 
+## Deliver the application
+
+Choose **Delivery and automation** after M15. [M16](modules/M16-integration/README.md) tests a candidate image and [M17](modules/M17-rollback/README.md) restores a working release. [M18](modules/M18-opentofu/README.md) creates the inventory used by [M19](modules/M19-ansible/README.md) in the combined rehearsal. All work runs locally in Docker. No cloud credentials are needed.
+
+From the repository root in Bash, run `./devops prepare-delivery` once while connected. Expect `[PASS] Delivery tools ready`. On Windows use Ubuntu in Windows Subsystem for Linux (WSL). Follow the [runner guide](00-start-here/06-local-runner.md) for the full rehearsal.
+
 ## Try the local lab runner
 
 In Bash from the repository root, use Python 3.12 or newer. On Windows, run these commands in Ubuntu under Windows Subsystem for Linux 2 (WSL2).

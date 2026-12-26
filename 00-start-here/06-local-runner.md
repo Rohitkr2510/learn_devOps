@@ -98,3 +98,17 @@ TEST_DOCKER=1 python -m unittest discover -s tests -v
 ```
 
 The first run skips the Docker checks. Before the second, run `./devops prepare-offline` with Docker running. Expect `[PASS] Offline images ready`. The full suite should report 15 passing tests. It includes two concurrent sessions, a deliberate startup timeout and recovery from a broken Compose file.
+
+## Rehearse a release locally
+
+Use Bash from the repository root on Linux or macOS. On Windows use Ubuntu in Windows Subsystem for Linux. Start Docker with Compose 2.23.1 or newer. Run `./devops prepare-delivery` with internet access. Look for `[PASS] Delivery tools ready`. This caches OpenTofu, Ansible, PostgreSQL and the practice application. Run it again after a base application update or if Docker removes the cached images.
+
+For independent practice use `./devops lab start M16` and read the three choices. Run `./devops lab verify M16 --choice N` with your chosen number in place of N. Look for `[PASS] Verified M16` or a retry hint. Run `./devops lab stop M16` to remove that session. Repeat for M17, M18 and M19.
+
+To see the complete handoff in one temporary project, run the following from the repository root.
+
+```bash
+(cd modules/M19-ansible && python3 ../../scripts/beginner.py --release)
+```
+
+Expect matching image identifiers on the Promoted and Deploying lines. The recovered task must match the saved record. A second OpenTofu plan exits with 0. Both Ansible hosts report `changed=0` on their second run. Look for `[PASS] Delivery rehearsal`. The isolated database, images built for the exercise, containers and local state are removed when the drill finishes normally. Prepared tool images stay cached. This demonstration leaves dashboard progress unchanged.

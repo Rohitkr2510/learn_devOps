@@ -4,7 +4,7 @@
 
 Development and operations (DevOps) teams build, release and maintain software together. Follow one task from a laptop to a simulated production outage. Start at M00 with no prior experience. Each row builds on the previous row. Use the proof column as an independent exercise after the guided lab.
 
-**Planning baseline** — 36 modules across nine levels. M00–M15 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
+**Planning baseline** — 36 modules across nine levels. M00–M19 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
 
 ## Existing work and stable links
 
@@ -71,10 +71,10 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 
 | Key | Topic | Guided lab | Independent proof | Status |
 | --- | --- | --- | --- | --- |
-| M16 | Continuous integration | Build a local automated pipeline | Block a broken change and produce a tested image after repair | Planned |
-| M17 | Continuous delivery | Implement deployment and rollback | Revert a faulty release while preserving a previously saved task | Planned |
-| M18 | OpenTofu / Terraform concepts | Provision reproducible infrastructure | Correct configuration drift and show a second plan proposes no changes | Planned |
-| M19 | Ansible | Configure multiple local Linux machines | Run twice and show zero changes on the second run | Planned |
+| M16 | Continuous integration | Build a local automated pipeline | Block a broken change and produce a tested image after repair | [Practice](modules/M16-integration/README.md) |
+| M17 | Continuous delivery | Implement deployment and rollback | Revert a faulty release while preserving a previously saved task | [Practice](modules/M17-rollback/README.md) |
+| M18 | OpenTofu / Terraform concepts | Provision reproducible infrastructure | Correct configuration drift and show a second plan proposes no changes | [Practice](modules/M18-opentofu/README.md) |
+| M19 | Ansible | Configure multiple local Linux machines | Run twice and show zero changes on the second run | [Practice](modules/M19-ansible/README.md) |
 
 **Level challenge** — A deployment introduces a regression and must be rolled back safely.
 

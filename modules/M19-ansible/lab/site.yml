@@ -1,0 +1,16 @@
+- name: Configure the task service
+  hosts: all
+  gather_facts: false
+  vars:
+    ansible_remote_tmp: /tmp/ansible-work
+  tasks:
+    - name: Keep one release setting
+      ansible.builtin.copy:
+        dest: /tmp/task.conf
+        content: "release=stable\n"
+        mode: "0600"
+      when: strategy_name | default('copy') == 'copy'
+
+    - name: Demonstrate a duplicate setting on repeat
+      ansible.builtin.shell: echo release=stable >> /tmp/task.conf
+      when: strategy_name | default('copy') == 'append'

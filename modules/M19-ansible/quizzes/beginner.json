@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What lists the managed machines?",
+    "choices": [
+      "Inventory",
+      "Image size",
+      "Database row"
+    ],
+    "answer": 0,
+    "hint": "The inventory names web1 and web2. Each container runs locally for its own name.",
+    "explanation": "Ansible runs a playbook, a list of configuration tasks, against machines named in an inventory. Idempotence means repeating a successful run leaves the target unchanged. Here each machine is an isolated Linux container."
+  }
+]

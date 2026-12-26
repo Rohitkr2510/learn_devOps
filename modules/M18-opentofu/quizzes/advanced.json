@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why inspect the inventory as well as the plan?",
+    "choices": [
+      "A zero exit means a syntax error",
+      "A provisioner can write a file outside tracked state",
+      "A plan always changes files"
+    ],
+    "answer": 1,
+    "hint": "Apply the saved repair plan. A fresh plan should exit with 0 and the inventory should contain both names.",
+    "explanation": "The built-in resource tracks its inputs. It cannot observe every manual file edit. The lab checks actual file contents separately."
+  }
+]

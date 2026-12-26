@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which component holds the durable task?",
+    "choices": [
+      "Application process",
+      "Image tag",
+      "PostgreSQL"
+    ],
+    "answer": 2,
+    "hint": "Record the newly created task number and title in PostgreSQL.",
+    "explanation": "Continuous delivery (CD) keeps a tested release ready to deploy. A rollback returns traffic to a known working application version. Database contents have their own lifetime."
+  }
+]

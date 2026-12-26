@@ -1,0 +1,44 @@
+{
+  "id": "M19",
+  "prerequisites": [
+    "M18"
+  ],
+  "services": [
+    "web1",
+    "web2"
+  ],
+  "title": "Repeatable configuration with Ansible",
+  "level": 4,
+  "challenge": "Two hosts need the same release setting. Which approach prevents changes on a second run?",
+  "options": [
+    "Append a setting every time",
+    "Declare the exact contents with the copy module",
+    "Configure only the first host"
+  ],
+  "frames": [
+    [
+      "Target",
+      "ansible-playbook -i inventory",
+      "The inventory names web1 and web2. Each container runs locally for its own name."
+    ],
+    [
+      "Apply",
+      "changed=1",
+      "The copy task creates the missing configuration file on each host."
+    ],
+    [
+      "Repeat",
+      "changed=0",
+      "Compare both files and both run summaries. A skipped host would give incomplete evidence."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 300,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}
