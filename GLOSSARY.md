@@ -6,12 +6,14 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **Artifact:** A built output produced by a pipeline (like a container image, ZIP archive, or compiled binary).
 - **ASGI (Asynchronous Server Gateway Interface):** The standard plug that connects modern Python web frameworks like FastAPI to servers like Uvicorn.
 - **Bash:** The most widely used command-line shell on Linux, macOS, WSL2, and Git Bash for running commands and automation scripts.
+- **Branch:** An isolated copy of your project's Git history where you can safely test changes without breaking `main`.
 - **CI (Continuous Integration):** Automatically running tests and checks every time code is pushed or a pull request is opened.
 - **CD (Continuous Delivery / Deployment):** Automatically packaging and shipping tested software to an environment.
 - **chmod:** A Linux command that changes who is allowed to read, write, or execute (run) a file.
 - **CLI (Command-Line Interface):** Typing text commands in a terminal instead of clicking buttons in a graphical window.
 - **Codespaces:** A ready-to-use coding computer running inside your web browser, hosted by GitHub.
 - **Container:** A lightweight, portable box holding an app and everything it needs to run the same way on any machine.
+- **Conventional Commits:** A simple commit-message format (`feat:`, `fix:`, `docs:`, `chore:`) that makes project history easy to scan and automate.
 - **Cron:** A built-in timer that runs a script or workflow automatically on a schedule (for example, every Sunday at midnight).
 - **CRLF / LF:** Two invisible ways files mark the end of a line — Windows uses CRLF (`\r\n`), while Linux/macOS/Docker use LF (`\n`).
 - **CVE (Common Vulnerabilities and Exposures):** A public catalog ID number for a known security bug in software.
@@ -23,6 +25,8 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **FastAPI:** A beginner-friendly Python framework for building clean web APIs with automatic documentation.
 - **Git:** A tool that tracks every change made to files in a project, like an unlimited undo history with branches.
 - **GitHub Actions:** GitHub's built-in automation runner that executes YAML workflow recipes when events happen in a repo.
+- **git reflog:** Git's local safety log recording recent `HEAD` movements so you can recover commits after accidental resets.
+- **git revert:** A safe undo command that adds a new commit canceling an earlier commit without rewriting shared history.
 - **GitOps:** Managing live infrastructure and Kubernetes apps strictly through Git commits so Git is always the single source of truth.
 - **grep / awk:** Built-in Linux text tools — `grep` searches for matching lines, and `awk` slices lines into columns to count or summarize data.
 - **Helm:** A package manager for Kubernetes that bundles related YAML files into one reusable, customizable chart.
@@ -37,6 +41,7 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **Kubernetes (K8s):** A system that automatically runs, scales, restarts, and connects containers across one or many machines.
 - **Lint / Linter:** An automated checker that spots formatting mistakes, typos, or bad habits in code and config files before you run them.
 - **LocalStack:** A free local emulator that mimics AWS services inside Docker so you can practice cloud skills for \$0.
+- **Merge Conflict:** When two Git branches edit the same lines differently, asking a human to choose which lines (`<<<<<<<`, `=======`, `>>>>>>>`) to keep.
 - **Log:** A timestamped diary of messages an app or server prints while running.
 - **Metric:** A number measured over time (like CPU usage, error count, or request speed).
 - **Observability:** Combining logs, metrics, and traces so you can figure out *why* a system broke without guessing.

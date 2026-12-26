@@ -4,20 +4,20 @@
 
 ## Current Phase
 
-**Phase 3 In Progress (branch `feat/module-01-linux-shell`) — Module 01 & concurrency fix verified, ready for PR #3**
+**Phase 3 In Progress (branch `feat/module-02-git-github`) — Module 02 verified, ready for PR #4**
 
 ## What Exists Now
 
 - Initial commit `35557e1` pushed to `main` on `https://github.com/Rohitkr2510/learn_devOps`
 - PR #1 (`2edff1a`) merged: fixed all 32 `markdownlint` errors, bumped `docker-in-docker` to `:4`, and fixed `.coderabbit.yaml` (`profile: "chill"` + schema header)
 - PR #2 merged: FastAPI Task API (`app/`), `pytest` suite, full beginner docs, and `test-sample-app` CI job (6/6 checks passed!)
-- Concurrency race-condition fix in `app/main.py` (`threading.Lock()`) + regression test verified locally: `6 passed, 1 warning in 0.51s`
-- Module 01 (`modules/01-linux-and-shell/`) verified locally: `analyze_logs.sh`, `backup_app.sh`, `verify.sh` passed, and `cleanup.sh` verified idempotent across 2 consecutive runs (2026-12-26)
+- PR #3 (`a3f7ecd`) merged: Module 01 (`modules/01-linux-and-shell/`), `threading.Lock()` concurrency fix + regression test (`6 passed`), ShellCheck `SC2337` + Codex `head`/`SIGPIPE` fixes — ALL 6/6 CI checks green including first live ShellCheck run!
+- Module 02 (`modules/02-git-and-github/`) verified locally: `git_practice.sh` conflict + revert graph, `verify.sh` 10/10 `[PASS]`, and `cleanup.sh` idempotent across 2 runs (2026-12-26)
 
 ## Immediate Next Actions
 
-1. **You (2 min):** Commit and push `feat/module-01-linux-shell`, open PR #3 (watch **ShellCheck** run for the first time in CI + all 6 checks!), and merge to `main`.
-2. **Next:** Start **Module 02: Git & GitHub** (`modules/02-git-and-github/`).
+1. **You (2 min):** Commit and push `feat/module-02-git-github`, open PR #4, verify all 6 CI checks pass green, and merge to `main`.
+2. **Next:** Start **Module 03: Networking & HTTP** (`modules/03-networking-and-web/`).
 
 ## Deferred Until Phase 4
 
