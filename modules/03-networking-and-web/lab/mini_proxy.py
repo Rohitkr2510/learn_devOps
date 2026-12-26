@@ -96,11 +96,12 @@ def make_handler(upstream_base: str) -> type[BaseHTTPRequestHandler]:
             for key, value in resp_headers:
                 if key.lower() not in HOP_BY_HOP_HEADERS:
                     self.send_header(key, value)
-            self.send_header("Content-Length", str(len(resp_body)))
+            if status not in {204, 304} and not (100 <= status < 200):
+                self.send_header("Content-Length", str(len(resp_body)))
             self.send_header("X-Forwarded-By", "learn-devops-proxy")
             self.send_header("X-Proxy-Latency-Ms", f"{elapsed:.1f}")
             self.end_headers()
-            if resp_body:
+            if status not in {204, 304} and resp_body:
                 self.wfile.write(resp_body)
 
         def do_GET(self) -> None:  # noqa: N802

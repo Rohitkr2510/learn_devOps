@@ -259,7 +259,7 @@ X-Proxy-Latency-Ms: 2.1
     <!-- Slide 9: Verify & Next -->
     <section class="slide" data-title="Verify &amp; Next">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
-        <h2>Module 03 Verification (10 Checks)</h2>
+        <h2>Module 03 Verification (11 Checks)</h2>
         <button class="btn primary" id="runChecksBtn">&#9654; Replay verify.sh</button>
       </div>
       <div class="grid-2" id="checksGrid"></div>
@@ -390,7 +390,7 @@ X-Proxy-Latency-Ms: 2.1
       'inspect_http.sh syntax valid', 'mini_proxy.py syntax valid',
       'nginx.conf has proxy_pass + 403', 'FastAPI up on :18000/health',
       'Proxy up on :18080/health', '200 OK + X-Forwarded-By header',
-      'POST /tasks returns 201', '/secret?bypass=1 returns 403',
+      'POST /tasks returns 201', 'DELETE /tasks/1 returns 204 (no Content-Length)', '/secret?bypass=1 returns 403',
       '/nope returns 404', 'Backend down returns 502'
     ];
     const grid = document.getElementById('checksGrid');

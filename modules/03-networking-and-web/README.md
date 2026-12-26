@@ -11,7 +11,7 @@ Think of a restaurant host standing at the **front door**. Customers never walk 
 A real working front door in front of our FastAPI app — for **$0 with zero extra installs**:
 
 1. **`lab/mini_proxy.py`** — a tiny Python stdlib reverse proxy on `127.0.0.1:8080` that forwards requests to FastAPI (`127.0.0.1:8000`), stamps `X-Forwarded-By: learn-devops-proxy` and `X-Proxy-Latency-Ms`, blocks `/secret` with `403 Forbidden`, and returns **`502 Bad Gateway`** if FastAPI goes down!
-2. **`lab/nginx.conf`** — the exact real-world Nginx equivalent (we will run it inside Docker Compose in Module 04!).
+2. **`lab/nginx.conf`** — the equivalent host-mode Nginx config *(note: in Module 04 Docker Compose, `127.0.0.1` means the Nginx container itself, so we replace it with the Compose service name `api:8000`)*.
 3. **`lab/inspect_http.sh`** — inspects headers, status codes, and blocked routes with `curl -i`.
 
 ## Prerequisites & Cost
@@ -33,7 +33,7 @@ Browser / curl ──> 127.0.0.1:8080 (Reverse Proxy: mini_proxy.py / Nginx)
 
 ### Step 1: Run Automated Verification First (Easiest!)
 
-`verify.sh` automatically starts FastAPI on temporary port `18000` and the proxy on `18080`, tests all 10 checks (including stopping FastAPI to prove **`502 Bad Gateway`**!), and cleans up both processes automatically:
+`verify.sh` automatically starts FastAPI on temporary port `18000` and the proxy on `18080`, tests all 11 checks (including `DELETE` `204` with no `Content-Length` and stopping FastAPI to prove **`502 Bad Gateway`**!), and cleans up both processes automatically:
 
 ```bash
 cd modules/03-networking-and-web

@@ -126,6 +126,14 @@ else
   fail "proxy POST /tasks did not return 201 Created" "Check POST forwarding in lab/mini_proxy.py"
 fi
 
+DEL_RESP="$(curl -sS -i -X DELETE "${PROXY_URL}/tasks/1" 2>&1 || true)"
+if grep -qF "204 No Content" <<< "${DEL_RESP}" \
+  && ! grep -qiF "Content-Length:" <<< "${DEL_RESP}"; then
+  pass "proxy forwards DELETE /tasks/1 (204) without Content-Length"
+else
+  fail "proxy DELETE /tasks/1 failed or sent Content-Length on 204" "Omit Content-Length for 204 responses in lab/mini_proxy.py"
+fi
+
 SECRET_RESP="$(curl -sS -i "${PROXY_URL}/secret?bypass=1" 2>&1 || true)"
 if grep -qF "403 Forbidden" <<< "${SECRET_RESP}"; then
   pass "proxy blocks /secret?bypass=1 with 403 Forbidden"
