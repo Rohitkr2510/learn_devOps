@@ -1,0 +1,35 @@
+[
+  {
+    "prompt": "Which response indicates successful task creation?",
+    "choices": [
+      "404 Not Found",
+      "201 Created",
+      "502 Bad Gateway"
+    ],
+    "answer": 1,
+    "hint": "Look for a success response that signals a new record.",
+    "explanation": "201 indicates creation of a new resource."
+  },
+  {
+    "prompt": "Why inspect the forwarding header?",
+    "choices": [
+      "To count open files",
+      "To restart Python",
+      "To confirm the request passed through the proxy"
+    ],
+    "answer": 2,
+    "hint": "A proxy can add a stamp.",
+    "explanation": "The lab adds a specific response header that identifies the forwarding path."
+  },
+  {
+    "prompt": "What does a 403 on the private route demonstrate?",
+    "choices": [
+      "The access rule refused the request",
+      "The backend always crashed",
+      "The browser is offline"
+    ],
+    "answer": 0,
+    "hint": "The proxy sent a deliberate response.",
+    "explanation": "403 means the server understood the request and refused it."
+  }
+]

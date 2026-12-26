@@ -1,0 +1,411 @@
+.practice {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.tasklist {
+  display: grid;
+  padding: 14px;
+  gap: 6px;
+}
+.tasklist small {
+  padding: 10px;
+}
+.tasklist button {
+  background: none;
+  color: var(--text);
+  justify-content: start;
+  text-align: left;
+  gap: 12px;
+  padding: 13px 10px;
+}
+.tasklist button[aria-pressed='true'],
+.choice[aria-pressed='true'],
+.timeline [aria-current] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.ordinal,
+.options .choice span {
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--soft);
+}
+.tasklist em {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 5px;
+  font-weight: 450;
+}
+.assess,
+.simulation {
+  padding: clamp(18px, 3vw, 34px);
+  min-width: 0;
+}
+.assess h2 {
+  margin: 12px 0 20px;
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.4;
+}
+.threshold,
+.quizstat {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 520;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.quizstat {
+  margin-top: 12px;
+  color: var(--accent);
+}
+.steps {
+  display: flex;
+  gap: 5px;
+  margin: 18px 0 26px;
+}
+.steps span {
+  height: 5px;
+  flex: 1;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.steps .answered {
+  background: var(--green);
+}
+.steps .current {
+  background: var(--accent);
+}
+.assess fieldset {
+  border: none;
+  padding: 0;
+  margin: 20px 0;
+}
+.assess legend {
+  font-weight: 650;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+.options {
+  display: grid;
+  gap: 10px;
+}
+.choice {
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--line);
+  justify-content: flex-start;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.5;
+}
+.choice:hover:not(:disabled) {
+  filter: none;
+  border-color: var(--accent);
+}
+.choice[aria-pressed='true'] span {
+  background: var(--accent);
+  color: var(--panel);
+}
+.choice svg {
+  margin-left: auto;
+}
+.hintbox {
+  margin: 20px 0;
+}
+.hintbox summary {
+  justify-content: start;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+}
+.hintbox p,
+.assess .note {
+  font-size: 14px;
+  margin: 12px 0 20px;
+}
+.score {
+  font-size: 34px;
+  letter-spacing: -0.05em;
+}
+.feedback,
+.history {
+  border-top: 1px solid var(--line);
+  margin-top: 21px;
+  padding-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+.feedback svg {
+  flex: none;
+  width: 20px;
+}
+.feedback p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.miss {
+  color: #d95948;
+}
+.history {
+  display: grid;
+  gap: 8px;
+}
+.history h3 {
+  display: flex;
+  gap: 8px;
+  font-size: 15px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.history button {
+  justify-content: space-between;
+}
+.evidence {
+  white-space: pre-wrap;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+.workshop {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 22px 0 0;
+  padding: 22px 24px;
+  background: linear-gradient(100deg, var(--panel), var(--tint));
+}
+.workshop p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+.workshop button {
+  margin-left: auto;
+}
+.simstage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 290px;
+  margin: 22px 0;
+  color: #eff6ff;
+  display: grid;
+  place-items: center;
+  padding: 14px 16px 24px;
+  background:
+    radial-gradient(ellipse at 50% 15%, #264e92, transparent 66%),
+    radial-gradient(#ffffff21 1px, transparent 1px) 0 0/20px 20px,
+    #0f1d42;
+}
+.container-art {
+  width: min(100%, 420px);
+  max-height: 230px;
+}
+.crate {
+  transform-origin: 50% 75%;
+  transition:
+    transform 0.65s,
+    opacity 0.55s;
+}
+.state-0 .crate,
+.state-6 .crate {
+  transform: translateY(-55px) scale(0.7);
+  opacity: 0;
+}
+.state-2 .crate,
+.state-4 .crate {
+  transform: translateY(-13px);
+  filter: drop-shadow(0 8px 11px #29c0ff61);
+}
+.state-5 .crate {
+  opacity: 0.55;
+}
+.packets {
+  stroke-dasharray: 9 6;
+  animation: packets 0.9s linear infinite;
+}
+.pulse {
+  animation: blink 1s alternate infinite;
+}
+@keyframes packets {
+  to {
+    stroke-dashoffset: -45;
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0.35;
+  }
+}
+.simstage code {
+  color: #baffee;
+  background: #07132c;
+  border: 1px solid #456a98;
+  border-radius: 7px;
+  padding: 9px 18px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  animation: enter 0.35s ease-out;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.flow,
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+}
+.flow div {
+  display: grid;
+  gap: 8px;
+  background: #193364;
+  color: #afcaff;
+  place-items: center;
+  width: 100px;
+  height: 86px;
+  font-size: 13px;
+  border-radius: 12px;
+  transition: 0.35s;
+  border: 1px solid #6387d2;
+}
+.flow .lit {
+  color: white;
+  background: #334fd3;
+  transform: translateY(-8px);
+  box-shadow: 0 0 26px #84cbff42;
+}
+.timeline button {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--panel);
+  font-size: 13px;
+  flex: 1;
+}
+.simulation p {
+  padding: 25px 0;
+  color: var(--text);
+}
+.simcontrols {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.simcontrols select {
+  padding: 10px;
+}
+.tabs {
+  min-height: 54px;
+  height: auto;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 5px 22px;
+}
+.tabs button {
+  min-height: 44px;
+  height: auto;
+}
+@media (max-width: 900px) {
+  .practice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tasklist {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .tasklist small {
+    width: 100%;
+  }
+  .tasklist button {
+    flex: 1;
+    padding: 9px;
+    min-width: 110px;
+  }
+  .tasklist .ordinal {
+    display: none;
+  }
+  .simstage {
+    padding: 20px 10px;
+    gap: 20px;
+  }
+  .flow div {
+    width: 80px;
+  }
+  .flow {
+    gap: 5px;
+  }
+  .flow > svg {
+    width: 14px;
+  }
+  .workshop button {
+    margin-left: 0;
+  }
+}
+@media (max-width: 600px) {
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .flow > svg {
+    display: none;
+  }
+  .simcontrols .row {
+    gap: 4px;
+  }
+  .simcontrols button {
+    padding: 9px;
+  }
+  .simcontrols select {
+    padding: 8px 4px;
+  }
+  .assess .between,
+  .simulation .between {
+    flex-wrap: wrap;
+  }
+  .options .choice {
+    padding: 12px 9px;
+  }
+  .tabs {
+    gap: 0 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .simulation * {
+    animation: none;
+    transition: none;
+  }
+}
+
+.timeline button[aria-current='step'] {
+  background: var(--accent);
+  color: var(--panel);
+}
+.simstage code {
+  word-break: break-word;
+}
+@media (max-width: 680px) {
+  .workshop button {
+    margin-left: 0;
+  }
+  .workshop h3 small {
+    display: block;
+    margin-top: 6px;
+  }
+}

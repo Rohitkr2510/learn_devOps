@@ -1,0 +1,35 @@
+[
+  {
+    "prompt": "How should you undo a shared bad commit without rewriting history?",
+    "choices": [
+      "Delete the .git directory",
+      "Create a revert commit",
+      "Remove local files manually"
+    ],
+    "answer": 1,
+    "hint": "Keep earlier history intact.",
+    "explanation": "git revert adds a new commit that reverses the selected change."
+  },
+  {
+    "prompt": "A clean status follows a conflict resolution. What still needs checking?",
+    "choices": [
+      "The laptop has a second disk",
+      "The branch name has no vowels",
+      "The final content includes both intended ideas"
+    ],
+    "answer": 2,
+    "hint": "Clean describes recorded changes.",
+    "explanation": "A clean working tree says nothing about whether the merged behavior is correct."
+  },
+  {
+    "prompt": "Why set a practice identity inside the sandbox repository?",
+    "choices": [
+      "Avoid changing the identity used in other projects",
+      "Speed up merge operations",
+      "Disable local commits"
+    ],
+    "answer": 0,
+    "hint": "Think about configuration scope.",
+    "explanation": "Local configuration applies only to that repository."
+  }
+]

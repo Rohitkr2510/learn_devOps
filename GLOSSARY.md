@@ -28,6 +28,7 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **chmod:** A Linux command that changes who is allowed to read, write, or execute (run) a file.
 - **CLI (Command-Line Interface):** Typing text commands in a terminal instead of clicking buttons in a graphical window.
 - **Codespaces:** A ready-to-use coding computer running inside your web browser, hosted by GitHub.
+- **Container lifecycle:** The stages of creating, starting, pausing, stopping and removing a container.
 - **Container:** A lightweight, portable box holding an app and everything it needs to run the same way on any machine.
 - **Conventional Commits:** A simple commit-message format (`feat:`, `fix:`, `docs:`, `chore:`) that makes project history easy to scan and automate.
 - **Cron:** A built-in timer that runs a script or workflow automatically on a schedule (for example, every Sunday at midnight).

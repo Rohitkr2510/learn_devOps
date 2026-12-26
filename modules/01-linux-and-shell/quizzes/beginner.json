@@ -1,0 +1,35 @@
+[
+  {
+    "prompt": "Which command shows the first five lines of a log?",
+    "choices": [
+      "tail -n 5 sample_app.log",
+      "head -n 5 sample_app.log",
+      "pwd"
+    ],
+    "answer": 1,
+    "hint": "Start at the top of the file.",
+    "explanation": "head reads the beginning. The -n option sets the line count."
+  },
+  {
+    "prompt": "What does pwd print?",
+    "choices": [
+      "The current password",
+      "All running processes",
+      "Your current directory"
+    ],
+    "answer": 2,
+    "hint": "Think about the starting point of a relative path.",
+    "explanation": "pwd prints the working directory so you can check where a command will run."
+  },
+  {
+    "prompt": "What is a backup for?",
+    "choices": [
+      "Restoring lost or damaged files",
+      "Starting a server",
+      "Changing the current folder"
+    ],
+    "answer": 0,
+    "hint": "Imagine the source folder disappears.",
+    "explanation": "A backup is a second copy you can use to recover files."
+  }
+]

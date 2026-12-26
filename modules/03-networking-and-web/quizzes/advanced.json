@@ -1,0 +1,35 @@
+[
+  {
+    "prompt": "The proxy is reachable but the backend is stopped. Which status is expected?",
+    "choices": [
+      "201 Created",
+      "200 OK",
+      "502 Bad Gateway"
+    ],
+    "answer": 2,
+    "hint": "The gateway cannot complete its upstream call.",
+    "explanation": "This proxy returns 502 when it cannot reach its backend."
+  },
+  {
+    "prompt": "Why omit Content-Length from a 204 response?",
+    "choices": [
+      "The protocol forbids that header on 204",
+      "A longer response is faster",
+      "The header restarts the proxy"
+    ],
+    "answer": 0,
+    "hint": "204 means No Content.",
+    "explanation": "A 204 response has no body and must omit Content-Length."
+  },
+  {
+    "prompt": "Why test a blocked route with a query string?",
+    "choices": [
+      "Make the app save a task",
+      "Confirm the access rule checks the path consistently",
+      "Change the service port"
+    ],
+    "answer": 1,
+    "hint": "The query and path are different parts of the address.",
+    "explanation": "The same private path must stay blocked even when extra parameters are present."
+  }
+]

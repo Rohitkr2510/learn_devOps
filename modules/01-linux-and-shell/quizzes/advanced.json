@@ -1,0 +1,35 @@
+[
+  {
+    "prompt": "Why quote a shell variable that contains a filename?",
+    "choices": [
+      "Preserve spaces as part of one argument",
+      "Grant write access",
+      "Compress the file"
+    ],
+    "answer": 0,
+    "hint": "Think about a file named app log.txt.",
+    "explanation": "Double quotes prevent shell word splitting and pathname expansion of the value."
+  },
+  {
+    "prompt": "Why check the archive contents after creation?",
+    "choices": [
+      "Listing encrypts the archive",
+      "An archive can exist but omit required files",
+      "Listing starts a restore"
+    ],
+    "answer": 1,
+    "hint": "A nonempty file can still be incomplete.",
+    "explanation": "Listing the archive checks membership. A test restore is even stronger evidence."
+  },
+  {
+    "prompt": "What does pipefail help detect?",
+    "choices": [
+      "An incorrect terminal font",
+      "A missing comment",
+      "An earlier command failing while the last succeeds"
+    ],
+    "answer": 2,
+    "hint": "Consider the status of each stage.",
+    "explanation": "With pipefail a failed pipeline stage can make the overall pipeline fail even when the last command succeeds."
+  }
+]

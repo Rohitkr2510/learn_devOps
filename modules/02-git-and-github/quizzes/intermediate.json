@@ -1,0 +1,35 @@
+[
+  {
+    "prompt": "Two branches edit the same line differently. What may happen?",
+    "choices": [
+      "A merge conflict",
+      "A forced upload",
+      "Automatic deletion of both files"
+    ],
+    "answer": 0,
+    "hint": "Git may need a human choice.",
+    "explanation": "Git pauses a conflicting merge so you can decide the final text."
+  },
+  {
+    "prompt": "After resolving a conflict by editing a file, what marks it resolved?",
+    "choices": [
+      "git log",
+      "git add followed by the file name",
+      "git branch"
+    ],
+    "answer": 1,
+    "hint": "Tell Git which edited version to use.",
+    "explanation": "Staging the edited file replaces its unresolved entries with your chosen content."
+  },
+  {
+    "prompt": "How do you list merge commits?",
+    "choices": [
+      "git status --short",
+      "git diff",
+      "git log --merges"
+    ],
+    "answer": 2,
+    "hint": "Look for a history filter.",
+    "explanation": "The --merges filter shows commits with multiple parents."
+  }
+]

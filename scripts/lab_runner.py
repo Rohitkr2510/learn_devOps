@@ -297,7 +297,15 @@ class Session:
             elif self.key == "03":
                 self.start_proxy()
             else:
-                self.compose("up", "-d", "--build", "--wait", "--wait-timeout", "90")
+                from scripts.pilot import image
+                cached = image()
+                if available(["docker", "image", "inspect", cached], self.env):
+                    # Keep a session-specific tag so shutdown never removes the prepared image.
+                    run(["docker", "tag", cached, self.env["LAB_IMAGE"]], self.directory, self.env, 15)
+                    flags = ["--no-build", "--pull", "never"]
+                else:
+                    flags = ["--build"]
+                self.compose("up", "-d", *flags, "--wait", "--wait-timeout", "90")
             self.status()
         except BaseException:
             self.stop()
@@ -374,6 +382,7 @@ def arguments():
     commands = parser.add_subparsers(dest="command", required=True)
     for action in ("doctor", "modules", "setup", "stop"):
         commands.add_parser(action, parents=[options] if action == "stop" else [])
+    commands.add_parser("prepare-offline", help="cache images for the Docker pilot")
     commands.add_parser("build-dashboard", help="install locked npm dependencies and build the local frontend")
     dashboard = commands.add_parser("start", help="serve the learning dashboard on this computer")
     dashboard.add_argument("--port", type=int, default=8765)
@@ -399,6 +408,10 @@ def main():
                 print(f"{key}  {meta['title']}  ({meta['timeout_seconds']}s)")
             return 0
         HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if args.command == "prepare-offline":
+            from scripts.pilot import prepare
+            prepare()
+            return 0
         if args.command == "build-dashboard":
             frontend = ROOT / "platform/frontend"
             if not shutil.which("npm"):

@@ -1,0 +1,35 @@
+[
+  {
+    "prompt": "Which command counts newline characters in a log?",
+    "choices": [
+      "ls -l log",
+      "cat log",
+      "wc -l log"
+    ],
+    "answer": 2,
+    "hint": "Look for the word-count tool.",
+    "explanation": "wc -l counts newlines. A final line without a newline can affect the total."
+  },
+  {
+    "prompt": "What does a pipe between two commands do?",
+    "choices": [
+      "Feeds the first output to the second input",
+      "Runs the second command tomorrow",
+      "Saves both commands as a file"
+    ],
+    "answer": 0,
+    "hint": "Think of a stream.",
+    "explanation": "A pipe connects standard output to standard input so tools can work together."
+  },
+  {
+    "prompt": "Why exclude .venv from the backup?",
+    "choices": [
+      "Hidden files are never allowed",
+      "Dependencies can be rebuilt from their requirements",
+      "tar cannot archive folders"
+    ],
+    "answer": 1,
+    "hint": "Separate project source from installed packages.",
+    "explanation": "Keeping source and dependency declarations avoids copying a large machine-specific environment."
+  }
+]

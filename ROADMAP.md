@@ -10,7 +10,7 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 - [x] Complete P01 foundation checks and record the [Docker baseline and limitations](00-start-here/P01-audit.md).
 - [x] Validate the [P02 local lab runner](00-start-here/06-local-runner.md) with isolated sessions, port conflicts, timeouts and scoped cleanup.
 - [x] P03 — Deliver the [local dashboard](00-start-here/07-dashboard.md) with section and slide resume, SQLite progress and verified lab controls.
-- [ ] P04 — Build the quiz engine, reusable animations and Docker pilot.
+- [x] P04 — Deliver 12 quizzes, four interactive simulations and the [offline Docker workshop](modules/04-docker-and-containers/workshop.md).
 - [ ] Deliver the expanded curriculum and incident library in P05–P10.
 - [ ] Verify exams, capstones and disconnected installation in P11–P12.
 

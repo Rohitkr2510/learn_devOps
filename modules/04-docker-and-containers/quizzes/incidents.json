@@ -1,0 +1,62 @@
+[
+  {
+    "prompt": "After a release all requests fail. The api container exited with code 1. What should you fix first?",
+    "evidence": "api | Error loading app. Could not import module 'app.mian'\nFiles: app/main.py, app/__init__.py",
+    "choices": [
+      "Restart Nginx repeatedly",
+      "Restore the command to use app.main:app and recreate api",
+      "Change the proxy port"
+    ],
+    "answer": 1,
+    "hint": "Compare the module in the startup command with the filename.",
+    "explanation": "The main process crashed during import. Correct the startup command, redeploy and verify /health. A startup test would catch this before release."
+  },
+  {
+    "prompt": "A second learner cannot start their stack. Keep the first session online.",
+    "evidence": "proxy | Bind for 127.0.0.1:18080 failed: port is already allocated\nOther session: healthy on 18080",
+    "choices": [
+      "Stop the first session",
+      "Change the internal backend port",
+      "Pick a free host port for the new proxy and keep its internal port"
+    ],
+    "answer": 2,
+    "hint": "Which side of a published port belongs to the host?",
+    "explanation": "Both sessions requested the same host port. Allocate another host port and test each address. Automatic port selection prevents the collision."
+  },
+  {
+    "prompt": "The service starts failing after switching to a non-root account. What repair keeps its privileges limited?",
+    "evidence": "api | PermissionError: /app/cache/session.tmp\nRoot filesystem: read-only     /tmp: writable",
+    "choices": [
+      "Use the writable /tmp mount for disposable files",
+      "Run the service as root",
+      "Turn off the health check"
+    ],
+    "answer": 0,
+    "hint": "The file is temporary and the main filesystem should stay read-only.",
+    "explanation": "Place scratch files under /tmp and keep the read-only boundary. Run a write probe as the actual service account before deployment."
+  },
+  {
+    "prompt": "A new release exits before accepting requests. The previous version had a required deployment setting.",
+    "evidence": "api | Configuration error: APP_MODE is required\nRendered service environment: empty",
+    "choices": [
+      "Restart only the proxy",
+      "Restore APP_MODE from the approved configuration and recreate api",
+      "Publish port 8000"
+    ],
+    "answer": 1,
+    "hint": "Inspect what was passed to the process at startup.",
+    "explanation": "The required setting never reached the service. Restore it, recreate the container and confirm startup. Validate required settings before rollout."
+  },
+  {
+    "prompt": "The proxy returns 502 while both health checks pass. Choose the repair that preserves the in-memory task list.",
+    "evidence": "GET /nginx-health → 200     api /health → 200\nnginx | connect() failed to upstream 127.0.0.1:8000",
+    "choices": [
+      "Restart the app and erase its tasks",
+      "Add another copy of the proxy",
+      "Correct the upstream to api:8000 and reload Nginx"
+    ],
+    "answer": 2,
+    "hint": "Loopback inside a container refers to that container.",
+    "explanation": "The proxy was calling itself. Restore service-name routing, check /health through the proxy and compare the original task. Monitor the full route as well as each service."
+  }
+]

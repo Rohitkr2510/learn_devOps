@@ -31,10 +31,16 @@ import {
   X,
   LoaderCircle,
   Layers,
+  BrainCircuit,
+  Orbit,
+  Boxes,
 } from 'lucide-react'
 import '@fontsource-variable/inter'
 import Stack from './Stack'
 import './style.css'
+import './practice.css'
+import { Practice, QuizStat, levels } from './Practice'
+import Simulation from './Simulation'
 
 const details = {
   '01': [Terminal, 'Read application logs, spot errors and back up your first Python app.', 'blue'],
@@ -46,8 +52,12 @@ const tabs = {
   lesson: [BookOpen, 'Lesson'],
   slides: [MonitorPlay, 'Slides'],
   lab: [FlaskConical, 'Lab'],
+  simulation: [Orbit, 'Simulation'],
+  quiz: [BrainCircuit, 'Quiz'],
+  pilot: [Boxes, 'Workshop'],
   help: [Wrench, 'Troubleshooting'],
 }
+const moduleTabs = (m) => Object.entries(tabs).filter(([id]) => id !== 'pilot' || m.id === '04')
 const pages = {
   overview: [LayoutDashboard, 'Overview'],
   curriculum: [ListTree, 'Curriculum'],
@@ -124,12 +134,23 @@ function IconTile({ id }) {
 
 function Overview({ course, open }) {
   const { modules, last_module } = course
+  const docker = modules.find((m) => m.id === '04')
+  const workshopPasses = docker
+    ? Object.entries(docker.practice).filter(([key, value]) => !levels.includes(key) && value.passed).length
+    : 0
+  const quizPasses = modules.reduce(
+    (total, m) => total + levels.filter((id) => m.practice[id].passed).length,
+    0,
+  )
   const done = modules.filter((m) => count(m) === 2).length
   const studied = modules.filter((m) => m.progress.studied).length
   const verified = modules.filter((m) => m.progress.verified).length
   const percent = Math.round(((studied + verified) / (modules.length * 2)) * 100)
   const last = modules.find((m) => m.id === last_module)
-  const current = last && count(last) < 2 ? last : modules.find((m) => count(m) < 2) || last || modules[0]
+  const current =
+    last && (count(last) < 2 || ['quiz', 'pilot', 'simulation'].includes(last.progress.tab))
+      ? last
+      : modules.find((m) => count(m) < 2) || last || modules[0]
   const p = current.progress
   return (
     <>
@@ -178,12 +199,16 @@ function Overview({ course, open }) {
                 [BookOpen, 'Lessons read', studied],
                 [FlaskConical, 'Labs passed', verified],
                 [CircleCheck, 'Completed', done],
+                [BrainCircuit, 'Quizzes passed', quizPasses],
               ].map(([Icon, label, n]) => (
                 <div key={label}>
                   <Icon />
                   {label}
                   <b>
-                    {n} <span>/ {modules.length}</span>
+                    {n}{' '}
+                    <span>
+                      / {label === 'Quizzes passed' ? modules.length * levels.length : modules.length}
+                    </span>
                   </b>
                 </div>
               ))}
@@ -195,6 +220,20 @@ function Overview({ course, open }) {
           </div>
         </section>
       </div>
+      {docker && (
+        <section className="panel workshop">
+          <IconTile id="04" />
+          <div>
+            <h3>
+              Docker workshop <small> · {workshopPasses}/5 passed</small>
+            </h3>
+            <p>Explore the container lifecycle, solve five incidents and take the practical exam.</p>
+          </div>
+          <button onClick={() => open(docker, 'pilot')}>
+            Open workshop <ArrowRight />
+          </button>
+        </section>
+      )}
       <div className="section-title">
         <h2>Beginner modules</h2>
         <a href="#curriculum">
@@ -225,6 +264,7 @@ function Overview({ course, open }) {
               </span>
               <ArrowRight />
             </div>
+            <QuizStat module={m} />
           </button>
         ))}
       </div>
@@ -247,7 +287,7 @@ function Curriculum({ course, open }) {
               <p>{details[m.id][1]}</p>
             </div>
             <div className="links">
-              {Object.entries(tabs).map(([id, [Icon, label]]) => (
+              {moduleTabs(m).map(([id, [Icon, label]]) => (
                 <button className="outline" key={id} onClick={() => open(m, id)}>
                   {(id === 'lesson' && m.progress.studied) || (id === 'lab' && m.progress.verified) ? (
                     <CircleCheck className="success" />
@@ -566,7 +606,7 @@ function Viewer({ module: m, position, save, open, ...rest }) {
         <h1>{m.title}</h1>
       </div>
       <div className="tabs">
-        {Object.entries(tabs).map(([id, [Icon, label]]) => (
+        {moduleTabs(m).map(([id, [Icon, label]]) => (
           <button key={id} aria-pressed={id === position.tab} onClick={() => change(id)}>
             <Icon />
             {label}
@@ -578,6 +618,17 @@ function Viewer({ module: m, position, save, open, ...rest }) {
           'Loading…'
         ) : position.tab === 'slides' ? (
           <Slides html={files['slides.html']} position={position} save={save} />
+        ) : position.tab === 'simulation' ? (
+          <Simulation id={m.id} change={change} />
+        ) : position.tab === 'quiz' || position.tab === 'pilot' ? (
+          <Practice
+            key={position.tab}
+            module={m}
+            pilot={position.tab === 'pilot'}
+            api={api}
+            refresh={rest.refresh}
+            change={change}
+          />
         ) : position.tab === 'lab' ? (
           <Lab {...rest} module={m} change={change} open={open} />
         ) : (
@@ -668,6 +719,7 @@ function App() {
             course={course}
             busy={busy}
             run={run}
+            refresh={refresh}
           />
         ) : page === 'curriculum' ? (
           <Curriculum course={course} open={open} />

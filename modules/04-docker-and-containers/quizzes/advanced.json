@@ -1,0 +1,79 @@
+[
+  {
+    "prompt": "Both containers are healthy but /health through the proxy fails. What should you inspect?",
+    "choices": [
+      "Nginx upstream address and service connectivity",
+      "Only the image size",
+      "The Git author name"
+    ],
+    "answer": 0,
+    "hint": "Compare the proxy probe path with the real application path.",
+    "explanation": "The proxy’s own health endpoint can succeed even when forwarding to FastAPI fails."
+  },
+  {
+    "prompt": "Why can an app restart lose tasks even when the container still exists?",
+    "choices": [
+      "Restart always deletes the image",
+      "Tasks live in process memory",
+      "Nginx encrypts the records"
+    ],
+    "answer": 1,
+    "hint": "Where does main.py keep the list?",
+    "explanation": "Restarting the process creates a new in-memory task list. Durable storage would need a different design."
+  },
+  {
+    "prompt": "How should a test remove its newly created task?",
+    "choices": [
+      "Read the returned identifier and verify the matching task before deleting",
+      "Always delete task 1",
+      "Remove every task"
+    ],
+    "answer": 0,
+    "hint": "An existing task may already have the first number.",
+    "explanation": "The server returns the new identifier. Checking the record first protects unrelated data."
+  },
+  {
+    "prompt": "Why use a unique Compose project per verification run?",
+    "choices": [
+      "Make the host port unlimited",
+      "Keep names and cleanup separate between sessions",
+      "Eliminate all build time"
+    ],
+    "answer": 1,
+    "hint": "Think about two simultaneous learners.",
+    "explanation": "Separate project names scope containers and networks. Published ports still need separate allocation."
+  },
+  {
+    "prompt": "A proxy outage occurs while tasks are in memory. Which repair best preserves them?",
+    "choices": [
+      "Restart both services without checking data",
+      "Rebuild the app image first",
+      "Restore only the proxy and confirm the original task"
+    ],
+    "answer": 2,
+    "hint": "Avoid interrupting the healthy process.",
+    "explanation": "Restoring the proxy leaves the app process and its memory intact. Check the original task to prove recovery."
+  },
+  {
+    "prompt": "How can Compose avoid contacting an image registry during a prepared run?",
+    "choices": [
+      "Always pull the latest tag",
+      "Use cached images with --pull never and --no-build",
+      "Delete the image cache"
+    ],
+    "answer": 1,
+    "hint": "Both pulling and building can need a connection.",
+    "explanation": "Prepared images plus disabled pulls and builds remove the need for registry access at startup."
+  },
+  {
+    "prompt": "What proves the proxy is the only intended public entry point?",
+    "choices": [
+      "Check that two images exist",
+      "Check only the app process number",
+      "Inspect port bindings and verify requests through the proxy"
+    ],
+    "answer": 2,
+    "hint": "Test both exposure and behavior.",
+    "explanation": "The backend must have no host mapping and the proxy must serve the expected responses on its loopback port."
+  }
+]
