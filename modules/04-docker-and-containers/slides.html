@@ -133,7 +133,7 @@
       <div class="card">
         <h3 id="msTitle" class="c-green">Our Hardened Multi-Stage Image (python:3.12-slim-trixie)</h3>
         <div class="size-bar"><div class="size-fill" id="msBar" style="width:22%;background:linear-gradient(90deg,var(--green),var(--cyan))"></div></div>
-        <p id="msDesc" style="margin-top:.65rem">Verified on WSL2 Ubuntu: <strong><code>48.9 MB</code> content / <code>202 MB</code> disk usage</strong>! Keeps only installed packages + 2 app files, runs as non-root <code>appuser</code> (<code>uid=999</code>), has <code>HEALTHCHECK</code>, and enables <code>read_only: true</code> + <code>no-new-privileges</code>.</p>
+        <p id="msDesc" style="margin-top:.65rem">Verified on WSL2 Ubuntu: <strong><code>48.9 MB</code> content / <code>202 MB</code> disk usage</strong>! Keeps only installed packages + 2 app files, runs as non-root <code>10001:10001</code> (<code>appuser</code>), has <code>HEALTHCHECK</code>, and enables <code>read_only: true</code> + <code>no-new-privileges</code>.</p>
       </div>
       <div class="grid-3" id="msStats">
         <div class="card"><h3>USER</h3><div class="c-green" style="font-family:var(--mono);font-size:1.2rem;font-weight:700" id="stUser">appuser (non-root)</div></div>
@@ -153,7 +153,7 @@
           <div class="df-line" data-tip="Stage 2 starts completely fresh — anything leftover in builder stays behind!">FROM python:3.12-slim-trixie AS runtime</div>
           <div class="df-line" data-tip="Creates a dedicated non-root system user in a single RUN layer so compromised code never runs as root (uid 0).">RUN groupadd --system appuser &amp;&amp; useradd --system ...</div>
           <div class="df-line" data-tip="Copies ONLY app/__init__.py and app/main.py — zero tests, zero .venv, zero .git — owned by appuser.">COPY --chown=appuser:appuser app/__init__.py app/main.py ./app/</div>
-          <div class="df-line" data-tip="Switches container execution away from root (uid=0) permanently.">USER appuser</div>
+          <div class="df-line" data-tip="Switches container execution away from root (uid=0) using explicit numeric UID/GID 10001:10001 — satisfies Hadolint DL3066 AND Kubernetes runAsNonRoot!">USER 10001:10001</div>
           <div class="df-line" data-tip="Built-in Python healthcheck pings /health every 10s without installing curl inside the image!">HEALTHCHECK ... python -c "urllib.request.urlopen(...)"</div>
           <div class="df-line" data-tip="JSON-array CMD runs uvicorn cleanly as PID 1 in production mode (no --reload!).">CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</div>
         </div>

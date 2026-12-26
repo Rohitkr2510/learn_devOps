@@ -20,17 +20,18 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Create a dedicated non-root system user/group in one RUN layer
-RUN groupadd --system appuser \
-    && useradd --system --gid appuser --home-dir /app --no-create-home appuser
+# Create a dedicated non-root system user/group with explicit numeric UID/GID 10001
+# (satisfies Hadolint DL3066 AND Kubernetes runAsNonRoot: true in Module 08!)
+RUN groupadd --system --gid 10001 appuser \
+    && useradd --system --uid 10001 --gid 10001 --home-dir /app --no-create-home appuser
 
 # Copy pre-installed runtime dependencies from the builder stage
 COPY --from=builder /install /usr/local
 
 # Copy only the runtime application source files (no tests, no .venv, no dev tools)
-COPY --chown=appuser:appuser app/__init__.py app/main.py ./app/
+COPY --chown=10001:10001 app/__init__.py app/main.py ./app/
 
-USER appuser
+USER 10001:10001
 
 EXPOSE 8000
 

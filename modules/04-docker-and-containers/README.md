@@ -65,7 +65,7 @@ Verifying Module 04: Docker & Containers
 [PASS] lab/docker-compose.yml syntax is valid
 Building multi-stage FastAPI image and starting Compose stack (may take ~30s first time)...
 [PASS] Compose stack built and reached healthy state
-[PASS] api container runs as non-root user (uid=999)
+[PASS] api container runs as non-root user (uid=10001)
 [PASS] image keeps .venv and .git out of /app
 [PASS] api:8000 is private (no host port published directly)
 [PASS] Nginx forwards /health (200) and stamps X-Forwarded-By
@@ -76,7 +76,7 @@ Building multi-stage FastAPI image and starting Compose stack (may take ~30s fir
 All Module 04 checks passed! Run 'bash cleanup.sh' when finished.
 ```
 
-*(The non-root `uid` number may vary slightly — anything other than `0` means safe non-root! Verified image size on WSL2 Ubuntu: **`48.9 MB` content / `202 MB` disk usage** for `learn-devops-api:mod04`.)*
+*(Explicit numeric UID/GID `10001:10001` satisfies Hadolint `DL3066` and Kubernetes `runAsNonRoot: true`! Verified image size on WSL2 Ubuntu: **`48.9 MB` content / `202 MB` disk usage** for `learn-devops-api:mod04`.)*
 
 ### Step 2: Optional — Run the Stack Interactively & Inspect It
 

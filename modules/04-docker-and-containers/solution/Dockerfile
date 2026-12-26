@@ -16,13 +16,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN groupadd --system appuser \
-    && useradd --system --gid appuser --home-dir /app --no-create-home appuser
+RUN groupadd --system --gid 10001 appuser \
+    && useradd --system --uid 10001 --gid 10001 --home-dir /app --no-create-home appuser
 
 COPY --from=builder /install /usr/local
-COPY --chown=appuser:appuser app/__init__.py app/main.py ./app/
+COPY --chown=10001:10001 app/__init__.py app/main.py ./app/
 
-USER appuser
+USER 10001:10001
 
 EXPOSE 8000
 
