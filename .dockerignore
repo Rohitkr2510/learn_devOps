@@ -1,0 +1,27 @@
+# Keep Docker build contexts tiny, fast, and secret-free
+.git
+.github
+.gitignore
+.gitattributes
+.editorconfig
+.gitleaks.toml
+.markdownlint.json
+.coderabbit.yaml
+.devcontainer
+.venv
+**/.venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+**/.pytest_cache
+.env
+.env.*
+*.pem
+*.key
+modules
+00-start-here
+skills
+scripts
+app/tests
+app/requirements-dev.txt
+*.md
