@@ -56,3 +56,7 @@
 - **Error:** `backups/` appears in `git status`  
   **Why:** You removed or changed the `modules/*/backups/` rule in `.gitignore`.  
   **Fix:** Run `bash cleanup.sh` to delete local test backups and confirm `modules/*/backups/` stays in `.gitignore`.
+
+- **ShellCheck warning `[SC2337]` / `SIGPIPE (exit 141)`:** `In pipefail mode, the exit code of grep -q is subject to a race` (and `| head -n 3` can also kill `sort` on large logs!)  
+  **Why:** `grep -q` and `head` exit as soon as they finish, closing the pipe early and sending `SIGPIPE` to the left side of `|` under `set -o pipefail`.  
+  **Fix:** Use a Bash here-string (`grep -qF "text" <<< "${VAR}"`) instead of piping, and use `awk 'NR <= 3'` (which drains remaining input cleanly) instead of `| head -n 3`.

@@ -29,4 +29,4 @@ awk '/HTTP\/1\.1/ { print $5 }' "${LOG_FILE}" \
   | sort \
   | uniq -c \
   | sort -nr \
-  | head -n 3
+  | awk 'NR <= 3'

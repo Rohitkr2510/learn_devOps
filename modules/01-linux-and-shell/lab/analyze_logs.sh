@@ -28,8 +28,10 @@ echo "4xx (Client):   ${COUNT_4XX}"
 echo "5xx (Server):   ${COUNT_5XX}"
 echo ""
 echo "Top 3 Endpoints:"
+# Use `awk 'NR <= 3'` (instead of `head -n 3`) so remaining lines are drained cleanly
+# and `sort` never receives SIGPIPE under `set -o pipefail` on large logs.
 awk '/HTTP\/1\.1/ { print $5 }' "${LOG_FILE}" \
   | sort \
   | uniq -c \
   | sort -nr \
-  | head -n 3
+  | awk 'NR <= 3'

@@ -41,7 +41,7 @@ fi
 # Verify analyze_logs.sh produces exact counts
 OUTPUT="$(bash "${ANALYZE}" "${LOG_FILE}" 2>&1 || true)"
 for expected in "Total requests: 18" "2xx (Success):  13" "4xx (Client):   3" "5xx (Server):   2"; do
-  if printf '%s\n' "${OUTPUT}" | grep -qF "${expected}"; then
+  if grep -qF "${expected}" <<< "${OUTPUT}"; then
     pass "analyze_logs.sh reports '${expected}'"
   else
     fail "analyze_logs.sh did not report '${expected}'" "Check awk/grep logic in lab/analyze_logs.sh"
@@ -62,13 +62,13 @@ LATEST_ARCHIVE="$(find "${BACKUP_DIR}" -maxdepth 1 -name 'app-backup-*.tar.gz' -
 if [[ -n "${LATEST_ARCHIVE}" && -s "${LATEST_ARCHIVE}" ]]; then
   pass "backup_app.sh created non-empty archive ($(basename "${LATEST_ARCHIVE}"))"
   ARCHIVE_LIST="$(tar -tzf "${LATEST_ARCHIVE}")"
-  if printf '%s\n' "${ARCHIVE_LIST}" | grep -qF "app/main.py" \
-    && printf '%s\n' "${ARCHIVE_LIST}" | grep -qF "app/requirements.txt"; then
+  if grep -qF "app/main.py" <<< "${ARCHIVE_LIST}" \
+    && grep -qF "app/requirements.txt" <<< "${ARCHIVE_LIST}"; then
     pass "backup archive contains app/main.py and app/requirements.txt"
   else
     fail "backup archive is missing expected files" "Check the file paths passed to tar."
   fi
-  if printf '%s\n' "${ARCHIVE_LIST}" | grep -qF ".venv"; then
+  if grep -qF ".venv" <<< "${ARCHIVE_LIST}"; then
     fail "backup archive should NOT include .venv" "Archive only app/main.py and app/requirements.txt."
   else
     pass "backup archive excludes .venv"
