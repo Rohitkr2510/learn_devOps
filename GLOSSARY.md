@@ -2,6 +2,7 @@
 
 Every DevOps term and acronym used in this repo, explained in **one plain sentence**. Add any new acronym here the first time you use it in a module.
 
+- **.dockerignore:** A filter list telling Docker which files (`.venv`, `.git`, `.env`, tests) must never enter your container image or build context.
 - **502 Bad Gateway:** An HTTP error meaning the front-door proxy/load balancer is working, but the backend app behind it is down or unreachable.
 - **API (Application Programming Interface):** A structured menu of URLs that programs use to ask another program for data or actions.
 - **Artifact:** A built output produced by a pipeline (like a container image, ZIP archive, or compiled binary).
@@ -22,6 +23,8 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **DevSecOps:** Building security checks directly into every step of coding, testing, and deployment instead of waiting until the end.
 - **DNS (Domain Name System):** The internet's phonebook that translates a human name like `github.com` into a numeric IP address.
 - **Docker:** The most popular tool for building, sharing, and running containers.
+- **Docker Compose:** A tool that runs and connects multiple containers (like FastAPI + Nginx) together from one YAML file using private internal DNS.
+- **Docker Engine / Daemon:** The background service that actually builds images and runs containers on your computer or server.
 - **Dockerfile:** A short recipe file listing the steps to build a container image.
 - **FastAPI:** A beginner-friendly Python framework for building clean web APIs with automatic documentation.
 - **Git:** A tool that tracks every change made to files in a project, like an unlimited undo history with branches.
@@ -29,6 +32,7 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **git reflog:** Git's local safety log recording recent `HEAD` movements so you can recover commits after accidental resets.
 - **git revert:** A safe undo command that adds a new commit canceling an earlier commit without rewriting shared history.
 - **GitOps:** Managing live infrastructure and Kubernetes apps strictly through Git commits so Git is always the single source of truth.
+- **Healthcheck:** A periodic mini-test (such as calling `/health`) letting Docker or Kubernetes tell if a running container is actually healthy.
 - **grep / awk:** Built-in Linux text tools — `grep` searches for matching lines, and `awk` slices lines into columns to count or summarize data.
 - **Helm:** A package manager for Kubernetes that bundles related YAML files into one reusable, customizable chart.
 - **HTTP:** The request-and-response language web browsers and APIs use to talk over a network.
@@ -46,6 +50,8 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **localhost / 127.0.0.1:** A special address that always means "this very computer," never going out to the public internet.
 - **LocalStack:** A free local emulator that mimics AWS services inside Docker so you can practice cloud skills for \$0.
 - **Merge Conflict:** When two Git branches edit the same lines differently, asking a human to choose which lines (`<<<<<<<`, `=======`, `>>>>>>>`) to keep.
+- **Multi-stage Build:** A Dockerfile technique that installs/builds tools in a throwaway stage and copies only the clean result into a tiny final image.
+- **Non-root User:** Running an app inside a container as a limited user (like `appuser`, never `root` / `uid=0`) to shrink blast radius if hacked.
 - **Nginx:** A fast, battle-tested web server and reverse proxy commonly placed in front of backend APIs.
 - **Log:** A timestamped diary of messages an app or server prints while running.
 - **Metric:** A number measured over time (like CPU usage, error count, or request speed).
