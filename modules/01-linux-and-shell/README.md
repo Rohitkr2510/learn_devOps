@@ -18,7 +18,7 @@ Two real, portable Bash scripts wired directly to our FastAPI app:
 ## Prerequisites & Cost
 
 - **Cost:** $0 (100% local)
-- **Tools:** Bash (**Git Bash** on Windows, **WSL2**, **macOS**, **Linux**, or **GitHub Codespaces**) — no installs needed!
+- **Tools:** Bash (**Git Bash** on Windows, **WSL2**, **macOS**, **Linux**, or **GitHub Codespaces**). Use tar for backups.
 
 ## Big-Picture Diagram
 
@@ -26,7 +26,7 @@ Two real, portable Bash scripts wired directly to our FastAPI app:
 sample_app.log ──> grep / awk / sort / uniq ──> Summary report (counts + top 3 URLs)
 
 app/main.py       ┐
-                  ├──> tar -czf ──> backups/app-backup-YYYYMMDD-HHMMSS.tar.gz
+                  ├──> tar -czf ──> backups/app-backup-YYYYMMDD-HHMMSS-1234.tar.gz
 app/requirements.txt ┘
 ```
 
@@ -87,7 +87,7 @@ Top 3 Endpoints:
 
 ### Step 3: Create a Safe Timestamped Backup (`tar` + `gzip`)
 
-What this does: creates `backups/app-backup-<timestamp>.tar.gz` containing only `app/main.py` and `app/requirements.txt`.
+What this does: creates `backups/app-backup-<timestamp>-<process-number>.tar.gz` containing only `app/main.py` and `app/requirements.txt`.
 
 ```bash
 bash lab/backup_app.sh
@@ -96,7 +96,7 @@ bash lab/backup_app.sh
 Expected output (timestamp will match your clock):
 
 ```text
-Backup created: .../modules/01-linux-and-shell/backups/app-backup-20261226-121500.tar.gz
+Backup created: .../modules/01-linux-and-shell/backups/app-backup-20261226-121500-1234.tar.gz
 Contents:
 app/main.py
 app/requirements.txt
@@ -113,13 +113,15 @@ Open [troubleshooting.md](troubleshooting.md) and try both safe failure drills (
 
 ## Verify & Clean Up
 
+From this module folder, run [verification](verify.sh) and then [cleanup](cleanup.sh). See the [local setup guide](../../00-start-here/03-setup-local.md) if a tool is missing.
+
 ```bash
 bash verify.sh
 bash cleanup.sh
 ```
 
 - `bash verify.sh` runs 11 automated checks covering syntax, exact counts, error handling, archive contents, and `.venv` exclusion.
-- `bash cleanup.sh` safely deletes **only** `modules/01-linux-and-shell/backups/` (and is safe to run twice!).
+- `bash cleanup.sh` removes files matching the lab archive naming pattern. Keep personal backups elsewhere. A second cleanup reports `Removed 0 lab archive(s).`
 
 ## New Words Added to `GLOSSARY.md`
 

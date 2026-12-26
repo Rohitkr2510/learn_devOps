@@ -6,7 +6,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 PROXY_SCRIPT="${SCRIPT_DIR}/lab/mini_proxy.py"
 INSPECT_SCRIPT="${SCRIPT_DIR}/lab/inspect_http.sh"
 NGINX_CONF="${SCRIPT_DIR}/lab/nginx.conf"
-RUN_DIR="${SCRIPT_DIR}/.run"
+RUN_DIR="$(mktemp -d)"
 
 APP_PORT="${APP_PORT:-18000}"
 PROXY_PORT="${PROXY_PORT:-18080}"
@@ -42,7 +42,7 @@ cleanup_procs() {
 trap cleanup_procs EXIT
 
 # Prefer project venv Python so uvicorn is available on Windows Git Bash, Linux, and macOS
-if [[ -x "${REPO_ROOT}/app/.venv/Scripts/python.exe" ]]; then
+if [[ "${OSTYPE}" == msys* && -x "${REPO_ROOT}/app/.venv/Scripts/python.exe" ]]; then
   PYTHON_BIN="${REPO_ROOT}/app/.venv/Scripts/python.exe"
 elif [[ -x "${REPO_ROOT}/app/.venv/bin/python" ]]; then
   PYTHON_BIN="${REPO_ROOT}/app/.venv/bin/python"
@@ -72,10 +72,27 @@ else
   fail "lab/nginx.conf is missing proxy_pass or return 403" "Restore lab/nginx.conf"
 fi
 
-mkdir -p "${RUN_DIR}"
+if ! "${PYTHON_BIN}" - "${APP_PORT}" "${PROXY_PORT}" <<'PY'
+import socket
+import sys
+with socket.socket() as app, socket.socket() as proxy:
+    try:
+        for sock, port in zip((app, proxy), sys.argv[1:]):
+            if not port.isdecimal() or not 1 <= int(port) <= 65535:
+                raise ValueError("Choose a port from 1 to 65535")
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            sock.bind(("127.0.0.1", int(port)))
+            sock.listen()
+    except (OSError, ValueError) as exc:
+        sys.exit(f"Port {port} unavailable. {exc}")
+PY
+then
+  fail "Cannot bind lab ports" "Set APP_PORT and PROXY_PORT to two free ports."
+  exit 1
+fi
 (
   cd "${REPO_ROOT}"
-  "${PYTHON_BIN}" -m uvicorn app.main:app --host 127.0.0.1 --port "${APP_PORT}"
+  exec "${PYTHON_BIN}" -m uvicorn app.main:app --host 127.0.0.1 --port "${APP_PORT}"
 ) > "${RUN_DIR}/app.log" 2>&1 &
 APP_PID=$!
 
@@ -87,7 +104,7 @@ wait_for() {
   local url="$1"
   local _
   for _ in $(seq 1 25); do
-    if curl -sf "${url}" >/dev/null 2>&1; then
+    if curl --noproxy "*" --max-time 2 -sf "${url}" >/dev/null 2>&1; then
       return 0
     fi
     sleep 0.2
@@ -107,7 +124,12 @@ else
   fail "Reverse proxy did not start on ${PROXY_URL}" "Check port ${PROXY_PORT} is free."
 fi
 
-HEALTH_RESP="$(curl -sS -i "${PROXY_URL}/health" 2>&1 || true)"
+if (( FAIL )) || ! kill -0 "${APP_PID}" 2>/dev/null || ! kill -0 "${PROXY_PID}" 2>/dev/null; then
+  fail "Lab startup failed" "Check both ports and the local Python environment."
+  exit 1
+fi
+
+HEALTH_RESP="$(curl --noproxy "*" --max-time 5 -sS -i "${PROXY_URL}/health" 2>&1 || true)"
 if grep -qF "200 OK" <<< "${HEALTH_RESP}" \
   && grep -qiF "X-Forwarded-By: learn-devops-proxy" <<< "${HEALTH_RESP}" \
   && grep -qF '"status":"ok"' <<< "${HEALTH_RESP}"; then
@@ -116,32 +138,16 @@ else
   fail "proxy /health response missing expected status or header" "Inspect lab/mini_proxy.py"
 fi
 
-POST_RESP="$(curl -sS -i -X POST "${PROXY_URL}/tasks" \
-  -H "Content-Type: application/json" \
-  -d '{"title":"Verify proxy"}' 2>&1 || true)"
-if grep -qF "201 Created" <<< "${POST_RESP}" \
-  && grep -qF '"title":"Verify proxy"' <<< "${POST_RESP}"; then
-  pass "proxy forwards POST /tasks (201 Created)"
-else
-  fail "proxy POST /tasks did not return 201 Created" "Check POST forwarding in lab/mini_proxy.py"
-fi
+"${PYTHON_BIN}" "${SCRIPT_DIR}/../../scripts/verify_tasks.py" "${PROXY_PORT}" || FAIL=1
 
-DEL_RESP="$(curl -sS -i -X DELETE "${PROXY_URL}/tasks/1" 2>&1 || true)"
-if grep -qF "204 No Content" <<< "${DEL_RESP}" \
-  && ! grep -qiF "Content-Length:" <<< "${DEL_RESP}"; then
-  pass "proxy forwards DELETE /tasks/1 (204) without Content-Length"
-else
-  fail "proxy DELETE /tasks/1 failed or sent Content-Length on 204" "Omit Content-Length for 204 responses in lab/mini_proxy.py"
-fi
-
-SECRET_RESP="$(curl -sS -i "${PROXY_URL}/secret?bypass=1" 2>&1 || true)"
+SECRET_RESP="$(curl --noproxy "*" --max-time 5 -sS -i "${PROXY_URL}/secret?bypass=1" 2>&1 || true)"
 if grep -qF "403 Forbidden" <<< "${SECRET_RESP}"; then
   pass "proxy blocks /secret?bypass=1 with 403 Forbidden"
 else
   fail "proxy did not block /secret" "Check normalized_path block rule in lab/mini_proxy.py"
 fi
 
-MISSING_RESP="$(curl -sS -i "${PROXY_URL}/nope" 2>&1 || true)"
+MISSING_RESP="$(curl --noproxy "*" --max-time 5 -sS -i "${PROXY_URL}/nope" 2>&1 || true)"
 if grep -qF "404 Not Found" <<< "${MISSING_RESP}"; then
   pass "proxy forwards upstream 404 Not Found cleanly"
 else
@@ -153,7 +159,7 @@ kill "${APP_PID}" >/dev/null 2>&1 || true
 wait "${APP_PID}" >/dev/null 2>&1 || true
 APP_PID=""
 
-BAD_GW_RESP="$(curl -sS -i "${PROXY_URL}/health" 2>&1 || true)"
+BAD_GW_RESP="$(curl --noproxy "*" --max-time 5 -sS -i "${PROXY_URL}/health" 2>&1 || true)"
 if grep -qF "502 Bad Gateway" <<< "${BAD_GW_RESP}"; then
   pass "proxy returns 502 Bad Gateway when FastAPI backend is down"
 else

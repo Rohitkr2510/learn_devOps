@@ -33,7 +33,7 @@ Browser / curl ──> 127.0.0.1:8080 (Reverse Proxy: mini_proxy.py / Nginx)
 
 ### Step 1: Run Automated Verification First (Easiest!)
 
-`verify.sh` automatically starts FastAPI on temporary port `18000` and the proxy on `18080`, tests all 11 checks (including `DELETE` `204` with no `Content-Length` and stopping FastAPI to prove **`502 Bad Gateway`**!), and cleans up both processes automatically:
+`verify.sh` automatically starts FastAPI on temporary port `18000` and the proxy on `18080`, checks the proxy (including `DELETE` `204` with no `Content-Length` and stopping FastAPI to prove **`502 Bad Gateway`**!), and cleans up both processes automatically:
 
 ```bash
 cd modules/03-networking-and-web
@@ -50,7 +50,8 @@ Verifying Module 03: Networking & HTTP
 [PASS] FastAPI backend reachable on http://127.0.0.1:18000/health
 [PASS] Reverse proxy reachable on http://127.0.0.1:18080/health
 [PASS] proxy forwards /health (200) and stamps X-Forwarded-By header
-[PASS] proxy forwards POST /tasks (201 Created)
+[PASS] Created and read task 1 (201, 200)
+[PASS] Deleted only task 1 (204, no Content-Length) and confirmed removal
 [PASS] proxy blocks /secret?bypass=1 with 403 Forbidden
 [PASS] proxy forwards upstream 404 Not Found cleanly
 [PASS] proxy returns 502 Bad Gateway when FastAPI backend is down
@@ -99,6 +100,8 @@ Open [lab/nginx.conf](lab/nginx.conf) — notice `proxy_pass`, `return 403`, and
 See [troubleshooting.md](troubleshooting.md) to trigger a live **`502 Bad Gateway`**, inspect port collisions, and trace DNS with `curl -v`!
 
 ## Verify & Clean Up
+
+From this module folder, run [verification](verify.sh) and then [cleanup](cleanup.sh). See the [local setup guide](../../00-start-here/03-setup-local.md) if a tool is missing.
 
 ```bash
 bash verify.sh

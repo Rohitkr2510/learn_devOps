@@ -42,6 +42,8 @@ cd modules/02-git-and-github
 
 ### Step 1: Run the Isolated Git Conflict & Revert Lab
 
+The lab recreates its own `sandbox/` on every run. Keep your own work elsewhere. If you see `Unrecognized sandbox`, move the existing folder somewhere safe, even if it came from an earlier version of the lesson.
+
 What this does: creates `sandbox/`, builds two conflicting edits, prints the conflict markers, resolves them, commits a bad change, and safely reverts it.
 
 ```bash
@@ -120,6 +122,8 @@ xxxxxxx HEAD@{4}: checkout: moving from feat/add-git to main
 See [troubleshooting.md](troubleshooting.md) for two safe rescue drills (`git merge --abort` and `git reflog`) plus real errors we actually hit while building this repo!
 
 ## Verify & Clean Up
+
+From this module folder, run [verification](verify.sh) and then [cleanup](cleanup.sh). See the [local setup guide](../../00-start-here/03-setup-local.md) if a tool is missing.
 
 ```bash
 bash verify.sh

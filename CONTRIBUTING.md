@@ -35,3 +35,15 @@ Ask yourself: **"Could someone who opened a terminal for the first time yesterda
 ## Attribution
 
 If referencing external repos or open-source skills, link them cleanly and update `THIRD_PARTY_NOTICES.md`. Do not paste unvetted third-party scripts directly into this repo.
+
+## Create a beginner module
+
+From the repository root in Bash, choose an unused two-digit folder number and a short lowercase name. This example uses the next legacy slot.
+
+```bash
+python3 scripts/new_module.py 05 delivery "Delivery"
+```
+
+Expect `[PASS] Scaffolded modules/05-delivery`. The generator refuses duplicate numbers. The folder number and the [learning path key](PLATFORM-ROADMAP.md) are separate.
+
+Fill in the guide, interactive slides, lab, reference solution and troubleshooting drill. The starter verifier intentionally fails until you replace the placeholder with real checks. Include expected output, a failure hint, an independent challenge and cleanup scoped to your own resources. Run verification twice and cleanup twice. See the [foundation audit](00-start-here/P01-audit.md) for the four-module regression test.

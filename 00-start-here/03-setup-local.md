@@ -1,12 +1,10 @@
-# Option B: Local Setup (Windows WSL2, macOS, or Linux)
+# Local setup for the four beginner labs
 
-Prefer working on your own computer? Follow **only** the section for your operating system. All tools below are **free**.
+Use your own computer. You need internet access for the first downloads. The labs use local services. No cloud account, credit card or artificial intelligence key is required.
 
-## Core Tools Needed (Install Gradually)
+## Choose your terminal
 
-You only need **Git** and **Python 3.12+** to start Modules 01–03. Add Docker in Module 04, and Kind/Terraform in Modules 06–08.
-
----
+Modules 01 and 02 use Bash, Git and standard shell tools including tar. Module 03 adds Python 3.12 or newer and curl. Module 04 adds Docker Engine and the Compose plugin. See [tested hardware and limits](P01-audit.md#hardware-baseline).
 
 ### Windows (Use WSL2 — Strongly Recommended)
 
@@ -25,9 +23,7 @@ DevOps runs on Linux. **WSL2** (Windows Subsystem for Linux) gives you a real Li
    sudo apt update && sudo apt install -y git python3 python3-venv python3-pip curl jq shellcheck
    ```
 
-4. For Module 04+, install **Docker Desktop for Windows** and turn on **Settings → Resources → WSL Integration** for your Ubuntu distro.
-
-> **Using Git Bash on Windows (when your prompt ends with `$`)?** Remember Bash treats `\` as an escape character and cannot run `.ps1` scripts. Use forward slashes and `source app/.venv/Scripts/activate` instead of `app\.venv\Scripts\Activate.ps1`.
+4. Use Ubuntu for the rest of the guide. Clone into your Linux home folder to keep Linux and Windows Python environments separate. If Ubuntu already has a working Docker Engine, keep using it. Docker Desktop users can enable integration for Ubuntu in Settings → Resources.
 
 ### macOS
 
@@ -36,6 +32,7 @@ DevOps runs on Linux. **WSL2** (Windows Subsystem for Linux) gives you a real Li
 
    ```bash
    brew install git python@3.12 curl jq shellcheck
+   export PATH="$(brew --prefix python@3.12)/libexec/bin:$PATH"
    ```
 
 3. For Module 04+, install **Docker Desktop** (or **Colima** for a lightweight CLI-only option): `brew install --cask docker`.
@@ -46,7 +43,7 @@ DevOps runs on Linux. **WSL2** (Windows Subsystem for Linux) gives you a real Li
 sudo apt update && sudo apt install -y git python3 python3-venv python3-pip curl jq shellcheck
 ```
 
-For Module 04+, follow the official Docker Engine install guide for your distro, then add your user to the `docker` group so you do not need `sudo` on every command.
+For Module 04, follow the Docker Engine installation instructions for [Ubuntu](https://docs.docker.com/engine/install/ubuntu/) or [Debian](https://docs.docker.com/engine/install/debian/). Include the Compose plugin. Start Docker before running the checks below.
 
 ---
 
@@ -66,4 +63,47 @@ Python 3.12.x
 curl 8.x.x ...
 ```
 
-Need to check a tool for later modules (Docker, Kind, Helm, Terraform)? We list exact install steps inside each module right when you actually need them — no overwhelming Day 1 downloads!
+If Python reports a version below 3.12, install Python 3.12 or newer before Module 03. Keep your system Python in place.
+
+## Get the course
+
+In Bash, start in your home folder. If you already have a clone in this environment, open its top-level folder and skip cloning.
+
+```bash
+cd ~
+git clone https://github.com/Rohitkr2510/learn_devOps.git
+cd learn_devOps
+ls modules
+```
+
+Expect four folders numbered 01 through 04. Stay in this folder for commands beginning with `modules/`.
+
+```bash
+bash modules/01-linux-and-shell/verify.sh
+bash modules/01-linux-and-shell/cleanup.sh
+```
+
+Look for `All Module 01 checks passed!` and a count of removed archives. Continue with [the first lesson](../modules/01-linux-and-shell/README.md).
+
+## Before Module 03
+
+Create a virtual environment, a private directory for the app’s Python packages. Run these commands from the repository root. If `app/.venv` belongs to another operating system, use a fresh clone.
+
+```bash
+python3 -m venv app/.venv
+source app/.venv/bin/activate
+python -m pip install -r app/requirements-dev.txt
+python -m pytest -q app/tests
+```
+
+Expect `6 passed`. In a new terminal repeat the `source` command. If Python reports missing `ensurepip`, install the matching Python virtual environment package from the Ubuntu steps above.
+
+## Before Module 04
+
+```bash
+docker info
+docker compose version
+bash modules/04-docker-and-containers/verify.sh
+```
+
+Expect a Docker server section, a Compose version and `All Module 04 checks passed! Verification stack removed.` The first build downloads images. If it fails, use [Docker troubleshooting](../modules/04-docker-and-containers/troubleshooting.md).

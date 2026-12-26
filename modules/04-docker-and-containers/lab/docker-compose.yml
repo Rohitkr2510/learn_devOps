@@ -5,7 +5,7 @@ services:
     build:
       context: ../../..
       dockerfile: modules/04-docker-and-containers/lab/Dockerfile
-    image: learn-devops-api:mod04
+    image: ${LAB_IMAGE:-learn-devops-api:mod04}
     # No host `ports:` published here — only Nginx on the internal Compose network can reach `api:8000`!
     read_only: true
     tmpfs:

@@ -7,7 +7,7 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 [Open the 36-module roadmap](PLATFORM-ROADMAP.md) for nine levels, practical checks, the first 30 days, 12 delivery packages and release targets.
 
 - [x] Map current lessons and planned releases to M00–M35 without changing existing paths.
-- [ ] Complete P01 foundation checks and record the Docker baseline.
+- [x] Complete P01 foundation checks and record the [Docker baseline and limitations](00-start-here/P01-audit.md).
 - [ ] Validate the local runner, dashboard and Docker pilot in P02–P04.
 - [ ] Deliver the expanded curriculum and incident library in P05–P10.
 - [ ] Verify exams, capstones and disconnected installation in P11–P12.

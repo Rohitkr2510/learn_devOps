@@ -2,13 +2,14 @@
 """Scaffold a new zero-to-advanced module using the standard learn_devOps layout.
 
 Example:
-    python scripts/new_module.py 01 linux-and-shell "Linux & Shell"
+    python scripts/new_module.py 05 delivery "Delivery"
 """
 
 from __future__ import annotations
 
 import html
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -29,16 +30,22 @@ def main() -> int:
         print("ERROR: <slug> must be lowercase kebab-case, e.g. linux-and-shell", file=sys.stderr)
         return 1
 
-    target = MODULES_DIR / f"{number}-{slug}"
-    if target.exists():
-        print(f"ERROR: module already exists: {target.relative_to(ROOT)}", file=sys.stderr)
+    if not title or not title.isprintable():
+        print("ERROR: provide a single printable title", file=sys.stderr)
         return 1
-
+    if any(MODULES_DIR.glob(f"{number}-*")):
+        print(f"ERROR: module number {number} already exists", file=sys.stderr)
+        return 1
+    target = MODULES_DIR / f"{number}-{slug}"
+    shell_title = shlex.quote(title)
     (target / "lab").mkdir(parents=True)
     (target / "solution").mkdir(parents=True)
 
     (target / "lab" / ".gitkeep").write_text("", encoding="utf-8")
-    (target / "solution" / ".gitkeep").write_text("", encoding="utf-8")
+    (target / "solution" / "README.md").write_text(
+        f"# Module {number} reference solution\n\nTODO: Explain the fix, commands, expected output and safe cleanup.\n",
+        encoding="utf-8",
+    )
 
     (target / "README.md").write_text(
         f"""# Module {number}: {title}
@@ -58,10 +65,23 @@ TODO: Describe the exact artifact built with the evolving Python/FastAPI app.
 - **Cost:** $0 (100% local)
 - **Tools:** TODO
 
+- **Previous lesson** — TODO
+- **Hardware and ports** — TODO
+- **Windows** — Use Ubuntu under Windows Subsystem for Linux 2. Linux and macOS learners can use Bash directly.
+
+Start in the repository root.
+
+```bash
+cd modules/{number}-{slug}
+pwd
+```
+
+The printed path should end in `modules/{number}-{slug}`.
+
 ## Big-Picture Diagram
 
 ```text
-TODO: Simple ASCII diagram
+TODO: Draw how the app and lab components connect
 ```
 
 ## Step-by-Step Build
@@ -82,11 +102,24 @@ TODO
 
 See [troubleshooting.md](troubleshooting.md) after completing the happy path.
 
+## Independent Challenge
+
+TODO: Give a new task, a measurable result and one failure to diagnose. Explain the solution in [the reference guide](solution/README.md).
+
 ## Verify & Clean Up
+
+Run [verification](verify.sh) first. Save the error if it fails. [Cleanup](cleanup.sh) should be safe to repeat.
 
 ```bash
 bash verify.sh
 bash cleanup.sh
+```
+
+Expected result after implementation
+
+```text
+All Module {number} checks passed!
+TODO: Show what cleanup removed.
 ```
 
 ## New Words Added to `GLOSSARY.md`
@@ -118,7 +151,7 @@ bash cleanup.sh
         f"""#!/usr/bin/env bash
 set -euo pipefail
 
-echo "Verifying Module {number}: {title}"
+echo "Verifying Module {number}" {shell_title}
 FAIL=0
 
 check() {{
@@ -133,13 +166,13 @@ check() {{
 }}
 
 # TODO: Replace with real checks for this module
-check "lab directory exists" test -d "lab"
+check "No checks implemented yet. See troubleshooting.md." false
 
 if [[ "${{FAIL}}" -ne 0 ]]; then
   echo "One or more checks failed. See troubleshooting.md for hints."
   exit 1
 fi
-echo "All checks passed!"
+echo "All Module {number} checks passed!"
 """,
         encoding="utf-8",
     )
@@ -148,7 +181,7 @@ echo "All checks passed!"
         f"""#!/usr/bin/env bash
 set -euo pipefail
 
-echo "Cleaning up Module {number}: {title}"
+echo "Cleaning up Module {number}" {shell_title}
 # TODO: Remove only resources explicitly created by this module.
 echo "Nothing to clean up yet."
 """,
