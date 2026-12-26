@@ -2,6 +2,12 @@
 
 > Live snapshot of where the repository stands right now. Update this at the end of every work session so any human or AI assistant can pick up with zero lost context.
 
+## Platform planning
+
+[The 36-module roadmap](PLATFORM-ROADMAP.md) is documented. No expanded module has been certified yet. The existing Phase 4 work remains separate.
+
+P01 comes next. Audit the four existing modules, starting with the fixed task identifier in Docker verification. Record repeat-run and cleanup results before building the lab runner. Keep the planned Phase 5 delivery lesson mapped to M16–M17.
+
 ## Current Phase
 
 **Phase 3 Complete Locally (branch `feat/module-04-docker-containers`) — Beginner Track ready for PR #6 & tag `v0.1.0-beginner`!**
