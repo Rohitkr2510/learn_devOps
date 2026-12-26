@@ -4,23 +4,20 @@
 
 ## Current Phase
 
-**Phase 3 In Progress (branch `feat/phase-3-sample-app`) — `app/` + CI tests complete, ready for PR #2**
+**Phase 3 In Progress (branch `feat/module-01-linux-shell`) — Module 01 & concurrency fix verified, ready for PR #3**
 
 ## What Exists Now
 
 - Initial commit `35557e1` pushed to `main` on `https://github.com/Rohitkr2510/learn_devOps`
 - PR #1 (`2edff1a`) merged: fixed all 32 `markdownlint` errors, bumped `docker-in-docker` to `:4`, and fixed `.coderabbit.yaml` (`profile: "chill"` + schema header)
-- Free CodeRabbit GitHub App installed (manual **Trigger review** checkbox until the repo reaches 10 stars); **ChatGPT Codex Connector** is also active on PRs
-- Secret Push Protection, Dependency graph, Dependabot alerts, and Copilot Autofix enabled
-- `app/main.py` (`GET /health`, `GET /tasks`, `POST /tasks`, `DELETE /tasks/{task_id}`) verified live with `curl` (2026-12-26)
-- `app/tests/test_main.py` verified locally: `5 passed, 1 warning in 0.44s` via `python -m pytest -v app/tests`
-- `app/README.md` fully documented (Git Bash / PowerShell / WSL2 notes, status codes, harmless log explanations, `pytest` import-path gotcha, and verified outputs)
-- `.github/workflows/ci-validate.yml` now runs `test-sample-app` (`python -m pytest -v app/tests`) on every PR
+- PR #2 merged: FastAPI Task API (`app/`), `pytest` suite, full beginner docs, and `test-sample-app` CI job (6/6 checks passed!)
+- Concurrency race-condition fix in `app/main.py` (`threading.Lock()`) + regression test verified locally: `6 passed, 1 warning in 0.51s`
+- Module 01 (`modules/01-linux-and-shell/`) verified locally: `analyze_logs.sh`, `backup_app.sh`, `verify.sh` passed, and `cleanup.sh` verified idempotent across 2 consecutive runs (2026-12-26)
 
 ## Immediate Next Actions
 
-1. **You (2 min):** Commit and push `feat/phase-3-sample-app`, open PR #2, verify all 6 CI checks pass green, and merge to `main`.
-2. **Next:** Scaffold and build **Module 01: Linux & Shell** (`modules/01-linux-and-shell/`)!
+1. **You (2 min):** Commit and push `feat/module-01-linux-shell`, open PR #3 (watch **ShellCheck** run for the first time in CI + all 6 checks!), and merge to `main`.
+2. **Next:** Start **Module 02: Git & GitHub** (`modules/02-git-and-github/`).
 
 ## Deferred Until Phase 4
 

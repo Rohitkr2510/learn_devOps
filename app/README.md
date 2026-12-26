@@ -15,7 +15,7 @@ This folder holds the **single tiny Task & Notes API** that evolves from Module 
 | `POST` | `/tasks` | Create a new task (`{"title": "..."}`) | `201 Created` |
 | `DELETE` | `/tasks/{task_id}` | Delete a task by ID (`404` if missing) | `204 No Content` |
 
-> **Intentional limitation (for now):** Tasks are stored in a Python list in memory (`tasks = []`). Restarting the server wipes all tasks — we will solve that later with a real database and Docker volumes!
+> **Intentional limitation (for now):** Tasks are stored in a Python list in memory (`tasks = []`). Restarting the server wipes all tasks — we will solve that later with a real database and Docker volumes! (We **do** guard `tasks` and `next_id` with a `threading.Lock()` because FastAPI runs `def` endpoints in a threadpool, preventing a race condition where concurrent `POST /tasks` requests could receive duplicate IDs.)
 
 ---
 
@@ -129,15 +129,16 @@ Run this command from the repository root with your virtual environment active.
 ### Verified Expected Output (2026-12-26)
 
 ```text
-collected 5 items
+collected 6 items
 
-app/tests/test_main.py::test_health_returns_ok PASSED      [ 20%]
-app/tests/test_main.py::test_create_and_list_tasks PASSED  [ 40%]
-app/tests/test_main.py::test_delete_task_and_do_not_reuse_id PASSED [ 60%]
-app/tests/test_main.py::test_delete_missing_task_returns_404 PASSED [ 80%]
-app/tests/test_main.py::test_create_task_requires_title PASSED [100%]
+app/tests/test_main.py::test_health_returns_ok PASSED      [ 16%]
+app/tests/test_main.py::test_create_and_list_tasks PASSED  [ 33%]
+app/tests/test_main.py::test_delete_task_and_do_not_reuse_id PASSED [ 50%]
+app/tests/test_main.py::test_delete_missing_task_returns_404 PASSED [ 66%]
+app/tests/test_main.py::test_create_task_requires_title PASSED [ 83%]
+app/tests/test_main.py::test_concurrent_create_tasks_assigns_unique_ids PASSED [100%]
 
-================= 5 passed, 1 warning in 0.44s ==================
+================= 6 passed, 1 warning in 0.51s ==================
 ```
 
 *(Note: The `StarletteDeprecationWarning` saying `Using httpx with starlette.testclient is deprecated; install httpx2 instead` is a harmless warning from Starlette and does not affect test results.)*
