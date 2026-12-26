@@ -87,6 +87,8 @@ Look for `All Module 01 checks passed!` and a count of removed archives. Continu
 
 ## Choose a workflow
 
+For a visual course with progress tracking, follow the [learning dashboard guide](07-dashboard.md). It uses the same labs as the terminal runner.
+
 Use [the local runner](06-local-runner.md) for disposable sessions. Its `./devops setup` command installs a separate Python environment for the runner. The steps below are for running the original lesson scripts directly.
 
 ## Before Module 03

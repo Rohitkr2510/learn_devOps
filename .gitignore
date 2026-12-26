@@ -47,3 +47,10 @@ desktop.ini
 !.vscode/settings.json
 !.vscode/extensions.json
 .idea/
+
+# Local learning dashboard
+platform/frontend/node_modules/
+platform/frontend/dist/
+platform/frontend/test-results/
+platform/frontend/playwright-report/
+*.sqlite3*

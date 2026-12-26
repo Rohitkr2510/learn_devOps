@@ -15,6 +15,16 @@ The four beginner labs run locally without a cloud account or paid subscription.
 
 ---
 
+## Open the learning dashboard
+
+Follow [dashboard setup](00-start-here/07-dashboard.md) once to install dependencies and build the interface. From the repository root in Bash, start it with:
+
+```bash
+./devops start
+```
+
+Open `http://127.0.0.1:8765` when the terminal prints that address. Read the lessons, explore the animated slides and verify a lab. The dashboard saves your place on this computer.
+
 ## Try the local lab runner
 
 In Bash from the repository root, use Python 3.12 or newer. On Windows, run these commands in Ubuntu under Windows Subsystem for Linux 2 (WSL2).

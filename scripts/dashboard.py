@@ -1,0 +1,177 @@
+"""Loopback-only learning service. Lab commands run through the P02 launcher."""
+import hashlib
+import re
+import sqlite3
+import subprocess
+import sys
+import uuid
+from contextlib import contextmanager
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from scripts import lab_runner as runner
+
+ROOT = runner.ROOT
+UI = ROOT / "platform/frontend/dist"
+FILES = ("README.md", "slides.html", "troubleshooting.md", "verify.sh", "cleanup.sh",
+         "lab/docker-compose.yml", "lab/nginx.conf", "lab/Dockerfile", "lab/git_practice.sh")
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+
+@app.middleware("http")
+async def local_only(request: Request, call_next):
+    host = request.headers.get("host", "")
+    if not re.fullmatch(r"(127\.0\.0\.1|localhost)(:[0-9]+)?", host):
+        return JSONResponse({"detail": "Use localhost"}, status_code=403)
+    if request.method not in ("GET", "HEAD") and (
+        request.headers.get("origin") != f"http://{host}"
+        or request.headers.get("x-devops-dashboard") != "1"
+    ):
+        return JSONResponse({"detail": "Use the local dashboard"}, status_code=403)
+    response = await call_next(request)
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@contextmanager
+def database():
+    runner.HOME.mkdir(mode=0o700, exist_ok=True, parents=True)
+    db = sqlite3.connect(runner.HOME / "learning.sqlite3", timeout=10)
+    db.row_factory = sqlite3.Row
+    try:
+        with db:
+            db.executescript("""
+            CREATE TABLE IF NOT EXISTS profile (
+                id INTEGER PRIMARY KEY, prefix TEXT NOT NULL, theme TEXT DEFAULT 'light',
+                last_module TEXT);
+            CREATE TABLE IF NOT EXISTS progress (
+                module TEXT, version TEXT, tab TEXT DEFAULT 'lesson', section INTEGER DEFAULT 0,
+                slide INTEGER DEFAULT 0, studied INTEGER DEFAULT 0, verified INTEGER DEFAULT 0,
+                PRIMARY KEY(module, version));
+            CREATE TABLE IF NOT EXISTS attempts (
+                id INTEGER PRIMARY KEY, module TEXT, version TEXT, action TEXT,
+                passed INTEGER, output TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
+            """)
+            db.execute("INSERT OR IGNORE INTO profile(id,prefix) VALUES(1,?)",
+                       ("web-" + uuid.uuid4().hex[:16],))
+            yield db
+    finally:
+        db.close()
+
+
+def lesson(key):
+    item = runner.catalog().get(key)
+    if not item:
+        raise HTTPException(404, "Unknown lesson")
+    return item["folder"]
+
+
+def version(folder):
+    digest = hashlib.sha256()
+    for filename in (*FILES, "module.yaml"):
+        path = folder / filename
+        if path.is_file():
+            digest.update(path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def workspace(db, key):
+    return db.execute("SELECT prefix FROM profile").fetchone()[0] + "-" + key
+
+
+def active(db, key):
+    path = runner.HOME / "sessions" / workspace(db, key)
+    return (path / ".session.json").is_file()
+
+
+@app.get("/api/course")
+def course():
+    with database() as db:
+        profile = db.execute("SELECT theme,last_module FROM profile").fetchone()
+        modules = []
+        for key, item in runner.catalog().items():
+            rev = version(item["folder"])
+            row = db.execute("SELECT * FROM progress WHERE module=? AND version=?", (key, rev)).fetchone()
+            latest = db.execute("SELECT * FROM attempts WHERE module=? AND version=? ORDER BY id DESC LIMIT 1",
+                                (key, rev)).fetchone()
+            modules.append(dict(id=key, title=item["title"], active=active(db, key),
+                                progress=dict(row) if row else {}, latest=dict(latest) if latest else None))
+        return dict(**profile, modules=modules)
+
+
+@app.get("/api/activity")
+def activity():
+    with database() as db:
+        return [dict(r) for r in db.execute("SELECT * FROM attempts ORDER BY id DESC LIMIT 50")]
+
+
+@app.get("/api/content/{key}")
+def content(key: str):
+    folder = lesson(key)
+    files = {name: (folder / name).read_text(encoding="utf-8")
+             for name in FILES if (folder / name).is_file()}
+    files["../../.dockerignore"] = (ROOT / ".dockerignore").read_text(encoding="utf-8")
+    files["../../00-start-here/03-setup-local.md"] = (
+        ROOT / "00-start-here/03-setup-local.md").read_text(encoding="utf-8")
+    return files
+
+
+class Position(BaseModel):
+    tab: Literal["lesson", "slides", "lab", "help"]
+    section: int = Field(default=0, ge=0, le=200)
+    slide: int = Field(default=0, ge=0, le=1000)
+    studied: bool = False
+
+
+@app.post("/api/position/{key}")
+def position(key: str, data: Position):
+    rev = version(lesson(key))
+    with database() as db:
+        db.execute("UPDATE profile SET last_module=?", (key,))
+        db.execute("""INSERT INTO progress(module,version,tab,section,slide,studied)
+                      VALUES(?,?,?,?,?,?) ON CONFLICT(module,version) DO UPDATE SET
+                      tab=excluded.tab,section=excluded.section,slide=excluded.slide,
+                      studied=max(studied,excluded.studied)""",
+                   (key, rev, data.tab, data.section, data.slide, data.studied))
+    return {"saved": True}
+
+
+@app.post("/api/theme/{theme}")
+def theme(theme: Literal["light", "dark"]):
+    with database() as db:
+        db.execute("UPDATE profile SET theme=?", (theme,))
+    return {"theme": theme}
+
+
+@app.post("/api/lab/{key}/{action}")
+def lab(key: str, action: Literal["start", "verify", "reset", "stop"]):
+    rev = version(lesson(key))
+    with database() as db:
+        name = workspace(db, key)
+        if active(db, key) == (action == "start"):
+            raise HTTPException(409, "Session changed. Refresh the page and try again.")
+    # No shell, user-defined commands, paths or session names cross this boundary.
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "devops"), "--session", name, "lab", action, key],
+        cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, errors="replace",
+    )
+    passed = result.returncode == 0
+    output = re.sub(r"\x1b\[[0-9;]*m", "", result.stdout)[-16000:]
+    with database() as db:
+        db.execute("INSERT INTO attempts(module,version,action,passed,output) VALUES(?,?,?,?,?)",
+                   (key, rev, action, passed, output))
+        if passed and action == "verify":
+            db.execute("""INSERT INTO progress(module,version,verified) VALUES(?,?,1)
+                          ON CONFLICT(module,version) DO UPDATE SET verified=1""", (key, rev))
+    return {"output": output, "passed": passed}
+
+
+# Imported by API tests without building the frontend.
+app.mount("/", StaticFiles(directory=UI, html=True, check_dir=False), name="dashboard")

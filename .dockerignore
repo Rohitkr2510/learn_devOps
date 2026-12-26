@@ -25,3 +25,6 @@ scripts
 app/tests
 app/requirements-dev.txt
 *.md
+platform
+tests
+*.sqlite3*
