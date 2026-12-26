@@ -1,0 +1,100 @@
+# Run a local lab with ./devops
+
+The command-line interface (CLI) is a Python program that prepares a disposable copy of one lesson. A **session** is that copy plus any services it starts. You can practice in the copy without editing your original lesson.
+
+Use Bash in the repository root on Linux or macOS. On Windows, open Ubuntu under Windows Subsystem for Linux 2 (WSL2). PowerShell users can enter Ubuntu with `wsl -d Ubuntu` and then open the clone in Bash. The launcher needs Python 3.12 or newer. Follow [local setup](03-setup-local.md) for system tools.
+
+## Check your computer
+
+```bash
+./devops modules
+./devops doctor
+```
+
+Expected module list
+
+```text
+01  Linux and shell  (30s)
+02  Git and GitHub  (45s)
+03  Networking and the web  (45s)
+04  Docker and containers  (300s)
+```
+
+Doctor reports the Python version, logical processors, memory and free session storage in gibibytes (GiB). It checks tools and probes preferred ports on your computer. A port is a numbered entry point for a network service. A busy port produces an alternate suggestion. The actual number is chosen at startup.
+
+Expect one result per lab. For example, `[PASS] 01 Linux and shell` means you can start Module 01. Doctor exits with code 1 if any module lacks a dependency. You can still run the ones that passed.
+
+Before Module 03, install the Python dependencies once if doctor reports them missing.
+
+```bash
+./devops setup
+./devops doctor
+```
+
+Expect `[PASS] Installed app dependencies in` followed by a private environment path. This downloads packages listed in the app requirements. Install Python with virtual environment support and pip first. Setup leaves system packages, Git, Docker and your existing app environment alone. Module 04 requires a running Docker engine with the Compose plugin. The first build needs network access.
+
+## Complete your first session
+
+```bash
+./devops lab start 01
+./devops lab status
+./devops lab verify 01
+```
+
+Expect a log summary with `Total requests: 18`, a backup path and a session directory. Verification ends with `[PASS] Verified 01 in default`. Open the printed directory in your editor to inspect the files. Keep issuing launcher commands from the original repository root.
+
+Try changing a response code in the session copy of `lab/sample_app.log`. Run verification again and read the failed count. Then restore the lesson.
+
+```bash
+./devops lab reset
+./devops lab verify
+./devops stop
+./devops stop
+```
+
+Reset discards this session’s edits and tasks, then starts a fresh copy from the checkout. Save anything you want to keep elsewhere first. The verification should pass again. The first stop prints `[PASS] Removed session default`. The second prints `Nothing to clean up.` Both `lab cleanup` and `lab stop` do the same as `stop`.
+
+## Run two labs together
+
+```bash
+./devops lab start 03 --session web
+./devops lab start 04 --session containers
+./devops lab verify 03 --session web
+./devops lab verify 04 --session containers
+```
+
+Both labs prefer port 18080. Expect two different local proxy addresses and an `[INFO]` line if the preferred port was occupied. Open each printed health address in a browser. Both should show `{"status":"ok"}`. Use `./devops lab status --session web` to find the address again.
+
+```bash
+./devops stop --session web
+./devops stop --session containers
+```
+
+Expect one removal message for each name. A session holds one module at a time. Use lowercase letters, digits and hyphens, starting with a letter or digit. Omitting the name always selects `default`.
+
+| Lab | Start | Verify |
+| --- | --- | --- |
+| 01 | Analyze logs and back up app source | Check response counts and archive contents |
+| 02 | Create a disposable practice Git repository | Check your current notes and history without recreating them |
+| 03 | Start FastAPI and a Python proxy on local ports | Check the live service, then run the outage drill on a temporary pair of ports |
+| 04 | Build and start a unique Docker Compose project | Check the live project and delete only the task created by verification |
+
+## Limits and recovery
+
+- Sessions live under `~/.local/state/learn-devops/` by default, separated by checkout path. Setting `XDG_STATE_HOME` changes the storage base. Stop your sessions before moving a clone or changing this setting.
+- Each module’s `module.yaml` uses the JavaScript Object Notation (JSON) subset of YAML (YAML Ain’t Markup Language). It declares tools, preferred ports, memory in mebibytes (MiB), processor time and command timeout. The module list shows the timeout per command.
+- Linux lab scripts get 512 MiB of address space and 60 seconds of processor time per process. On macOS the runner applies the processor limit only. Module 03 stops its live proxy after one hour. Run reset to restart it.
+- Each running Docker service gets one processor, 512 MiB and a maximum of 128 processes. These limits exclude image builds and the host Docker client. Docker sessions remain active until stopped. Use trusted lesson files. Separate working directories and process limits do not sandbox arbitrary shell code.
+- To shorten a verification run, use `./devops lab verify --timeout 10`. A timeout returns code 124. Failed startup triggers cleanup. Failed verification leaves the session available for debugging. If Docker is stopped, restart it and retry cleanup.
+- If an address changes or the live service stops, check `lab status` and reset the selected session. A reset can recover from a broken editable Compose file. If a folder is unrecognized, the runner refuses to delete it. Inspect the folder before taking further action.
+
+## Maintainer checks
+
+From the root, use a Python environment with the app dependencies installed, as in [local setup](03-setup-local.md).
+
+```bash
+python -m unittest discover -s tests -v
+TEST_DOCKER=1 python -m unittest discover -s tests -v
+```
+
+The first run skips the Docker integration check. The second needs Docker and should report eight passing tests. It includes two concurrent sessions, a deliberate startup timeout and recovery from a broken Compose file.

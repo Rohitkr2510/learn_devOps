@@ -1,0 +1,128 @@
+"""Integration checks for the local runner. No changes to a learner's sessions."""
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+from scripts import lab_runner as runner
+
+
+class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.env = dict(os.environ, XDG_STATE_HOME=tmp.name)
+        self.home = self.base / "learn-devops" / runner.HOME.name
+        self.root = self.home / "sessions" / "default"
+
+    def cli(self, *args, code=0):
+        result = subprocess.run([sys.executable, str(runner.ROOT / "devops"), *args],
+                                cwd=self.base, env=self.env, text=True, timeout=360,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        self.assertEqual(result.returncode, code, result.stdout)
+        return result.stdout
+
+    def test_catalog_and_bad_inputs(self):
+        listing = self.cli("modules")
+        for key in ("01", "02", "03", "04"):
+            self.assertIn(key, listing)
+        self.cli("lab", "start", "05", code=1)
+        self.cli("lab", "start", "01", "--session", "../outside", code=2)
+        self.cli("--timeout", "0", "lab", "start", "01", code=2)
+        self.cli("lab", "verify", code=1)
+
+    def test_metadata_limits(self):
+        folder = self.base / "modules/01-sample"
+        folder.mkdir(parents=True)
+        data = json.loads((runner.catalog()["01"]["folder"] / "module.yaml").read_text())
+        data["memory_mib"] = -1
+        (folder / "module.yaml").write_text(json.dumps(data))
+        with mock.patch.object(runner, "ROOT", self.base):
+            with self.assertRaisesRegex(ValueError, "memory_mib"):
+                runner.catalog()
+
+    def test_refuses_unowned_or_linked_workspaces(self):
+        self.root.mkdir(parents=True)
+        self.cli("stop", code=1)
+        self.root.rmdir()
+        self.root.symlink_to(self.base, target_is_directory=True)
+        self.cli("stop", code=1)
+        self.assertTrue(self.root.is_symlink())
+
+    def test_verify_reset_and_cleanup_are_scoped(self):
+        self.cli("lab", "start", "01")
+        self.cli("lab", "verify", "01")
+        self.cli("lab", "start", "02", "--session", "second")
+        self.cli("lab", "verify", "02", code=1)
+        self.cli("lab", "start", "01", code=1)
+        sample = next(self.root.glob("modules/*/lab/sample_app.log"))
+        sample.write_text("broken")
+        self.cli("lab", "verify", code=1)
+        self.cli("lab", "reset")
+        self.cli("lab", "verify")
+        self.cli("stop")
+        self.cli("lab", "cleanup")
+        self.assertFalse(self.root.exists())
+        notes = next((self.root.parent / "second").glob("modules/*/sandbox/notes.txt"))
+        notes.write_text("user change")
+        self.cli("--session", "second", "lab", "verify", code=1)
+        self.assertEqual(notes.read_text(), "user change")
+        self.cli("lab", "reset", "--session", "second")
+        self.cli("--session", "second", "lab", "verify")
+        self.cli("stop", "--session", "second")
+
+    def test_timeout_preserves_workspace(self):
+        self.cli("lab", "start", "01")
+        check = next(self.root.glob("modules/*/verify.sh"))
+        check.write_text("sleep 20 & wait")
+        self.cli("lab", "verify", "--timeout", "1", code=124)
+        self.assertTrue(check.exists())
+        self.cli("stop")
+
+    def test_port_conflict(self):
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            sock.listen()
+            port = sock.getsockname()[1]
+            ports = runner.allocate([port, port])
+            self.assertNotIn(port, ports)
+            self.assertEqual(len(set(ports)), 2)
+
+    def test_live_proxy(self):
+        self.cli("lab", "start", "03")
+        try:
+            ports = json.loads((self.root / ".session.json").read_text())["ports"]
+            self.cli("lab", "verify", "03")
+            with socket.create_connection(("127.0.0.1", ports[-1]), timeout=2):
+                pass
+        finally:
+            self.cli("stop")
+        for port in ports:
+            with self.assertRaises(OSError):
+                socket.create_connection(("127.0.0.1", port), timeout=1)
+
+    @unittest.skipUnless(os.getenv("TEST_DOCKER") == "1", "opt in with TEST_DOCKER=1")
+    def test_docker_collision_and_timeout(self):
+        self.cli("lab", "start", "03")
+        try:
+            self.cli("--timeout", "1", "--session", "slow", "lab", "start", "04", code=124)
+            self.assertFalse((self.root.parent / "slow").exists())
+            self.cli("--session", "web", "lab", "start", "04")
+            try:
+                self.cli("--session", "web", "lab", "verify")
+                self.cli("lab", "reset")
+                self.cli("--session", "web", "lab", "verify")
+                config = next((self.root.parent / "web").glob("modules/*/lab/docker-compose.yml"))
+                config.write_text("broken: [")
+                self.cli("--session", "web", "lab", "reset")
+                self.cli("--session", "web", "lab", "verify")
+            finally:
+                self.cli("--session", "web", "stop")
+        finally:
+            self.cli("stop")

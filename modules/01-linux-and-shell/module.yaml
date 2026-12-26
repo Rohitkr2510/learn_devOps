@@ -1,0 +1,15 @@
+{
+  "id": "01",
+  "title": "Linux and shell",
+  "tools": [
+    "bash",
+    "tar",
+    "awk",
+    "grep",
+    "sed"
+  ],
+  "ports": [],
+  "timeout_seconds": 30,
+  "memory_mib": 512,
+  "cpu_seconds": 60
+}

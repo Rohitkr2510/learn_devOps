@@ -38,8 +38,9 @@ cleanup_procs() {
     wait "${APP_PID}" >/dev/null 2>&1 || true
   fi
   rm -rf -- "${RUN_DIR}"
+  if [[ "${1:-}" == "--serve" ]]; then rm -f .ready; fi
 }
-trap cleanup_procs EXIT
+trap 'cleanup_procs "${1:-}"' EXIT
 
 # Prefer project venv Python so uvicorn is available on Windows Git Bash, Linux, and macOS
 if [[ "${OSTYPE}" == msys* && -x "${REPO_ROOT}/app/.venv/Scripts/python.exe" ]]; then
@@ -127,6 +128,17 @@ fi
 if (( FAIL )) || ! kill -0 "${APP_PID}" 2>/dev/null || ! kill -0 "${PROXY_PID}" 2>/dev/null; then
   fail "Lab startup failed" "Check both ports and the local Python environment."
   exit 1
+fi
+
+# The local runner requests a live proxy. Leave the destructive 502 drill
+# to a separate verification run on another pair of ports.
+if [[ "${1:-}" == "--serve" ]]; then
+  touch .ready
+  while [[ ! -e .stop ]] && (( SECONDS < 3600 )); do
+    kill -0 "${APP_PID}" && kill -0 "${PROXY_PID}" || exit 1
+    sleep 0.25
+  done
+  exit 0
 fi
 
 HEALTH_RESP="$(curl --noproxy "*" --max-time 5 -sS -i "${PROXY_URL}/health" 2>&1 || true)"

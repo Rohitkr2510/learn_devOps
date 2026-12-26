@@ -1,0 +1,16 @@
+{
+  "id": "04",
+  "title": "Docker and containers",
+  "tools": [
+    "bash",
+    "docker",
+    "curl",
+    "python3"
+  ],
+  "ports": [
+    18080
+  ],
+  "timeout_seconds": 300,
+  "memory_mib": 512,
+  "cpu_seconds": 60
+}

@@ -1,0 +1,12 @@
+{
+  "id": "02",
+  "title": "Git and GitHub",
+  "tools": [
+    "bash",
+    "git"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "memory_mib": 512,
+  "cpu_seconds": 60
+}

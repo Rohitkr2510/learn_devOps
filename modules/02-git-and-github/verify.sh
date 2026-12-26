@@ -24,7 +24,9 @@ else
   fail "lab/git_practice.sh has syntax errors" "Run: bash -n lab/git_practice.sh"
 fi
 
-if bash "${PRACTICE}" >/dev/null; then
+if [[ "${1:-}" == "--existing" ]]; then
+  [[ -f "${SANDBOX}/.git/learn-devops-mod02" ]] || { fail "Missing practice repository" "Reset the lab."; exit 1; }
+elif bash "${PRACTICE}" >/dev/null; then
   pass "lab/git_practice.sh executed cleanly"
 else
   fail "lab/git_practice.sh exited non-zero" "Run: bash lab/git_practice.sh to inspect the error."

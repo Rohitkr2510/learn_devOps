@@ -8,7 +8,8 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 
 - [x] Map current lessons and planned releases to M00–M35 without changing existing paths.
 - [x] Complete P01 foundation checks and record the [Docker baseline and limitations](00-start-here/P01-audit.md).
-- [ ] Validate the local runner, dashboard and Docker pilot in P02–P04.
+- [x] Validate the [P02 local lab runner](00-start-here/06-local-runner.md) with isolated sessions, port conflicts, timeouts and scoped cleanup.
+- [ ] Validate the dashboard and Docker pilot in P03–P04.
 - [ ] Deliver the expanded curriculum and incident library in P05–P10.
 - [ ] Verify exams, capstones and disconnected installation in P11–P12.
 

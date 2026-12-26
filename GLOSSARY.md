@@ -53,7 +53,7 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **Image (Container Image):** A read-only snapshot built from a Dockerfile that you can launch into one or more running containers.
 - **IP Address & Port:** A computer's street address (`127.0.0.1`) plus the specific apartment door number (`8000`, `8080`) where one app listens.
 - **Ingress:** A Kubernetes traffic cop that routes external web requests to the right internal service.
-- **JSON / YAML:** Human-readable text formats used to store settings, API payloads, and configuration files.
+- **JSON (JavaScript Object Notation) / YAML (YAML Ain’t Markup Language):** Human-readable text formats used to store settings, API payloads, and configuration files.
 - **Kind (Kubernetes in Docker):** A free tool that runs a real local Kubernetes cluster inside Docker containers on your laptop.
 - **Kubernetes (K8s):** A system that automatically runs, scales, restarts, and connects containers across one or many machines.
 - **Lint / Linter:** An automated checker that spots formatting mistakes, typos, or bad habits in code and config files before you run them.
@@ -83,4 +83,5 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **Uvicorn:** A lightweight Python ASGI web server that runs FastAPI apps.
 - **venv (Virtual Environment):** An isolated folder holding a project's own Python packages so different projects never clash.
 - **VPC (Virtual Private Cloud):** Your own isolated private network inside a cloud provider (or emulated locally).
+- **XDG_STATE_HOME:** The desktop setting that tells a program where to store local state across runs.
 - **WSL2 (Windows Subsystem for Linux):** A real Linux terminal built into Windows so Windows users can run native DevOps commands.

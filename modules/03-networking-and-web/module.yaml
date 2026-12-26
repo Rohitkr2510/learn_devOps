@@ -1,0 +1,16 @@
+{
+  "id": "03",
+  "title": "Networking and the web",
+  "tools": [
+    "bash",
+    "curl",
+    "python3"
+  ],
+  "ports": [
+    18000,
+    18080
+  ],
+  "timeout_seconds": 45,
+  "memory_mib": 512,
+  "cpu_seconds": 60
+}

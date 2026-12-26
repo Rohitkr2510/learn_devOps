@@ -8,6 +8,7 @@ Example:
 from __future__ import annotations
 
 import html
+import json
 import re
 import shlex
 import sys
@@ -41,6 +42,9 @@ def main() -> int:
     (target / "lab").mkdir(parents=True)
     (target / "solution").mkdir(parents=True)
 
+    metadata = {"id": number, "title": title, "tools": ["bash"], "ports": [],
+                "timeout_seconds": 60, "memory_mib": 512, "cpu_seconds": 60, "draft": True}
+    (target / "module.yaml").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     (target / "lab" / ".gitkeep").write_text("", encoding="utf-8")
     (target / "solution" / "README.md").write_text(
         f"# Module {number} reference solution\n\nTODO: Explain the fix, commands, expected output and safe cleanup.\n",
