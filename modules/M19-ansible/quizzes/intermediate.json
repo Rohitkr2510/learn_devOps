@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Two hosts need the same release setting. Which approach prevents changes on a second run?",
+    "choices": [
+      "Declare the exact contents with the copy module",
+      "Configure only the first host",
+      "Append a setting every time"
+    ],
+    "answer": 0,
+    "hint": "The copy task creates the missing configuration file on each host.",
+    "explanation": "Compare both files and both run summaries. A skipped host would give incomplete evidence. Inspect the resulting files and require two successful recaps with zero changes on the second pass."
+  }
+]

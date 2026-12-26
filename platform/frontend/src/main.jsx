@@ -235,7 +235,13 @@ function Overview({ course, open }) {
         </section>
       )}
       <div className="section-title">
-        <h2>{modules[0].frames ? 'Beginner modules' : 'Original labs'}</h2>
+        <h2>
+          {modules[0].level === 4
+            ? 'Delivery and automation'
+            : modules[0].frames
+              ? 'Beginner modules'
+              : 'Original labs'}
+        </h2>
         <a href="#curriculum">
           View curriculum <ArrowRight />
         </a>
@@ -724,30 +730,33 @@ function App() {
     }
   }
   const m = course.modules.find((x) => x.id === page)
-  const expanded = m ? !!m.frames : (track ?? (course.last_module || 'M00').startsWith('M'))
+  const group = (item) =>
+    !item?.frames ? 'Original labs' : item.level === 4 ? 'Delivery and automation' : 'Beginner path'
+  const last = course.modules.find((item) => item.id === course.last_module)
+  const expanded = m ? group(m) : (track ?? (last ? group(last) : 'Beginner path'))
   for (const item of course.modules) {
     if (item.frames)
       details[item.id] = [
-        [Terminal, Terminal, Network, Box][item.level],
+        [Terminal, Terminal, Network, Box, GitBranch][item.level],
         item.challenge,
-        ['blue', 'orange', 'purple', 'teal'][item.level],
+        ['blue', 'orange', 'purple', 'teal', 'orange'][item.level],
       ]
   }
-  const path = { ...course, modules: course.modules.filter((item) => !!item.frames === expanded) }
+  const path = { ...course, modules: course.modules.filter((item) => group(item) === expanded) }
   return (
     <>
       <Header page={page} theme={theme} toggle={toggle} />
       <main className="wrap">
         {!m && page !== 'activity' && (
           <div className="row" style={{ marginBottom: '1.4rem' }}>
-            {[true, false].map((value) => (
+            {['Beginner path', 'Delivery and automation', 'Original labs'].map((value) => (
               <button
                 key={String(value)}
                 className={value === expanded ? '' : 'outline'}
                 aria-pressed={value === expanded}
                 onClick={() => selectTrack(value)}
               >
-                {value ? 'Beginner path' : 'Original labs'}
+                {value}
               </button>
             ))}
           </div>

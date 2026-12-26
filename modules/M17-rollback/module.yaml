@@ -1,0 +1,44 @@
+{
+  "id": "M17",
+  "prerequisites": [
+    "M16"
+  ],
+  "services": [
+    "FastAPI",
+    "PostgreSQL"
+  ],
+  "title": "Continuous delivery and rollback",
+  "level": 4,
+  "challenge": "A new task service starts but its task list returns an error. How can you recover the original record?",
+  "options": [
+    "Recreate the database with an empty volume",
+    "Restart the faulty image",
+    "Restore the previous application image and keep the database"
+  ],
+  "frames": [
+    [
+      "Baseline",
+      "POST /tasks",
+      "Record the newly created task number and title in PostgreSQL."
+    ],
+    [
+      "Detect",
+      "GET /tasks → 503",
+      "A status of 503 means the task list is unavailable even though the health endpoint responds."
+    ],
+    [
+      "Recover",
+      "GET /tasks → 200",
+      "After changing only the application version, compare the response against the original record."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 300,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}

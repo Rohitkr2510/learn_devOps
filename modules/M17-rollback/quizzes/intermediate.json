@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "A new task service starts but its task list returns an error. How can you recover the original record?",
+    "choices": [
+      "Restore the previous application image and keep the database",
+      "Recreate the database with an empty volume",
+      "Restart the faulty image"
+    ],
+    "answer": 0,
+    "hint": "A status of 503 means the task list is unavailable even though the health endpoint responds.",
+    "explanation": "After changing only the application version, compare the response against the original record. A rollback repairs application behaviour. Data compatibility still matters. Check saved rows before declaring recovery."
+  }
+]

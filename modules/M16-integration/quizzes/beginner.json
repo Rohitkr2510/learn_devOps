@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What should block a release?",
+    "choices": [
+      "Failed contract test",
+      "New tag name",
+      "Short build time"
+    ],
+    "answer": 0,
+    "hint": "A disposable image contains the changed task service. No release tag exists yet.",
+    "explanation": "Continuous integration (CI) runs checks whenever a change enters a shared project. An image tag is a movable label. Promote the exact package that passed the checks so another build cannot change what you ship."
+  }
+]

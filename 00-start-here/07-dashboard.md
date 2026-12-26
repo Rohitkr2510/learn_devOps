@@ -1,6 +1,6 @@
 # Use the local learning dashboard
 
-The dashboard puts 16 beginner lessons and four original lessons, animated slides and practice labs in your browser. It runs on your own computer. There is one local learner profile per checkout. No sign-in or cloud subscription is needed.
+The dashboard puts 16 beginner lessons, four delivery lessons and four original lessons, animated slides and practice labs in your browser. It runs on your own computer. There is one local learner profile per checkout. No sign-in or cloud subscription is needed.
 
 ## First launch
 
@@ -44,7 +44,7 @@ Select **Simulation** in any module. Animate a log pipeline, a Git merge, a web 
 
 In the new labs, start the workspace, select a proposed repair and choose **Verify**. Read the evidence before retrying. Stop the session when you finish. For M10, M14 and M15 run `./devops prepare-offline` first and look for `[PASS] Offline images ready`. The independent PostgreSQL project needs a separate first build.
 
-Under **Quiz**, choose Beginner, Intermediate or Advanced. M00–M15 have one question per level. Modules 01–03 have three questions per level. Module 04 has 20 across its three levels. Use **Show hint**, select one answer per question, then choose **Check answers**. A score of at least 80% passes. Review the correct answers and explanations. Choose **Try again** for a fresh attempt with no retry limit.
+Under **Quiz**, choose Beginner, Intermediate or Advanced. M00–M19 have one question per level. Modules 01–03 have three questions per level. Module 04 has 20 across its three levels. Use **Show hint**, select one answer per question, then choose **Check answers**. A score of at least 80% passes. Review the correct answers and explanations. Choose **Try again** for a fresh attempt with no retry limit.
 
 The same browser tab keeps unfinished answers across reloads. Submitted results are saved in SQLite. Recent attempts lets you reopen the last ten reviews for that activity version. Your best score survives a lower retry. The dashboard shows quiz passes out of 12 separately from the original eight reading and lab steps.
 
@@ -53,7 +53,7 @@ Open the [Docker workshop](../modules/04-docker-and-containers/workshop.md) to p
 ## Continue later
 
 - **Overview** resumes the most recent unfinished module at the saved tab, lesson section or slide. After completing it, the next unfinished module is suggested.
-- **Curriculum** opens any lesson, slide deck, lab or troubleshooting guide directly. Choose **Beginner path** for M00–M15 or **Original labs** for 01–04. The two paths keep separate progress. For example, M04 teaches permissions and 04 teaches Docker. The [expanded roadmap](../PLATFORM-ROADMAP.md) tracks future content separately.
+- **Curriculum** opens any lesson, slide deck, lab or troubleshooting guide directly. Choose **Beginner path** for M00–M15, **Delivery and automation** for M16–M19 or **Original labs** for 01–04. The paths keep separate progress. For example, M04 teaches permissions and 04 teaches Docker. The [expanded roadmap](../PLATFORM-ROADMAP.md) tracks future content separately.
 - **Lab activity** shows the most recent 50 dashboard actions. Expand a row for the output. The database keeps older attempts too. Standalone terminal runs are separate.
 - Use the moon or sun button to switch themes. Changes apply to the dashboard. Each embedded slide deck retains its original styling.
 
@@ -71,6 +71,6 @@ The service listens only on the local computer. Keep it private. It runs the fou
 | --- | --- |
 | The address is already in use | Run `./devops start --port 8766` and open the new address printed in the terminal. |
 | Missing packages or build files | Run the setup and build commands above, then restart the server. |
-| A lab fails to start | Run `./devops doctor` and check the relevant module. Use Docker for 04, M10, M14 and M15. |
+| A lab fails to start | Run `./devops doctor` and check the relevant module. Use Docker for 04, M10 and M14–M19. For M16–M19 run `./devops prepare-delivery` and expect `[PASS] Delivery tools ready`. |
 | A saved session has stopped responding | Review the log and save any work you want to keep. Choose **Reset** to restore the original lab. |
 | A second tab shows old results | Refresh the page after the action completes. |

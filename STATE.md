@@ -16,7 +16,9 @@ P04 is implemented. The four modules now have 47 scored questions, 12 quiz level
 
 P05 adds M00–M15 alongside 01–04. The [beginner path](PLATFORM-ROADMAP.md) includes 48 questions, 16 simulations and 16 isolated exercises. Ubuntu verification covered both Nginx upstreams, a smaller restricted image and a PostgreSQL record recovered through the proxy after container recreation. The systemd journal, exhausted filesystem and name records use safe local models. Full release certification remains separate.
 
-Next platform task is P06, covering M16–M19. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P06 adds [delivery and automation](00-start-here/06-local-runner.md) for M16–M19 with four simulations and 12 scored questions. The release drill runs inside Docker. OpenTofu manages a two-name local inventory and Ansible configures two isolated Linux containers. Run `./devops prepare-delivery` before using this path.
+
+Next platform task is P07, covering M20–M23. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

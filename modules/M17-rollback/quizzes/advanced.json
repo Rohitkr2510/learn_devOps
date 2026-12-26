@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why check the original task after rollback?",
+    "choices": [
+      "It creates a second database",
+      "It prevents all future outages",
+      "A healthy service could be connected to an empty store"
+    ],
+    "answer": 2,
+    "hint": "After changing only the application version, compare the response against the original record.",
+    "explanation": "A rollback repairs application behaviour. Data compatibility still matters. Check saved rows before declaring recovery."
+  }
+]

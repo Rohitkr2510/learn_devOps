@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which command previews proposed changes?",
+    "choices": [
+      "tofu destroy",
+      "tofu plan",
+      "tofu apply"
+    ],
+    "answer": 1,
+    "hint": "Two local server names belong in the inventory. The exercise writes a file inside a container.",
+    "explanation": "Infrastructure as code means recording the desired environment in a file. OpenTofu uses Terraform-style configuration. Its state remembers what it managed last. A plan previews the difference between recorded and requested resources."
+  }
+]

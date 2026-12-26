@@ -1,0 +1,43 @@
+{
+  "id": "M18",
+  "prerequisites": [
+    "M17"
+  ],
+  "services": [
+    "OpenTofu"
+  ],
+  "title": "Reproducible infrastructure with OpenTofu",
+  "level": 4,
+  "challenge": "A temporary override reduced the inventory from two servers to one. How do you return to the declared inventory?",
+  "options": [
+    "Apply the default configuration and plan again",
+    "Keep applying the one-server override",
+    "Only preview the repair"
+  ],
+  "frames": [
+    [
+      "Declare",
+      "replicas = 2",
+      "Two local server names belong in the inventory. The exercise writes a file inside a container."
+    ],
+    [
+      "Detect",
+      "tofu plan -detailed-exitcode",
+      "After a one-server override, exit code 2 means a change is proposed. Code 1 signals an error."
+    ],
+    [
+      "Converge",
+      "tofu apply",
+      "Apply the saved repair plan. A fresh plan should exit with 0 and the inventory should contain both names."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 300,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}

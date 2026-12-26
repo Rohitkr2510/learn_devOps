@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why can a successful command still break idempotence?",
+    "choices": [
+      "It might append a duplicate line each time",
+      "Success always implies no change",
+      "A playbook can run only once"
+    ],
+    "answer": 0,
+    "hint": "Compare both files and both run summaries. A skipped host would give incomplete evidence.",
+    "explanation": "Inspect the resulting files and require two successful recaps with zero changes on the second pass."
+  }
+]
