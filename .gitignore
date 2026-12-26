@@ -37,6 +37,7 @@ scratch/
 !modules/*/lab/*.log
 modules/*/backups/
 modules/*/sandbox/
+modules/*/.run/
 
 # OS & editor files
 .DS_Store

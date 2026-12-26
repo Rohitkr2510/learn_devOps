@@ -1,5 +1,7 @@
 # Module 01: Linux & Shell
 
+> **Interactive Visual Walkthrough:** Open [slides.html](slides.html) in any browser for animated diagrams, live log-pipeline simulation, command playback, and `SIGPIPE`/`pipefail` visuals (works 100% offline).
+
 ## Why This Matters
 
 Imagine your restaurant gets 500 phone orders a night and writes every call in a paper notebook. Flipping page by page takes forever — a **shell** (like **Bash**) lets you answer *"how many orders failed?"* or *"back up today's recipes"* in **one second** with tiny reusable scripts. Almost every server, Docker container, and CI runner on Earth runs Linux and Bash!

@@ -40,6 +40,7 @@ Every module uses the **exact same beginner-friendly folder structure**:
 ```text
 modules/<number>-<topic>/
 ├── README.md           # Plain-English guide + diagram + copy-paste steps
+├── slides.html         # Interactive animated slide deck (works offline!)
 ├── lab/                # Starter workspace where you build
 ├── solution/           # Working reference (peek only after trying!)
 ├── troubleshooting.md  # "Break It & Fix It" drills + common errors

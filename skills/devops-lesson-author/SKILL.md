@@ -12,6 +12,7 @@ Write every module under `modules/<NN>-<slug>/` so a person who opened a termina
 ```text
 modules/<NN>-<slug>/
 ├── README.md           # Plain-English lesson + diagram + step-by-step build
+├── slides.html         # Offline animated HTML slide deck (concepts, commands, output)
 ├── lab/                # Starter workspace
 ├── solution/           # Working reference (spoiler warning)
 ├── troubleshooting.md  # Break-it-and-fix-it drills + common errors

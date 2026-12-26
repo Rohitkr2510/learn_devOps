@@ -1,5 +1,7 @@
 # Module 02: Git & GitHub
 
+> **Interactive Visual Walkthrough:** Open [slides.html](slides.html) in any browser for an animated commit graph, 4-zone Git flow, step-by-step merge-conflict simulator, and `git revert` walkthrough (works 100% offline).
+
 ## Why This Matters
 
 Imagine writing an essay with a teammate by emailing `final_v2_REALLY_FINAL.docx` back and forth — eventually someone overwrites the other person's paragraph! **Git** is a time-machine notebook that saves every snapshot safely on **branches**, and **GitHub** adds Pull Requests, code reviews, and automated checks on top. You already used this real workflow for PR #1, PR #2, and PR #3!

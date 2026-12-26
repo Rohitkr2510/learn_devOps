@@ -2,6 +2,7 @@
 
 Every DevOps term and acronym used in this repo, explained in **one plain sentence**. Add any new acronym here the first time you use it in a module.
 
+- **502 Bad Gateway:** An HTTP error meaning the front-door proxy/load balancer is working, but the backend app behind it is down or unreachable.
 - **API (Application Programming Interface):** A structured menu of URLs that programs use to ask another program for data or actions.
 - **Artifact:** A built output produced by a pipeline (like a container image, ZIP archive, or compiled binary).
 - **ASGI (Asynchronous Server Gateway Interface):** The standard plug that connects modern Python web frameworks like FastAPI to servers like Uvicorn.
@@ -31,17 +32,21 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **grep / awk:** Built-in Linux text tools — `grep` searches for matching lines, and `awk` slices lines into columns to count or summarize data.
 - **Helm:** A package manager for Kubernetes that bundles related YAML files into one reusable, customizable chart.
 - **HTTP:** The request-and-response language web browsers and APIs use to talk over a network.
+- **HTTP Header:** Extra metadata key/value lines sent alongside an HTTP request or response (like `Content-Type` or `X-Forwarded-By`).
 - **HTTP Status Code:** A 3-digit number summarizing an HTTP result (e.g., `200` OK, `201` Created, `204` No Content, `404` Not Found, `422` Invalid Input).
 - **IaC (Infrastructure as Code):** Defining servers, networks, and cloud resources in text files instead of clicking around in web consoles.
 - **IAM (Identity and Access Management):** Rules controlling *who* (or *what service*) is allowed to do *which* action.
 - **Image (Container Image):** A read-only snapshot built from a Dockerfile that you can launch into one or more running containers.
+- **IP Address & Port:** A computer's street address (`127.0.0.1`) plus the specific apartment door number (`8000`, `8080`) where one app listens.
 - **Ingress:** A Kubernetes traffic cop that routes external web requests to the right internal service.
 - **JSON / YAML:** Human-readable text formats used to store settings, API payloads, and configuration files.
 - **Kind (Kubernetes in Docker):** A free tool that runs a real local Kubernetes cluster inside Docker containers on your laptop.
 - **Kubernetes (K8s):** A system that automatically runs, scales, restarts, and connects containers across one or many machines.
 - **Lint / Linter:** An automated checker that spots formatting mistakes, typos, or bad habits in code and config files before you run them.
+- **localhost / 127.0.0.1:** A special address that always means "this very computer," never going out to the public internet.
 - **LocalStack:** A free local emulator that mimics AWS services inside Docker so you can practice cloud skills for \$0.
 - **Merge Conflict:** When two Git branches edit the same lines differently, asking a human to choose which lines (`<<<<<<<`, `=======`, `>>>>>>>`) to keep.
+- **Nginx:** A fast, battle-tested web server and reverse proxy commonly placed in front of backend APIs.
 - **Log:** A timestamped diary of messages an app or server prints while running.
 - **Metric:** A number measured over time (like CPU usage, error count, or request speed).
 - **Observability:** Combining logs, metrics, and traces so you can figure out *why* a system broke without guessing.

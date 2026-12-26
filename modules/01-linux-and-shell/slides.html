@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Module 01: Linux &amp; Shell — Interactive Slides</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #192442;
+      --border: #2a3963;
+      --text: #e8eefc;
+      --muted: #9eb0da;
+      --cyan: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #fb7185;
+      --violet: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+    .bg-glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(60rem 30rem at 15% 10%, rgba(56,189,248,.12), transparent 60%),
+        radial-gradient(50rem 30rem at 85% 90%, rgba(167,139,250,.12), transparent 60%);
+    }
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 1.25rem; background: rgba(11,16,32,.78); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(42,57,99,.7);
+    }
+    .brand { font-weight: 700; font-size: .95rem; letter-spacing: .02em; display: flex; align-items: center; gap: .6rem; }
+    .pill { font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; background: rgba(56,189,248,.16); color: var(--cyan); border: 1px solid rgba(56,189,248,.35); }
+    .progress-wrap { position: fixed; top: 51px; left: 0; right: 0; height: 3px; background: rgba(255,255,255,.06); z-index: 10; }
+    .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--green)); transition: width .35s ease; }
+    main { position: relative; z-index: 1; height: 100%; padding: 4.5rem 2rem 4.8rem; }
+    .slide {
+      position: absolute; inset: 4.5rem 2rem 4.8rem;
+      display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+      max-width: 1120px; margin: 0 auto; overflow-y: auto; padding: .5rem;
+      opacity: 0; transform: translateX(36px) scale(.98); pointer-events: none;
+      transition: opacity .38s ease, transform .42s cubic-bezier(.22,.8,.36,1);
+    }
+    .slide.active { opacity: 1; transform: translateX(0) scale(1); pointer-events: auto; }
+    .slide.prev { transform: translateX(-36px) scale(.98); }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); margin: 0; line-height: 1.1; }
+    h2 { font-size: clamp(1.45rem, 2.7vw, 2.15rem); margin: 0; line-height: 1.2; }
+    h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: var(--cyan); }
+    p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 1.02rem; }
+    .grad { background: linear-gradient(90deg, var(--cyan), var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1rem 1.15rem; box-shadow: 0 12px 32px rgba(0,0,0,.28);
+    }
+    .hero-term {
+      background: #070b16; border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.1rem 1.25rem; font-family: var(--mono); font-size: .95rem; line-height: 1.6;
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+    .cursor { display: inline-block; width: 9px; height: 1.05em; background: var(--green); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .float { animation: floatY 3.2s ease-in-out infinite; }
+    .code-wrap { position: relative; background: #070b16; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; padding: .4rem .8rem; background: var(--surface-2); font-size: .78rem; color: var(--muted); font-family: var(--mono); }
+    pre { margin: 0; padding: .85rem 1rem; font-family: var(--mono); font-size: .86rem; line-height: 1.5; overflow-x: auto; color: #dbeafe; }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: .45rem .85rem; border-radius: 9px; font-weight: 600; font-size: .85rem; transition: .18s;
+    }
+    .btn:hover { border-color: var(--cyan); background: #20305a; }
+    .btn.primary { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: transparent; }
+    .btn.primary:hover { filter: brightness(1.1); }
+    .btn-sm { padding: .2rem .55rem; font-size: .73rem; }
+    .kpi { font-size: 2rem; font-weight: 800; font-family: var(--mono); transition: transform .25s; }
+    .kpi.pop { transform: scale(1.18); }
+    .c-cyan { color: var(--cyan); } .c-green { color: var(--green); } .c-amber { color: var(--amber); } .c-red { color: var(--red); } .c-violet { color: var(--violet); }
+    .log-stream { height: 155px; overflow-y: auto; font-family: var(--mono); font-size: .76rem; background: #070b16; border: 1px solid var(--border); border-radius: 10px; padding: .5rem .7rem; }
+    .log-line { padding: .15rem .35rem; border-radius: 5px; opacity: 0; transform: translateX(-10px); animation: slideIn .28s forwards; }
+    @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+    .s2 { color: var(--green); background: rgba(52,211,153,.07); }
+    .s4 { color: var(--amber); background: rgba(251,191,36,.08); }
+    .s5 { color: var(--red); background: rgba(251,113,133,.10); }
+    .cols { display: flex; flex-wrap: wrap; gap: .45rem; font-family: var(--mono); }
+    .tok {
+      padding: .5rem .7rem; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
+      cursor: pointer; transition: .2s; text-align: center;
+    }
+    .tok:hover, .tok.sel { border-color: var(--cyan); transform: translateY(-3px); background: #1e2d57; }
+    .tok small { display: block; color: var(--cyan); font-size: .7rem; margin-bottom: .15rem; }
+    .belt { position: relative; height: 150px; background: #070b16; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .belt-track {
+      position: absolute; left: 0; right: 0; bottom: 26px; height: 10px;
+      background: repeating-linear-gradient(90deg, #253459 0 18px, #16203b 18px 36px);
+      animation: trackMove 1.4s linear infinite;
+    }
+    @keyframes trackMove { from { background-position: 0 0; } to { background-position: 36px 0; } }
+    .pkg {
+      position: absolute; bottom: 42px; padding: .4rem .65rem; border-radius: 8px;
+      font-family: var(--mono); font-size: .78rem; font-weight: 700; transition: all 1.1s cubic-bezier(.22,.8,.36,1);
+    }
+    .check-row {
+      display: flex; align-items: center; gap: .55rem; padding: .35rem .6rem;
+      border-radius: 8px; background: #070b16; border: 1px solid var(--border);
+      font-family: var(--mono); font-size: .8rem; opacity: .4; transition: .3s;
+    }
+    .check-row.done { opacity: 1; border-color: rgba(52,211,153,.5); color: var(--green); transform: translateX(4px); }
+    .badge { font-size: .72rem; padding: .15rem .45rem; border-radius: 6px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    footer {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: .75rem 1.25rem; background: rgba(11,16,32,.85); backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(42,57,99,.7);
+    }
+    .dots { display: flex; gap: .38rem; flex-wrap: wrap; justify-content: center; }
+    .dot { width: 9px; height: 9px; border-radius: 999px; background: #2c3b66; border: none; cursor: pointer; padding: 0; transition: .2s; }
+    .dot.active { width: 24px; background: var(--cyan); }
+    .bar-row { display: flex; align-items: center; gap: .6rem; font-family: var(--mono); font-size: .82rem; }
+    .bar-bg { flex: 1; height: 14px; background: #070b16; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width .7s ease; }
+    .pipe-box { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
+    .node { padding: .45rem .75rem; border-radius: 9px; font-family: var(--mono); font-size: .8rem; background: var(--surface-2); border: 1px solid var(--border); }
+    .node.bad { border-color: var(--red); color: var(--red); background: rgba(251,113,133,.1); }
+    .node.good { border-color: var(--green); color: var(--green); background: rgba(52,211,153,.1); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header>
+    <div class="brand"><span class="pill">MODULE 01</span><span>Linux &amp; Shell — learn_devOps</span></div>
+    <div style="display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--muted)">
+      <span id="counter">Slide 1 / 9</span>
+      <button class="btn btn-sm" id="fsBtn" title="Fullscreen (F)">Fullscreen</button>
+    </div>
+  </header>
+  <div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+  <main>
+    <!-- Slide 1: Hero -->
+    <section class="slide active" data-title="Welcome">
+      <span class="pill" style="width:max-content">$0 LOCAL-FIRST &bull; ZERO PRIOR KNOWLEDGE</span>
+      <h1>Module 01: <span class="grad">Linux &amp; Shell</span></h1>
+      <p style="max-width:680px">Analyze FastAPI HTTP logs in one second and automate safe, compressed backups — using the exact same Bash tools running inside Docker, CI pipelines, and production servers.</p>
+      <div class="hero-term float" style="max-width:680px">
+        <div><span class="c-green">$</span> bash lab/analyze_logs.sh</div>
+        <div class="c-cyan">Total requests: 18 &nbsp;|&nbsp; 2xx: 13 &nbsp;|&nbsp; 4xx: 3 &nbsp;|&nbsp; 5xx: 2</div>
+        <div><span class="c-green">$</span> bash lab/backup_app.sh</div>
+        <div class="c-violet">Backup created: app-backup-YYYYMMDD-HHMMSS.tar.gz</div>
+        <div><span class="c-green">$</span> <span class="cursor"></span></div>
+      </div>
+      <p style="font-size:.88rem">Keys: <span class="badge">&larr;</span> <span class="badge">&rarr;</span> <span class="badge">Space</span> Navigate &nbsp;&bull;&nbsp; <span class="badge">F</span> Fullscreen</p>
+    </section>
+
+    <!-- Slide 2: Why This Matters -->
+    <section class="slide" data-title="Why Bash?">
+      <h2>Why Does Every DevOps Engineer Learn <span class="grad">Bash</span>?</h2>
+      <div class="grid-2">
+        <div class="card" style="border-color:rgba(251,113,133,.45)">
+          <h3 class="c-red">Without a Shell (Paper Notebook)</h3>
+          <p>Imagine 500 phone orders a night written on paper. To answer <em>&ldquo;How many failed?&rdquo;</em> you flip every single page by hand — slow, boring, and error-prone.</p>
+          <p style="margin-top:.7rem;font-family:var(--mono);font-size:.85rem" class="c-red">&times; Manual clicking &nbsp; &times; Hard to repeat &nbsp; &times; Easy to forget backups</p>
+        </div>
+        <div class="card" style="border-color:rgba(52,211,153,.45)">
+          <h3 class="c-green">With Linux &amp; Bash (One Script)</h3>
+          <p>A <strong>shell</strong> reads short text commands and automates repetitive chores in milliseconds — identically on your laptop, GitHub Actions runners, and Linux cloud servers.</p>
+          <p style="margin-top:.7rem;font-family:var(--mono);font-size:.85rem" class="c-green">&check; Repeatable &nbsp; &check; Fast &nbsp; &check; Works over SSH &amp; in CI</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>What You Build in Module 01</h3>
+        <div class="grid-2" style="margin-top:.4rem">
+          <div><code class="c-cyan">lab/analyze_logs.sh</code> — summarizes 18 Uvicorn HTTP requests + top 3 endpoints.</div>
+          <div><code class="c-violet">lab/backup_app.sh</code> — creates a timestamped <code>.tar.gz</code> backup without <code>.venv/</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Interactive Log Pipeline -->
+    <section class="slide" data-title="Live Pipeline">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <h2>Interactive Log Analyzer Pipeline</h2>
+        <button class="btn primary" id="runPipeBtn">&#9654; Run Pipeline on 18 Log Lines</button>
+      </div>
+      <p>Watch real lines from <code>lab/sample_app.log</code> stream through <code>grep</code>/<code>awk</code> counters and top-3 ranking.</p>
+      <div class="grid-2">
+        <div class="log-stream" id="logStream"><div style="color:var(--muted);padding:.4rem">Click &ldquo;Run Pipeline&rdquo; to animate the 18 HTTP requests...</div></div>
+        <div style="display:flex;flex-direction:column;gap:.75rem">
+          <div class="grid-3">
+            <div class="card" style="text-align:center"><div class="kpi c-cyan" id="kTotal">0</div><small>Total</small></div>
+            <div class="card" style="text-align:center"><div class="kpi c-green" id="k2">0</div><small>2xx OK</small></div>
+            <div class="card" style="text-align:center"><div class="kpi c-amber" id="k4">0</div><small>4xx Client</small></div>
+          </div>
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+            <span><strong>5xx Server Errors</strong></span><span class="kpi c-red" id="k5" style="font-size:1.5rem">0</span>
+          </div>
+          <div class="card">
+            <h3>Top 3 Endpoints (<code>sort | uniq -c | sort -nr | awk 'NR &lt;= 3'</code>)</h3>
+            <div style="display:flex;flex-direction:column;gap:.45rem;margin-top:.4rem">
+              <div class="bar-row"><span style="width:70px">/tasks</span><div class="bar-bg"><div class="bar-fill" id="bar1"></div></div><span id="bv1">0</span></div>
+              <div class="bar-row"><span style="width:70px">/health</span><div class="bar-bg"><div class="bar-fill" id="bar2"></div></div><span id="bv2">0</span></div>
+              <div class="bar-row"><span style="width:70px">/unknown</span><div class="bar-bg"><div class="bar-fill" id="bar3"></div></div><span id="bv3">0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Column Anatomy -->
+    <section class="slide" data-title="awk Columns">
+      <h2>How <code>awk</code> Slices a Log Line Into Columns</h2>
+      <p>Click any piece of this Uvicorn log line to see what variable <code>awk</code> assigns it:</p>
+      <div class="card">
+        <div class="cols" id="tokRow">
+          <div class="tok sel" data-msg="$1 is the log severity label (INFO:, WARNING:, ERROR:)."><small>$1</small>INFO:</div>
+          <div class="tok" data-msg="$2 is the client IP address and ephemeral port that connected."><small>$2</small>127.0.0.1:51004</div>
+          <div class="tok" data-msg="$3 is just a separator dash in Uvicorn's access log format."><small>$3</small>-</div>
+          <div class="tok" data-msg="$4 holds the quote + HTTP method (GET, POST, DELETE)."><small>$4</small>&quot;POST</div>
+          <div class="tok" data-msg="$5 is the endpoint path! That is what we pipe into sort | uniq -c to find the top 3 routes."><small>$5 &#9733;</small>/tasks</div>
+          <div class="tok" data-msg="$6 is the HTTP protocol version + closing quote."><small>$6</small>HTTP/1.1&quot;</div>
+          <div class="tok" data-msg="$7 is the HTTP status code! Regex /^2[0-9][0-9]$/ matches 200, 201, 204."><small>$7 &#9733;</small>201</div>
+          <div class="tok" data-msg="$8+ is the human-readable status text (OK, Created, Not Found)."><small>$8</small>Created</div>
+        </div>
+        <div class="card" style="margin-top:.9rem;background:#070b16;border-color:var(--cyan)" id="tokExplain">$1 is the log severity label (INFO:, WARNING:, ERROR:).</div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-head"><span>lab/analyze_logs.sh</span><button class="btn btn-sm copy-btn" data-copy="awk '/HTTP\/1\.1/ && $7 ~ /^5[0-9][0-9]$/ { c++ } END { print c + 0 }' lab/sample_app.log">Copy</button></div>
+        <pre>awk '/HTTP\/1\.1/ &amp;&amp; $7 ~ /^5[0-9][0-9]$/ { c++ } END { print c + 0 }' lab/sample_app.log</pre>
+      </div>
+    </section>
+
+    <!-- Slide 5: Backup Conveyor Animation -->
+    <section class="slide" data-title="Safe Backups">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <h2>Safe Timestamped Backups (<code>tar -czf</code>)</h2>
+        <button class="btn primary" id="runBeltBtn">&#9654; Animate Backup</button>
+      </div>
+      <p>Back up <strong>source code &amp; pinned dependency lists</strong> — never gigabytes of reinstallable <code>.venv/</code> or <code>__pycache__/</code>.</p>
+      <div class="belt" id="belt">
+        <div class="pkg" id="pMain" style="left:20px;background:rgba(52,211,153,.2);border:1px solid var(--green);color:var(--green)">app/main.py</div>
+        <div class="pkg" id="pReq" style="left:145px;background:rgba(56,189,248,.2);border:1px solid var(--cyan);color:var(--cyan)">app/requirements.txt</div>
+        <div class="pkg" id="pVenv" style="left:335px;background:rgba(251,113,133,.2);border:1px solid var(--red);color:var(--red)">app/.venv/ (SKIP!)</div>
+        <div style="position:absolute;right:24px;bottom:42px;padding:.75rem 1rem;border-radius:12px;border:2px dashed var(--violet);background:rgba(167,139,250,.12);font-family:var(--mono);font-size:.82rem;color:var(--violet)" id="archiveBox">
+          backups/<br/>app-backup-.tar.gz
+        </div>
+        <div class="belt-track"></div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-head"><span>lab/backup_app.sh</span><button class="btn btn-sm copy-btn" data-copy='tar -czf "${ARCHIVE}" -C "${REPO_ROOT}" app/main.py app/requirements.txt'>Copy</button></div>
+        <pre>tar -czf "${ARCHIVE}" -C "${REPO_ROOT}" app/main.py app/requirements.txt
+tar -tzf "${ARCHIVE}"   # Verify contents without extracting!</pre>
+      </div>
+      <p style="font-size:.9rem"><strong>Why explicit paths beat <code>--exclude</code>:</strong> Works identically on Windows Git Bash, macOS BSD <code>tar</code>, and Linux GNU <code>tar</code>.</p>
+    </section>
+
+    <!-- Slide 6: Commands & Real Verified Output -->
+    <section class="slide" data-title="Commands &amp; Output">
+      <h2>Commands &amp; Verified Expected Output</h2>
+      <div class="grid-2">
+        <div class="code-wrap">
+          <div class="code-head"><span>1. Inspect &amp; Analyze (Git Bash / WSL2 / macOS / Linux)</span><button class="btn btn-sm copy-btn" data-copy="cd modules/01-linux-and-shell
+head -n 5 lab/sample_app.log
+wc -l lab/sample_app.log
+bash lab/analyze_logs.sh">Copy</button></div>
+          <pre>cd modules/01-linux-and-shell
+head -n 5 lab/sample_app.log
+wc -l lab/sample_app.log
+bash lab/analyze_logs.sh</pre>
+        </div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Verified Output</span></div>
+          <pre style="color:var(--green)">18 lab/sample_app.log
+=== Log Summary: sample_app.log ===
+Total requests: 18
+2xx (Success):  13
+4xx (Client):   3
+5xx (Server):   2
+
+Top 3 Endpoints:
+      7 /tasks
+      6 /health
+      1 /unknown</pre>
+        </div>
+        <div class="code-wrap">
+          <div class="code-head"><span>2. Create Backup &amp; Test Error Handling</span><button class="btn btn-sm copy-btn" data-copy='bash lab/backup_app.sh
+bash lab/analyze_logs.sh does-not-exist.log; echo "Exit code: $?"'>Copy</button></div>
+          <pre>bash lab/backup_app.sh
+bash lab/analyze_logs.sh does-not-exist.log; echo "Exit code: $?"</pre>
+        </div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Verified Output</span></div>
+          <pre style="color:var(--amber)">Backup created: .../backups/app-backup-20261226-121632.tar.gz
+Contents:
+app/main.py
+app/requirements.txt
+ERROR: Log file not found: does-not-exist.log
+Exit code: 1</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Troubleshooting & Real SC2337/SIGPIPE Catch -->
+    <section class="slide" data-title="Troubleshooting">
+      <h2>Real Bugs We Caught: <span class="c-red">SIGPIPE</span> Under <code>pipefail</code></h2>
+      <div class="grid-2">
+        <div class="card" style="border-color:rgba(251,113,133,.5)">
+          <h3 class="c-red">Buggy Pattern (ShellCheck SC2337 &amp; Codex P2)</h3>
+          <div class="pipe-box">
+            <span class="node">sort -nr</span><span>&rarr;</span><span class="node bad">head -n 3 (closes pipe!)</span>
+          </div>
+          <p style="margin-top:.6rem">When <code>grep -q</code> or <code>head -n 3</code> stops early, the left side receives <strong>SIGPIPE (exit 141)</strong>. With <code>set -euo pipefail</code>, the entire script can report <strong>FAILURE</strong> even after printing the right answer!</p>
+        </div>
+        <div class="card" style="border-color:rgba(52,211,153,.5)">
+          <h3 class="c-green">Clean Fix (Zero Early Close!)</h3>
+          <div class="pipe-box">
+            <span class="node good">grep -qF "x" &lt;&lt;&lt; "${VAR}"</span>
+            <span class="node good">sort -nr | awk 'NR &lt;= 3'</span>
+          </div>
+          <p style="margin-top:.6rem">Here-strings (<code>&lt;&lt;&lt;</code>) remove the pipe completely. <code>awk 'NR &lt;= 3'</code> prints 3 lines and silently drains the rest so <code>sort</code> always exits <code>0</code>.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3><code>Permission denied</code></h3><p>Linux/macOS need execute permission: <code>chmod +x script.sh</code>.</p></div>
+        <div class="card"><h3><code>$'\r': command not found</code></h3><p>Windows <strong>CRLF</strong> line endings leaked in. Switch VS Code to <strong>LF</strong> (protected by <code>.gitattributes</code>).</p></div>
+        <div class="card"><h3>PowerShell Error</h3><p><code>grep</code>/<code>awk</code> aren't native PowerShell commands — use <strong>Git Bash</strong>, <strong>WSL2</strong>, or Codespaces.</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 8: verify.sh & cleanup.sh -->
+    <section class="slide" data-title="Verify &amp; Clean Up">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <h2>Automated Verification (11 Checks) &amp; Safe Cleanup</h2>
+        <button class="btn primary" id="runChecksBtn">&#9654; Replay verify.sh</button>
+      </div>
+      <div class="grid-2" id="checksGrid"></div>
+      <div class="code-wrap">
+        <div class="code-head"><span>Idempotent Cleanup (safe to run twice!)</span><button class="btn btn-sm copy-btn" data-copy="bash verify.sh
+bash cleanup.sh
+bash cleanup.sh">Copy</button></div>
+        <pre>bash verify.sh
+bash cleanup.sh   # Removed .../modules/01-linux-and-shell/backups
+bash cleanup.sh   # Nothing to clean up (no backups/ directory found).</pre>
+      </div>
+    </section>
+
+    <!-- Slide 9: Summary & Glossary -->
+    <section class="slide" data-title="Summary">
+      <span class="pill" style="width:max-content;color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)">MODULE 01 COMPLETE</span>
+      <h2>Key Words &amp; Next Stop</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Shell / Bash</h3><p>Text program that runs commands &amp; automation scripts.</p></div>
+        <div class="card"><h3><code>grep</code> &amp; <code>awk</code></h3><p>Search matching lines (<code>grep</code>) and slice columns (<code>awk</code>).</p></div>
+        <div class="card"><h3><code>tar</code> / <code>gzip</code></h3><p>Bundle files into one compressed <code>.tar.gz</code> archive.</p></div>
+        <div class="card"><h3><code>chmod</code></h3><p>Controls read/write/execute permissions on Linux files.</p></div>
+        <div class="card"><h3>CRLF vs LF</h3><p>Windows (<code>\r\n</code>) vs Linux (<code>\n</code>) line endings.</p></div>
+        <div class="card"><h3>Exit Code</h3><p><code>0</code> = success; non-zero (<code>1</code>, <code>141</code>) = failure signal for CI.</p></div>
+      </div>
+      <div class="card" style="border-color:rgba(56,189,248,.45)">
+        <h3>Up Next &rarr; Module 02: Git &amp; GitHub</h3>
+        <p>Open <code>modules/02-git-and-github/slides.html</code> to animate branches, merge-conflict collisions, and safe <code>git revert</code>!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="btn" id="prevBtn">&larr; Prev</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn primary" id="nextBtn">Next &rarr;</button>
+  </footer>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsEl = document.getElementById('dots');
+    const counterEl = document.getElementById('counter');
+    const progressEl = document.getElementById('progress');
+    let idx = 0;
+
+    slides.forEach((s, i) => {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.title = s.dataset.title || `Slide ${i + 1}`;
+      d.addEventListener('click', () => go(i));
+      dotsEl.appendChild(d);
+    });
+    const dots = [...dotsEl.children];
+
+    function go(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === idx);
+        s.classList.toggle('prev', i < idx);
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      counterEl.textContent = `Slide ${idx + 1} / ${slides.length}`;
+      progressEl.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+    go(0);
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(idx - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(idx + 1));
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); go(idx + 1); }
+      else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(slides.length - 1);
+      else if (e.key.toLowerCase() === 'f') document.getElementById('fsBtn').click();
+    });
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (_) {}
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = old, 1200);
+      });
+    });
+
+    // Slide 3: Interactive Log Pipeline
+    const sampleLogs = [
+      ['GET /health', 200], ['GET /health', 200], ['GET /favicon.ico', 404],
+      ['POST /tasks', 201], ['GET /tasks', 200], ['GET /health', 200],
+      ['POST /tasks', 201], ['GET /tasks', 200], ['DELETE /tasks/1', 204],
+      ['DELETE /tasks/99', 404], ['GET /health', 200], ['GET /tasks', 500],
+      ['GET /health', 200], ['GET /docs', 200], ['GET /tasks', 200],
+      ['GET /health', 200], ['POST /tasks', 500], ['GET /unknown', 404]
+    ];
+    let pipeTimer = null;
+    document.getElementById('runPipeBtn').addEventListener('click', () => {
+      clearInterval(pipeTimer);
+      const stream = document.getElementById('logStream');
+      stream.textContent = '';
+      let i = 0, t = 0, c2 = 0, c4 = 0, c5 = 0;
+      const upd = (id, val) => {
+        const el = document.getElementById(id);
+        el.textContent = val; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+      };
+      ['bar1','bar2','bar3'].forEach(b => document.getElementById(b).style.width = '0%');
+      ['bv1','bv2','bv3'].forEach(b => document.getElementById(b).textContent = '0');
+      upd('kTotal', 0); upd('k2', 0); upd('k4', 0); upd('k5', 0);
+
+      pipeTimer = setInterval(() => {
+        if (i >= sampleLogs.length) {
+          clearInterval(pipeTimer);
+          document.getElementById('bar1').style.width = '100%'; document.getElementById('bv1').textContent = '7';
+          document.getElementById('bar2').style.width = '86%';  document.getElementById('bv2').textContent = '6';
+          document.getElementById('bar3').style.width = '15%';  document.getElementById('bv3').textContent = '1';
+          return;
+        }
+        const [req, code] = sampleLogs[i++];
+        const row = document.createElement('div');
+        const cls = code < 300 ? 's2' : code < 500 ? 's4' : 's5';
+        row.className = `log-line ${cls}`;
+        row.textContent = `INFO: 127.0.0.1 - "${req} HTTP/1.1" ${code}`;
+        stream.appendChild(row); stream.scrollTop = stream.scrollHeight;
+        t++; upd('kTotal', t);
+        if (code < 300) { c2++; upd('k2', c2); }
+        else if (code < 500) { c4++; upd('k4', c4); }
+        else { c5++; upd('k5', c5); }
+      }, 150);
+    });
+
+    // Slide 4: Column anatomy
+    document.querySelectorAll('#tokRow .tok').forEach((el) => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('#tokRow .tok').forEach(x => x.classList.remove('sel'));
+        el.classList.add('sel');
+        document.getElementById('tokExplain').textContent = el.dataset.msg;
+      });
+    });
+
+    // Slide 5: Backup conveyor animation
+    document.getElementById('runBeltBtn').addEventListener('click', () => {
+      const pMain = document.getElementById('pMain');
+      const pReq = document.getElementById('pReq');
+      const pVenv = document.getElementById('pVenv');
+      const box = document.getElementById('archiveBox');
+      pMain.style.cssText = 'left:20px;bottom:42px;opacity:1;background:rgba(52,211,153,.2);border:1px solid var(--green);color:var(--green)';
+      pReq.style.cssText = 'left:145px;bottom:42px;opacity:1;background:rgba(56,189,248,.2);border:1px solid var(--cyan);color:var(--cyan)';
+      pVenv.style.cssText = 'left:335px;bottom:42px;opacity:1;background:rgba(251,113,133,.2);border:1px solid var(--red);color:var(--red)';
+      box.innerHTML = 'backups/<br/>app-backup-.tar.gz';
+      setTimeout(() => {
+        pMain.style.left = 'calc(100% - 170px)'; pMain.style.opacity = '0';
+        pReq.style.left = 'calc(100% - 170px)'; pReq.style.opacity = '0';
+        pVenv.style.bottom = '105px'; pVenv.style.transform = 'rotate(-14deg)'; pVenv.style.opacity = '.55';
+      }, 80);
+      setTimeout(() => {
+        box.innerHTML = '&#10004; Saved!<br/>2 files (no .venv)';
+      }, 1150);
+    });
+
+    // Slide 8: 11 Checks Cascade
+    const checkLabels = [
+      'lab/sample_app.log exists', 'analyze_logs.sh syntax valid', 'backup_app.sh syntax valid',
+      'Total requests: 18', '2xx (Success): 13', '4xx (Client): 3', '5xx (Server): 2',
+      'Rejects missing log file', 'Created non-empty .tar.gz', 'Contains main.py + requirements.txt',
+      'Excludes .venv/'
+    ];
+    const grid = document.getElementById('checksGrid');
+    checkLabels.forEach((lbl) => {
+      const r = document.createElement('div');
+      r.className = 'check-row';
+      r.innerHTML = `<span>&#9675;</span><span>${lbl}</span>`;
+      grid.appendChild(r);
+    });
+    document.getElementById('runChecksBtn').addEventListener('click', () => {
+      const rows = [...grid.children];
+      rows.forEach((r, i) => {
+        r.classList.remove('done'); r.firstChild.textContent = '○';
+        setTimeout(() => { r.classList.add('done'); r.firstChild.textContent = '✓'; }, i * 130);
+      });
+    });
+  </script>
+</body>
+</html>
