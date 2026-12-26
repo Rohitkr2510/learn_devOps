@@ -11,7 +11,7 @@ Development and operations (DevOps) teams build, release and maintain software t
 Use M-prefixed keys in future learning paths and saved progress. Keep the original folder names and numeric lab commands. For example, legacy 04 opens Docker, while M04 teaches Linux. Record the key, folder, prerequisites and required services in module metadata. Test both routes before switching navigation.
 
 | Current material | Expanded coverage to reuse |
-|---|---|
+| --- | --- |
 | [Start here](00-start-here/) | M00–M03 setup and orientation |
 | [01 Linux](modules/01-linux-and-shell/) | M01 and M04–M07 |
 | [02 Git](modules/02-git-and-github/) | M12 |
@@ -26,7 +26,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 ### Level 0 — Absolute Beginner
 
 | Key | Topic | Guided lab | Independent proof | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | M00 | How computers work | Inspect processor, working memory, disk and processes | Identify the busiest process and record memory and disk headroom | Planned |
 | M01 | Operating systems and terminal | Navigate and manage files | Recover a misplaced file in a practice directory and verify its contents | Planned |
 | M02 | How the internet works | Trace a browser request | Separate a name lookup failure from a stopped web service | Planned |
@@ -37,7 +37,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 ### Level 1 — Linux and System Administration
 
 | Key | Topic | Guided lab | Independent proof | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | M04 | Linux essentials | Files, users and permissions | Repair a denied file read while keeping other users out | Planned |
 | M05 | Linux administration | Services, processes and systemd | Restart a failed practice service and find the reason in its journal | Planned |
 | M06 | Bash scripting | Automated backup and log rotation | Restore a backup after two scheduled runs and check retention | Planned |
@@ -48,7 +48,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 ### Level 2 — Networking and Programming
 
 | Key | Topic | Guided lab | Independent proof | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | M08 | Transmission Control Protocol (TCP), Internet Protocol (IP), Domain Name System (DNS) and routing | Diagnose connectivity failures | Locate a bad route, wrong address or closed port with evidence | Planned |
 | M09 | Hypertext Transfer Protocol (HTTP), secure HTTP (HTTPS) and Transport Layer Security (TLS) | Configure local certificates | Fix a certificate name mismatch without disabling verification | Planned |
 | M10 | Nginx and load balancing | Route traffic between services | Remove an unhealthy upstream and demonstrate successful requests | Planned |
@@ -59,7 +59,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 ### Level 3 — Development and Containers
 
 | Key | Topic | Guided lab | Independent proof | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | M12 | Git and branching | Resolve conflicts and recover commits | Recover a lost change and merge both contributors’ edits | Planned |
 | M13 | Application architecture | Build and test the FastAPI application programming interface (API) | Create a task, restart the service and read the same task back | Planned |
 | M14 | Docker internals | Build optimized container images | Compare image sizes and show the app runs without administrator rights | Planned |
@@ -70,7 +70,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 ### Level 4 — Continuous Integration, Continuous Delivery and Infrastructure Automation
 
 | Key | Topic | Guided lab | Independent proof | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | M16 | Continuous integration | Build a local automated pipeline | Block a broken change and produce a tested image after repair | Planned |
 | M17 | Continuous delivery | Implement deployment and rollback | Revert a faulty release while preserving a previously saved task | Planned |
 | M18 | OpenTofu / Terraform concepts | Provision reproducible infrastructure | Correct configuration drift and show a second plan proposes no changes | Planned |
@@ -81,7 +81,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 ### Level 5 — Cloud and Kubernetes
 
 | Key | Topic | Guided lab | Independent proof | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | M20 | Cloud architecture | Simulate storage, networking and access control | Allow one local identity to read a stored object and deny another | Planned |
 | M21 | Kubernetes fundamentals | Deploy a local Kubernetes in Docker (Kind) cluster | Delete a practice pod and observe its replacement becoming ready | Planned |
 | M22 | Kubernetes administration | Configure storage, networking and scheduling | Explain a pending workload and show storage survives rescheduling | Planned |
@@ -92,7 +92,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 ### Level 6 — Observability and Site Reliability Engineering
 
 | Key | Topic | Guided lab | Independent proof | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | M24 | Monitoring | Prometheus and Grafana | Trigger an alert with test traffic and show it clears | Planned |
 | M25 | Centralized logging | Loki and Grafana Alloy | Follow one request across proxy and application logs | Planned |
 | M26 | Distributed tracing | OpenTelemetry and Tempo | Find the slowest operation in a trace and measure the improvement | Planned |
@@ -103,7 +103,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 ### Level 7 — Security and Reliability
 
 | Key | Topic | Guided lab | Independent proof | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | M28 | Development, security and operations (DevSecOps) | Secret detection, image scanning and software bills of materials (SBOMs) | Reject a synthetic secret and produce a clean image inventory after repair | Planned |
 | M29 | Identity and secrets management | OpenBao, role-based access control (RBAC) and certificate rotation | Rotate a test certificate and confirm a restricted role remains blocked | Planned |
 | M30 | Database operations | PostgreSQL backups, recovery and replication | Restore a backup to a fresh instance and compare rows with the source | Planned |
@@ -114,7 +114,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 ### Level 8 — Advanced Production Engineering
 
 | Key | Topic | Guided lab | Independent proof | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | M32 | Performance engineering | Load testing and capacity planning | Identify the traffic rate where response times exceed the target | Planned |
 | M33 | Chaos engineering | Controlled dependency and service failures | Stop a disposable worker and prove queued tasks finish once after restart | Planned |
 | M34 | Platform engineering | Build a self-service deployment platform | Deploy a second instance from a template and remove only that instance | Planned |
@@ -127,7 +127,7 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 Plan for one part-time contributor over roughly 44 weeks (8–12 months). These estimates include the prototype. Re-estimate after measuring Docker authoring and testing time. Dependencies run from top to bottom. Keep the existing release tags separate from these work packages.
 
 | Package | Weeks | Scope | Evidence required to close |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | P01 | 1–2 | Audit legacy 01–04 | Fresh setup, verification twice with existing data, safe cleanup and documented hardware baseline |
 | P02 | 3–5 | Local command-line interface (CLI) and lab runner | Two isolated runs survive a port collision, timeout and reset without affecting unrelated resources |
 | P03 | 6–8 | Dashboard and saved progress | Resume the same lesson after restart and retain results across lab resets |
@@ -218,7 +218,7 @@ Start with the Task and Notes API and add persistent PostgreSQL storage in M13. 
 ### Incident practice
 
 | Category | Target scenarios |
-|---|---:|
+| --- | ---: |
 | Linux | 15 |
 | Networking and DNS | 15 |
 | Git | 5 |
@@ -244,7 +244,7 @@ Weight the module score by conceptual quiz (10%), commands and configuration (15
 For the deployment exam, check three ready replicas, working readiness probes, continuous availability under test traffic, rollback to the earlier version and intact records.
 
 | Proposed capstone | Deliverable | Acceptance test |
-|---|---|---|
+| --- | --- | --- |
 | M15 Local release | Reproducible Compose stack | A fresh checkout serves requests and retains a task after restart |
 | M19 Repeatable deployment | Pipeline and configuration inventory | A second run makes no changes and a bad release can be reversed |
 | M23 Cluster delivery | Git-managed application | Replace a failed pod and correct drift under traffic |
@@ -256,7 +256,7 @@ For the deployment exam, check three ready replicas, working readiness probes, c
 Keep required accounts, paid subscriptions, external services and artificial intelligence keys at zero. Keep Codespaces, GitHub Actions, LocalStack and Ollama optional for learners. Explain where local tools model a cloud concept differently.
 
 | Need | Local choice |
-|---|---|
+| --- | --- |
 | Source hosting, builds and image distribution | Forgejo, local scripts or Jenkins, Distribution Registry |
 | Compute, storage and provisioning | Local Linux virtual machines, SeaweedFS object storage, OpenTofu with local state |
 | Clusters, routing and naming | Kind or k3d, Nginx or HAProxy, CoreDNS |
@@ -272,7 +272,7 @@ Keep required accounts, paid subscriptions, external services and artificial int
 Count distinct tested items once, even when several paths reuse them. The Docker pilot counts toward these totals.
 
 | Deliverable | Target |
-|---|---:|
+| --- | ---: |
 | Learning modules | 36 |
 | Interactive animations | 100+ |
 | Hands-on labs | 150+ |
