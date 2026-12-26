@@ -85,6 +85,10 @@ bash modules/01-linux-and-shell/cleanup.sh
 
 Look for `All Module 01 checks passed!` and a count of removed archives. Continue with [the first lesson](../modules/01-linux-and-shell/README.md).
 
+## Choose a workflow
+
+Use [the local runner](06-local-runner.md) for disposable sessions. Its `./devops setup` command installs a separate Python environment for the runner. The steps below are for running the original lesson scripts directly.
+
 ## Before Module 03
 
 Create a virtual environment, a private directory for the app’s Python packages. Run these commands from the repository root. If `app/.venv` belongs to another operating system, use a fresh clone.

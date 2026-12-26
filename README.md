@@ -15,6 +15,20 @@ The four beginner labs run locally without a cloud account or paid subscription.
 
 ---
 
+## Try the local lab runner
+
+In Bash from the repository root, use Python 3.12 or newer. On Windows, run these commands in Ubuntu under Windows Subsystem for Linux 2 (WSL2).
+
+```bash
+./devops modules
+./devops doctor
+./devops lab start 01
+./devops lab verify 01
+./devops stop
+```
+
+Look for `[PASS] Verified 01 in default` followed by `[PASS] Removed session default`. Doctor may flag missing tools for later labs. You can start any lab that passes its checks. See the [local runner guide](00-start-here/06-local-runner.md) for setup, multiple sessions, limits and reset.
+
 ## Who Is This For?
 
 - You have **zero DevOps experience** and want a clear, hands-on starting line.

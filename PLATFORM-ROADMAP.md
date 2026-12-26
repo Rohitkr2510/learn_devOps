@@ -160,12 +160,14 @@ Treat these as early experiments. The full acceptance checks above stay open unt
 
 #### Week 2 — Build the local lab engine
 
-- [ ] Create the `./devops` CLI.
-- [ ] Implement `doctor`, `lab start`, `lab verify` and `lab reset`.
-- [ ] Add module metadata using YAML (YAML Ain’t Markup Language).
-- [ ] Implement isolated lab environments.
-- [ ] Add automatic port detection.
-- [ ] Add resource limits and timeout handling.
+- [x] Create the `./devops` CLI.
+- [x] Implement `doctor`, `lab start`, `lab verify` and `lab reset`.
+- [x] Add module metadata using YAML (YAML Ain’t Markup Language).
+- [x] Implement isolated lab environments.
+- [x] Add automatic port detection.
+- [x] Add resource limits and timeout handling.
+
+[Run P02 locally](00-start-here/06-local-runner.md) for Modules 01–04. Dashboard, incident and exam commands remain planned.
 
 #### Week 3 — Build the dashboard
 

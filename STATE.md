@@ -8,7 +8,9 @@
 
 P01 foundation checks passed for Modules 01–04 in Ubuntu. The [audit](00-start-here/P01-audit.md) records repeat runs, safety checks and measured hardware limits. The advanced profiles remain estimates.
 
-Next platform task is P02. Build the local lab runner starting with tool and port checks. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P02 is implemented for Modules 01–04. See the [local runner guide](00-start-here/06-local-runner.md). Eight runner tests passed in Ubuntu with Docker enabled. Concurrent proxy and Compose sessions survived a port conflict and a reset. A one-second Docker timeout returned 124 and left no test containers or networks. Native macOS remains untested.
+
+Next platform task is P03, the dashboard and local progress tracking. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

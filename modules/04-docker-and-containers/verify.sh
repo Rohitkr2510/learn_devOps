@@ -5,6 +5,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 COMPOSE_FILE="${SCRIPT_DIR}/lab/docker-compose.yml"
 PROJECT_NAME="learn-devops-mod04-check-$$-$RANDOM"
 PYTHON_BIN=python3
+if [[ "${1:-}" == "--existing" ]]; then
+  [[ "${2:-}" =~ ^learn-devops-[a-f0-9]{32}$ ]] || exit 1
+  PROJECT_NAME="$2"
+fi
 export LAB_IMAGE="learn-devops-api:${PROJECT_NAME}"
 export PROXY_PORT="${PROXY_PORT:-18080}"
 PROXY_URL="http://127.0.0.1:${PROXY_PORT}"
@@ -75,13 +79,20 @@ else
   exit 1
 fi
 
-echo "Building multi-stage FastAPI image and starting Compose stack (may take ~30s first time)..."
-trap cleanup_stack EXIT
-if compose up -d --build --wait --wait-timeout 90; then
-  pass "Compose stack built and reached healthy state"
+if [[ "${1:-}" == "--existing" ]]; then
+  if [[ "$(compose port proxy 8080)" != "127.0.0.1:${PROXY_PORT}" ]]; then
+    fail "Proxy port does not belong to this project" "Reset the lab."
+    exit 1
+  fi
 else
-  fail "Compose stack failed to start or become healthy" "Check the logs below and whether the port is busy"
-  exit 1
+  echo "Building multi-stage FastAPI image and starting Compose stack (may take ~30s first time)..."
+  trap cleanup_stack EXIT
+  if compose up -d --build --wait --wait-timeout 90; then
+    pass "Compose stack built and reached healthy state"
+  else
+    fail "Compose stack failed to start or become healthy" "Check the logs below and whether the port is busy"
+    exit 1
+  fi
 fi
 
 UID_OUT="$(compose exec -T api id -u 2>&1 | tr -d '\r' || true)"
@@ -127,4 +138,8 @@ if [[ "${FAIL}" -ne 0 ]]; then
   echo ""
   echo "One or more checks failed. See troubleshooting.md for hints."
   exit 1
+fi
+
+if [[ "${1:-}" == "--existing" ]]; then
+  echo "All Module 04 checks passed! Session remains active."
 fi

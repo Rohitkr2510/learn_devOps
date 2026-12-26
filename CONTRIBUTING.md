@@ -46,4 +46,6 @@ python3 scripts/new_module.py 05 delivery "Delivery"
 
 Expect `[PASS] Scaffolded modules/05-delivery`. The generator refuses duplicate numbers. The folder number and the [learning path key](PLATFORM-ROADMAP.md) are separate.
 
+The generator also creates `module.yaml` in the JSON subset of YAML. A draft stays out of `./devops modules` until you implement its runner behavior in `scripts/lab_runner.py`, add tests, set tools, ports and limits, and remove the draft flag. See [runner checks](00-start-here/06-local-runner.md#maintainer-checks).
+
 Fill in the guide, interactive slides, lab, reference solution and troubleshooting drill. The starter verifier intentionally fails until you replace the placeholder with real checks. Include expected output, a failure hint, an independent challenge and cleanup scoped to your own resources. Run verification twice and cleanup twice. See the [foundation audit](00-start-here/P01-audit.md) for the four-module regression test.
