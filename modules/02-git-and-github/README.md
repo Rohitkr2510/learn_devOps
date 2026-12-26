@@ -80,6 +80,27 @@ git -C sandbox diff HEAD~1 HEAD
 git -C sandbox reflog -n 5
 ```
 
+Expected output (commit hashes will differ):
+
+```text
+On branch main
+nothing to commit, working tree clean
+
+diff --git a/notes.txt b/notes.txt
+...
+-Accidental typo line
+
+xxxxxxx HEAD@{0}: revert: Revert "fix: temporary bad change to practice revert"
+xxxxxxx HEAD@{1}: commit: fix: temporary bad change to practice revert
+xxxxxxx HEAD@{2}: commit (merge): Merge branch 'feat/add-git'
+xxxxxxx HEAD@{3}: commit: docs: mention PR workflow in greeting
+xxxxxxx HEAD@{4}: checkout: moving from feat/add-git to main
+```
+
+- `status` confirms no leftover uncommitted files.
+- `diff HEAD~1 HEAD` shows `-Accidental typo line` — proof that `git revert` removed the bad line.
+- `reflog -n 5` shows the exact sequence of recent `HEAD` movements so you can recover from mistakes.
+
 - **Windows Git Bash / WSL2 / macOS / Linux:** All commands above work identically!
 - **Windows PowerShell:** The `git -C ...` commands work in PowerShell too, while `bash` scripts require Git Bash, WSL2, or Codespaces.
 
