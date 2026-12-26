@@ -11,7 +11,7 @@ Use Bash in the repository root on Linux or macOS. On Windows, open Ubuntu under
 ./devops doctor
 ```
 
-Expected module list
+The first four entries should look like this. The expanded path continues from M00 to M23.
 
 ```text
 01  Linux and shell  (30s)
@@ -112,3 +112,28 @@ To see the complete handoff in one temporary project, run the following from the
 ```
 
 Expect matching image identifiers on the Promoted and Deploying lines. The recovered task must match the saved record. A second OpenTofu plan exits with 0. Both Ansible hosts report `changed=0` on their second run. Look for `[PASS] Delivery rehearsal`. The isolated database, images built for the exercise, containers and local state are removed when the drill finishes normally. Prepared tool images stay cached. This demonstration leaves dashboard progress unchanged.
+
+## Cloud and Kubernetes
+
+M20 needs Python and Bash. It opens a temporary loopback port on your computer. From the repository root run `./devops lab start M20`. Expect three policies. Use `./devops lab verify M20 --choice N` with a number from 1 to 3. A successful check prints `reader 200` and `guest 403`. Run `./devops lab stop M20` to remove the session.
+
+### Prepare M21 through M23
+
+Use a 64-bit Linux environment on x86 or Arm. On Windows use Ubuntu under Windows Subsystem for Linux 2 (WSL2) with Docker integration. For macOS use a Linux virtual machine with Docker inside it. The installer downloads Linux binaries. Allow several gigabytes of free disk space. The test machine gave Linux about 7.6 gibibytes of memory. This is a test configuration, not a measured minimum.
+
+Use Bash with Python 3.12 or newer, curl and Docker with Compose. Run these commands from the repository root while online.
+
+```bash
+./devops doctor
+./devops prepare-cluster
+```
+
+Look for the checks for M21 through M23 and then `[PASS] Cluster tools ready`. The first preparation downloads Kubernetes in Docker (Kind), the Kubernetes command-line tool kubectl, Argo Continuous Delivery (Argo CD) Core and container images. The launcher compares downloaded tool and manifest checksums with pinned values. It builds the task service and packages only the practice Helm chart in a read-only Git server. Repeat preparation after changing that chart, updating the application or clearing Docker images.
+
+### Verify a cluster exercise
+
+Run `./devops lab start M21` and read the choices. Replace N in `./devops lab verify M21 --choice N` with your prediction. Verification creates a disposable single-node cluster. Expect the original pod identifier, a different ready replacement and `Service healthy`. Use `./devops lab stop M21` to remove the workspace. Repeat for M22 and M23. The dashboard uses the same launcher. Each verification starts from scratch and can take several minutes. Run one exercise at a time on a smaller machine.
+
+Kind runs a privileged Docker node. Use a personal practice environment. Each session gets a unique cluster name and temporary Kubernetes configuration. The launcher passes the configuration explicitly. No action requires switching your normal cluster context. Examine the example kubectl commands in the slides as illustrations. Run the launcher commands above to keep changes inside the lab.
+
+The normal exit path deletes the practice cluster even after an incorrect choice. After an interruption use the same session's Stop control or `./devops lab stop M21` with the appropriate module number. Docker keeps prepared images and the launcher keeps its tools under `$XDG_CACHE_HOME/learn-devops/p07` or `~/.cache/learn-devops/p07` when the variable is unset.

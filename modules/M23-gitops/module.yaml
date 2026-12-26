@@ -1,0 +1,45 @@
+{
+  "id": "M23",
+  "prerequisites": [
+    "M22"
+  ],
+  "services": [
+    "Kind",
+    "Argo CD",
+    "Git"
+  ],
+  "title": "Helm and GitOps recovery",
+  "level": 5,
+  "challenge": "Someone sets an unavailable image on the live Deployment. Git still has a working version. Which action proves automatic drift recovery?",
+  "options": [
+    "Commit the missing image to Git",
+    "Disable the controller",
+    "Keep Git unchanged and observe self-healing"
+  ],
+  "frames": [
+    [
+      "Render",
+      "helm template tasks chart",
+      "The chart asks for two ready copies behind one Service."
+    ],
+    [
+      "Break",
+      "kubectl set image deployment/tasks api=learn-devops-api:missing",
+      "The new pod cannot use the unavailable image. Healthy copies continue receiving requests."
+    ],
+    [
+      "Reconcile",
+      "Synced · Healthy",
+      "Argo CD restores the chart image and the rollout completes against the same Git revision."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 900,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}

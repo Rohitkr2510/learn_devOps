@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why test a forbidden read as well as a successful one?",
+    "choices": [
+      "It creates a new bucket",
+      "It makes the network faster",
+      "An overly broad policy can still pass the successful read"
+    ],
+    "answer": 2,
+    "hint": "The reader receives the original bytes. The forbidden response contains no file data.",
+    "explanation": "Reachability and permission are separate. Compare both status and body for each identity."
+  }
+]

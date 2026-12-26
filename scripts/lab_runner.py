@@ -33,7 +33,7 @@ def catalog():
         if meta.get("draft"):
             continue
         key = meta["id"]
-        if key in modules or not re.fullmatch(r"0[1-4]|M[01][0-9]", key):
+        if key in modules or not re.fullmatch(r"0[1-4]|M(?:[01][0-9]|2[0-3])", key):
             raise ValueError(f"Duplicate or unsupported lab {key}")
         if not isinstance(meta.get("title"), str) or not isinstance(meta.get("tools"), list) or not all(
             isinstance(tool, str) and re.fullmatch(r"[a-z0-9-]+", tool) for tool in meta["tools"]
@@ -225,7 +225,8 @@ class Session:
     def snapshot(self):
         self.marker.write_text(json.dumps(dict(name=self.name, id=self.key, token=self.token,
                                                ports=self.ports)))
-        for item in ("app/persistent.py", "scripts/beginner.py", "scripts/stack_lab.py", "scripts/delivery.py", "app/main.py", "app/__init__.py", "app/requirements.txt",
+        for item in ("app/persistent.py", "scripts/beginner.py", "scripts/stack_lab.py", "scripts/delivery.py",
+                     "scripts/cluster.py", "app/main.py", "app/__init__.py", "app/requirements.txt",
                      ".dockerignore", "scripts/verify_tasks.py"):
             target = self.root / item
             target.parent.mkdir(exist_ok=True)
@@ -397,6 +398,7 @@ def arguments():
     commands = parser.add_subparsers(dest="command", required=True)
     for action in ("doctor", "modules", "setup", "stop"):
         commands.add_parser(action, parents=[options] if action == "stop" else [])
+    commands.add_parser("prepare-cluster", help="cache Kind, kubectl and GitOps images")
     commands.add_parser("prepare-delivery", help="cache delivery, OpenTofu and Ansible images")
     commands.add_parser("prepare-offline", help="cache images for the Docker pilot")
     commands.add_parser("build-dashboard", help="install locked npm dependencies and build the local frontend")
@@ -426,6 +428,10 @@ def main():
                 print(f"{key}  {meta['title']}  ({meta['timeout_seconds']}s)")
             return 0
         HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if args.command == "prepare-cluster":
+            from scripts.cluster import prepare
+            prepare()
+            return 0
         if args.command == "prepare-delivery":
             from scripts.delivery import prepare
             prepare()

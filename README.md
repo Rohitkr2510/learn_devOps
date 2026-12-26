@@ -35,6 +35,12 @@ Choose **Delivery and automation** after M15. [M16](modules/M16-integration/READ
 
 From the repository root in Bash, run `./devops prepare-delivery` once while connected. Expect `[PASS] Delivery tools ready`. On Windows use Ubuntu in Windows Subsystem for Linux (WSL). Follow the [runner guide](00-start-here/06-local-runner.md) for the full rehearsal.
 
+## Cloud and Kubernetes
+
+Start with [M20 access control](modules/M20-cloud/README.md). Its local storage simulator runs with Python. Continue to [M21 pod recovery](modules/M21-kubernetes/README.md), [M22 scheduling and storage](modules/M22-scheduling/README.md) and [M23 Helm and GitOps](modules/M23-gitops/README.md). The dashboard groups them under **Cloud and Kubernetes**.
+
+Follow the [cluster setup guide](00-start-here/06-local-runner.md#cloud-and-kubernetes) before M21. The last three exercises create private Kubernetes clusters in Docker and remove them after verification. No hosted cluster, payment details or cloud account are required.
+
 ## Try the local lab runner
 
 In Bash from the repository root, use Python 3.12 or newer. On Windows, run these commands in Ubuntu under Windows Subsystem for Linux 2 (WSL2).

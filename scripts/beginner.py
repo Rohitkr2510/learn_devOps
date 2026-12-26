@@ -46,6 +46,11 @@ def cleanup():
 
 
 if __name__ == "__main__":
+    if LAB.parent.name[:3] in ("M21", "M22", "M23"):
+        sys.path.insert(0, str(ROOT))
+        if sys.argv[1:] == ["cleanup"] and "PROJECT" in os.environ:
+            from scripts.cluster import remove
+            remove(PROJECT)
     docker = LAB.parent.name[:3] in ("M10", "M14", "M15", "M16", "M17", "M18", "M19")
     if sys.argv[1:] == ["cleanup"]:
         if docker and "PROJECT" in os.environ:

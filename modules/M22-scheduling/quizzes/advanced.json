@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Does this single-node exercise prove recovery after losing the node?",
+    "choices": [
+      "No, the local volume depends on that node",
+      "Yes, every volume is automatically replicated",
+      "Yes, a Service stores the backup"
+    ],
+    "answer": 0,
+    "hint": "After a replacement uses the same volume, read back the exact text through its mount.",
+    "explanation": "A volume can survive a pod restart on one node. Cross-node recovery requires a suitable storage backend and a separate test."
+  }
+]

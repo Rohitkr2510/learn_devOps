@@ -1,0 +1,44 @@
+{
+  "id": "M22",
+  "prerequisites": [
+    "M21"
+  ],
+  "services": [
+    "Kind",
+    "local storage"
+  ],
+  "title": "Scheduling and persistent storage",
+  "level": 5,
+  "challenge": "The pod stays Pending because no node matches training-pool=absent. How do you run it without discarding its data claim?",
+  "options": [
+    "Remove the unnecessary selector",
+    "Delete the storage claim",
+    "Restart the same pending pod"
+  ],
+  "frames": [
+    [
+      "Diagnose",
+      "kubectl describe pod NAME",
+      "The scheduler reports that no node matches the requested label."
+    ],
+    [
+      "Schedule",
+      "kubectl get nodes --show-labels",
+      "Compare the available labels and remove the unmatched restriction from the Deployment."
+    ],
+    [
+      "Recover",
+      "cat /records/task",
+      "After a replacement uses the same volume, read back the exact text through its mount."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 900,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "One replica should be running. Which action demonstrates automatic replacement while keeping the desired count at one?",
+    "choices": [
+      "Delete the Deployment",
+      "Delete just the managed pod",
+      "Scale the Deployment to zero"
+    ],
+    "answer": 1,
+    "hint": "Kubernetes creates another pod after the first one disappears.",
+    "explanation": "Compare the new unique identifier and wait for readiness before probing the Service. A different pod identifier proves replacement. A successful request verifies that the Service can reach the new application."
+  }
+]

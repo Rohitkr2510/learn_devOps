@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The reader needs the task archive. A guest on the same network must receive no bytes. Which read policy fits?",
+    "choices": [
+      "Grant the reader alone",
+      "Allow both callers",
+      "Deny both callers"
+    ],
+    "answer": 0,
+    "hint": "Each client asks the same local server to read the same object with its own temporary credential.",
+    "explanation": "The reader receives the original bytes. The forbidden response contains no file data. Reachability and permission are separate. Compare both status and body for each identity."
+  }
+]

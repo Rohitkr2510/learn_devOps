@@ -18,7 +18,9 @@ P05 adds M00–M15 alongside 01–04. The [beginner path](PLATFORM-ROADMAP.md) i
 
 P06 adds [delivery and automation](00-start-here/06-local-runner.md) for M16–M19 with four simulations and 12 scored questions. The release drill runs inside Docker. OpenTofu manages a two-name local inventory and Ansible configures two isolated Linux containers. Run `./devops prepare-delivery` before using this path.
 
-Next platform task is P07, covering M20–M23. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P07 adds [Cloud and Kubernetes](00-start-here/06-local-runner.md#cloud-and-kubernetes) for M20–M23 with four simulations and 12 quiz questions. M20 uses a loopback object store. M21–M23 use separate single-node Kind clusters. M23 installs Argo CD Core and deploys from a local read-only Git repository. Use `./devops prepare-cluster` before the cluster exercises.
+
+Next platform task is P08, covering M24–M27. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

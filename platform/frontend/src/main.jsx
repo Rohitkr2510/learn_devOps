@@ -236,11 +236,13 @@ function Overview({ course, open }) {
       )}
       <div className="section-title">
         <h2>
-          {modules[0].level === 4
-            ? 'Delivery and automation'
-            : modules[0].frames
-              ? 'Beginner modules'
-              : 'Original labs'}
+          {modules[0].level === 5
+            ? 'Cloud and Kubernetes'
+            : modules[0].level === 4
+              ? 'Delivery and automation'
+              : modules[0].frames
+                ? 'Beginner modules'
+                : 'Original labs'}
         </h2>
         <a href="#curriculum">
           View curriculum <ArrowRight />
@@ -731,15 +733,21 @@ function App() {
   }
   const m = course.modules.find((x) => x.id === page)
   const group = (item) =>
-    !item?.frames ? 'Original labs' : item.level === 4 ? 'Delivery and automation' : 'Beginner path'
+    !item?.frames
+      ? 'Original labs'
+      : item.level === 5
+        ? 'Cloud and Kubernetes'
+        : item.level === 4
+          ? 'Delivery and automation'
+          : 'Beginner path'
   const last = course.modules.find((item) => item.id === course.last_module)
   const expanded = m ? group(m) : (track ?? (last ? group(last) : 'Beginner path'))
   for (const item of course.modules) {
     if (item.frames)
       details[item.id] = [
-        [Terminal, Terminal, Network, Box, GitBranch][item.level],
+        [Terminal, Terminal, Network, Box, GitBranch, Network][item.level],
         item.challenge,
-        ['blue', 'orange', 'purple', 'teal', 'orange'][item.level],
+        ['blue', 'orange', 'purple', 'teal', 'orange', 'teal'][item.level],
       ]
   }
   const path = { ...course, modules: course.modules.filter((item) => group(item) === expanded) }
@@ -749,16 +757,18 @@ function App() {
       <main className="wrap">
         {!m && page !== 'activity' && (
           <div className="row" style={{ marginBottom: '1.4rem' }}>
-            {['Beginner path', 'Delivery and automation', 'Original labs'].map((value) => (
-              <button
-                key={String(value)}
-                className={value === expanded ? '' : 'outline'}
-                aria-pressed={value === expanded}
-                onClick={() => selectTrack(value)}
-              >
-                {value}
-              </button>
-            ))}
+            {['Beginner path', 'Delivery and automation', 'Cloud and Kubernetes', 'Original labs'].map(
+              (value) => (
+                <button
+                  key={String(value)}
+                  className={value === expanded ? '' : 'outline'}
+                  aria-pressed={value === expanded}
+                  onClick={() => selectTrack(value)}
+                >
+                  {value}
+                </button>
+              ),
+            )}
           </div>
         )}
         {error && (

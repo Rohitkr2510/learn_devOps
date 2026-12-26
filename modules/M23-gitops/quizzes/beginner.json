@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What turns chart templates into resource definitions?",
+    "choices": [
+      "A storage volume",
+      "A pod label",
+      "Helm"
+    ],
+    "answer": 2,
+    "hint": "The chart asks for two ready copies behind one Service.",
+    "explanation": "GitOps uses versioned files to describe the intended system. Helm renders a chart into Kubernetes resources. Argo Continuous Delivery (Argo CD) compares the live deployment with Git and can repair a difference automatically."
+  }
+]

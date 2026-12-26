@@ -106,3 +106,16 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **Idempotence** means repeating the same successful operation leaves the result unchanged.
 - **OpenTofu** compares declared infrastructure with managed state and applies a plan.
 - **Ansible** uses task lists called playbooks to configure machines.
+
+## Cloud and Kubernetes terms
+
+- **Object storage** keeps data under names called keys in collections called buckets.
+- **Kind (Kubernetes in Docker)** runs a practice Kubernetes cluster in local containers.
+- **Pod** is the Kubernetes unit that holds one or more containers running together.
+- **Deployment** describes the intended application version and number of copies.
+- **Service** directs network requests to pods that match its selection rules.
+- **Persistent volume claim (PVC)** requests storage that can outlive a pod.
+- **Helm chart** packages templates and settings for Kubernetes resources.
+- **GitOps** uses a Git repository to record the intended state of a system.
+- **Argo CD (Argo Continuous Delivery)** compares a deployment with that state and can correct differences.
+- **Reconciliation** is the process of moving the current state toward the desired state.
