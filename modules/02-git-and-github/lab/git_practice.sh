@@ -9,11 +9,12 @@ MODULE_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 SANDBOX="${MODULE_DIR}/sandbox"
 
 # Start from a clean practice directory so this script is safe to re-run
-rm -rf -- "${SANDBOX}"
+bash "${MODULE_DIR}/cleanup.sh"
 mkdir -p "${SANDBOX}"
 
 # 1. Initialize a brand-new sandbox repo on branch `main`
 git -C "${SANDBOX}" init -b main >/dev/null
+touch "${SANDBOX}/.git/learn-devops-mod02"
 git -C "${SANDBOX}" config user.name "DevOps Learner"
 git -C "${SANDBOX}" config user.email "learner@example.com"
 git -C "${SANDBOX}" config core.autocrlf false

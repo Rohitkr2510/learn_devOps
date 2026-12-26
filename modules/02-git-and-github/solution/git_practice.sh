@@ -7,10 +7,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODULE_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 SANDBOX="${MODULE_DIR}/sandbox"
 
-rm -rf -- "${SANDBOX}"
+bash "${MODULE_DIR}/cleanup.sh"
 mkdir -p "${SANDBOX}"
 
 git -C "${SANDBOX}" init -b main >/dev/null
+touch "${SANDBOX}/.git/learn-devops-mod02"
 git -C "${SANDBOX}" config user.name "DevOps Learner"
 git -C "${SANDBOX}" config user.email "learner@example.com"
 git -C "${SANDBOX}" config core.autocrlf false

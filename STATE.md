@@ -6,7 +6,9 @@
 
 [The 36-module roadmap](PLATFORM-ROADMAP.md) is documented. No expanded module has been certified yet. The existing Phase 4 work remains separate.
 
-P01 comes next. Audit the four existing modules, starting with the fixed task identifier in Docker verification. Record repeat-run and cleanup results before building the lab runner. Keep the planned Phase 5 delivery lesson mapped to M16–M17.
+P01 foundation checks passed for Modules 01–04 in Ubuntu. The [audit](00-start-here/P01-audit.md) records repeat runs, safety checks and measured hardware limits. The advanced profiles remain estimates.
+
+Next platform task is P02. Build the local lab runner starting with tool and port checks. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

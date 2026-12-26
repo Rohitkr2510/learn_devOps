@@ -28,6 +28,7 @@ if bash "${PRACTICE}" >/dev/null; then
   pass "lab/git_practice.sh executed cleanly"
 else
   fail "lab/git_practice.sh exited non-zero" "Run: bash lab/git_practice.sh to inspect the error."
+  exit 1
 fi
 
 if [[ -d "${SANDBOX}/.git" ]]; then

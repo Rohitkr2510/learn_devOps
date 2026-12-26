@@ -5,7 +5,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG_FILE="${SCRIPT_DIR}/lab/sample_app.log"
 ANALYZE="${SCRIPT_DIR}/lab/analyze_logs.sh"
 BACKUP="${SCRIPT_DIR}/lab/backup_app.sh"
-BACKUP_DIR="${SCRIPT_DIR}/backups"
 
 echo "Verifying Module 01: Linux & Shell"
 FAIL=0
@@ -56,9 +55,11 @@ else
 fi
 
 # Verify backup_app.sh creates a valid archive without .venv
-bash "${BACKUP}" >/dev/null
-LATEST_ARCHIVE="$(find "${BACKUP_DIR}" -maxdepth 1 -name 'app-backup-*.tar.gz' -print | sort | tail -n 1 || true)"
-
+if ! output="$(bash "${BACKUP}")"; then
+  fail "Backup failed" "Check that backups is a writable directory."
+  exit 1
+fi
+LATEST_ARCHIVE="$(sed -n 's/^Backup created: //p' <<< "$output")"
 if [[ -n "${LATEST_ARCHIVE}" && -s "${LATEST_ARCHIVE}" ]]; then
   pass "backup_app.sh created non-empty archive ($(basename "${LATEST_ARCHIVE}"))"
   ARCHIVE_LIST="$(tar -tzf "${LATEST_ARCHIVE}")"

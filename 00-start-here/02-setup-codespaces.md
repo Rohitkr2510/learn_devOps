@@ -1,8 +1,8 @@
-# Option A: Zero-Install Setup With GitHub Codespaces
+# Optional browser setup with GitHub Codespaces
 
-**Recommended for your first day.** GitHub Codespaces gives you a real Linux computer inside your browser with Docker, Python, Git, `kubectl`, Kind, Terraform, and linters pre-installed.
+[Local setup](03-setup-local.md) is the default. Check your account limits before creating a codespace. GitHub Codespaces gives you a real Linux computer inside your browser with Docker, Python, Git, `kubectl`, Kind, Terraform, and linters pre-installed.
 
-> GitHub includes generous free monthly Codespaces hours on personal accounts. Remember to **stop** your codespace when you finish a session (it also auto-stops after inactivity).
+> Remember to **stop** your codespace when you finish a session (it also auto-stops after inactivity).
 
 ## Steps
 

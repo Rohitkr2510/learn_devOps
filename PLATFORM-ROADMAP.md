@@ -147,14 +147,16 @@ Treat these as early experiments. The full acceptance checks above stay open unt
 
 #### Week 1 — Strengthen the foundation
 
-- [ ] Audit all existing modules.
-- [ ] Update README with accurate completion statuses.
-- [ ] Make local setup the primary learning path.
-- [ ] Update ROADMAP.md and STATE.md.
-- [ ] Create a standardized module template.
-- [ ] Improve verification and cleanup scripts.
-- [ ] Add local smoke tests.
-- [ ] Define supported hardware profiles.
+- [x] Audit all existing modules.
+- [x] Update README with accurate completion statuses.
+- [x] Make local setup the primary learning path.
+- [x] Update ROADMAP.md and STATE.md.
+- [x] Create a standardized module template.
+- [x] Improve verification and cleanup scripts.
+- [x] Add local smoke tests.
+- [x] Define supported hardware profiles.
+
+[Read the P01 audit and measured hardware limits](00-start-here/P01-audit.md).
 
 #### Week 2 — Build the local lab engine
 
