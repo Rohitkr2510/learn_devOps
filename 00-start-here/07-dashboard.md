@@ -38,6 +38,16 @@ Open `http://127.0.0.1:8765` in your browser and leave the terminal running. On 
 4. Choose **Stop** and confirm. This removes the session’s files and services. **Reset** removes them and starts over. Save any edits you want to keep outside the session first. Both actions preserve course progress.
 5. Return to **Overview**. One finished lesson and one passed lab count as two of eight steps, or 25%. Reading alone earns one step. Visiting a tab never marks it complete.
 
+## Simulations and quizzes
+
+Select **Simulation** in any module. Animate a log pipeline, a Git merge, a web request or the Docker lifecycle. Use the step arrows or choose a stage directly. These illustrations do not run commands.
+
+Under **Quiz**, choose Beginner, Intermediate or Advanced. Modules 01–03 have three questions per level. Module 04 has 20 across its three levels. Use **Show hint**, select one answer per question, then choose **Check answers**. A score of at least 80% passes. Review the correct answers and explanations. Choose **Try again** for a fresh attempt with no retry limit.
+
+The same browser tab keeps unfinished answers across reloads. Submitted results are saved in SQLite. Recent attempts lets you reopen the last ten reviews for that activity version. Your best score survives a lower retry. The dashboard shows quiz passes out of 12 separately from the original eight reading and lab steps.
+
+Open the [Docker workshop](../modules/04-docker-and-containers/workshop.md) to prepare the images, practice recovery and sit the independent exam. Quizzes and simulations work without Docker after building the dashboard.
+
 ## Continue later
 
 - **Overview** resumes the most recent unfinished module at the saved tab, lesson section or slide. After completing it, the next unfinished module is suggested.

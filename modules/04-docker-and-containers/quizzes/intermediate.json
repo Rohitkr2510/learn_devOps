@@ -1,0 +1,79 @@
+[
+  {
+    "prompt": "Which address should Nginx use for the private backend?",
+    "choices": [
+      "api:8000",
+      "127.0.0.1:8000",
+      "api:8080"
+    ],
+    "answer": 0,
+    "hint": "The service name resolves inside the Compose network.",
+    "explanation": "The api service listens on 8000. Loopback inside Nginx refers to the proxy container itself."
+  },
+  {
+    "prompt": "Why publish the proxy on 127.0.0.1?",
+    "choices": [
+      "Expose the service to all nearby devices",
+      "Limit access to the local host",
+      "Disable the backend"
+    ],
+    "answer": 1,
+    "hint": "Think about the host address used in the port mapping.",
+    "explanation": "A loopback binding keeps the lab off the host’s external network interfaces."
+  },
+  {
+    "prompt": "What does a multi-stage build leave out of the runtime image here?",
+    "choices": [
+      "All Python dependencies",
+      "The app source",
+      "Builder-only files and installation tools not copied over"
+    ],
+    "answer": 2,
+    "hint": "Look at what crosses the stage boundary.",
+    "explanation": "Only selected installation output and app code move into the runtime stage."
+  },
+  {
+    "prompt": "Why run FastAPI as a non-root user?",
+    "choices": [
+      "Guarantee zero errors",
+      "Reduce the privileges of its process",
+      "Publish port 8000"
+    ],
+    "answer": 1,
+    "hint": "Consider what the process can change.",
+    "explanation": "A non-root user generally has fewer privileges inside the container."
+  },
+  {
+    "prompt": "What does a health check add beyond a running status?",
+    "choices": [
+      "A permanent backup",
+      "An automatic software update",
+      "Evidence the service responds as expected"
+    ],
+    "answer": 2,
+    "hint": "A process may be alive yet unresponsive.",
+    "explanation": "The probe calls a health endpoint and can detect application failure while the process still exists."
+  },
+  {
+    "prompt": "Why is a temporary filesystem mounted at /tmp?",
+    "choices": [
+      "Provide scratch space on a read-only container",
+      "Store tasks forever",
+      "Open a network port"
+    ],
+    "answer": 0,
+    "hint": "Some programs need a writable temporary location.",
+    "explanation": "A temporary mount allows writes there while the main filesystem stays read-only."
+  },
+  {
+    "prompt": "Why exclude .venv from the build context?",
+    "choices": [
+      "Disable the health check",
+      "Allow the app to run as root",
+      "Keep machine-specific dependencies out of the build input"
+    ],
+    "answer": 2,
+    "hint": "Consider what the builder receives.",
+    "explanation": "The image installs its own dependencies. Excluding local environments reduces unnecessary inputs."
+  }
+]

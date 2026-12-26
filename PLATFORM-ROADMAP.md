@@ -176,24 +176,26 @@ Treat these as early experiments. The full acceptance checks above stay open unt
 - [x] Add SQLite progress tracking.
 - [x] Display existing Markdown lessons.
 - [x] Integrate existing HyperText Markup Language (HTML) animations.
-- [ ] Implement quiz functionality in P04.
+- [x] Implement quiz functionality in P04.
 - [x] Provide dark and light themes.
 
-[Run the P03 dashboard](00-start-here/07-dashboard.md). It uses a single local learner profile and tracks reading and lab verification. Quizzes and exams remain planned.
+[Run the P03 dashboard](00-start-here/07-dashboard.md). It uses a single local learner profile and tracks reading and lab verification. P04 adds separate quiz and workshop results.
 
 #### Week 4 — Complete the Docker prototype
 
 Use legacy 04 as the reference for M14 and M15. Start with a crash, a port conflict, denied file access, a missing setting and an unreachable upstream.
 
-- [ ] Interactive container lifecycle animation.
-- [ ] Three hands-on labs.
-- [ ] Five production incidents.
-- [ ] Twenty conceptual questions.
-- [ ] One independent practical exam.
-- [ ] Automated scoring.
-- [ ] Progress tracking.
-- [ ] Offline execution.
-- [ ] Tested reset and cleanup.
+- [x] Interactive container lifecycle animation.
+- [x] Three hands-on labs.
+- [x] Five simulated production incidents.
+- [x] Twenty conceptual questions.
+- [x] One independent practical exam.
+- [x] Automated scoring.
+- [x] Progress tracking.
+- [x] Offline execution.
+- [x] Tested reset and cleanup.
+
+[Open the Docker pilot guide](modules/04-docker-and-containers/workshop.md). Live attempts use cached images after one connected setup. Disconnected installation on a new machine remains P12 work.
 
 On days 29–30, repeat the pilot with networking disabled, record resource usage and revise P02–P05 estimates. Retain the existing verification scripts as entry points.
 

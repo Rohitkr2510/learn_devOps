@@ -12,7 +12,9 @@ P02 is implemented for Modules 01–04. See the [local runner guide](00-start-he
 
 P03 is implemented for the four published modules. Follow the [dashboard guide](00-start-here/07-dashboard.md). Chromium tests covered theme changes, section and slide resume, activity history and progress after reset. All four labs passed through the local learning service and were stopped. Windows with Ubuntu was tested. Native macOS remains untested.
 
-Next platform task is P04, the quiz engine, shared animations and Docker pilot. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P04 is implemented. The four modules now have 47 scored questions, 12 quiz levels and four simulations. The [Docker workshop](modules/04-docker-and-containers/workshop.md) includes three live labs, five simulated cases and one live recovery exam. All 15 runner and dashboard tests passed with Docker enabled. Chromium covered failed attempts, hints, retries and a successful exam with external browser requests blocked.
+
+Next platform task is P05, expanding beginner coverage across M00–M15. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

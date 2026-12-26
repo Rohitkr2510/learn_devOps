@@ -1,0 +1,35 @@
+[
+  {
+    "prompt": "What does a Git commit record?",
+    "choices": [
+      "Every file on the laptop",
+      "Only the repository name",
+      "A snapshot of staged changes"
+    ],
+    "answer": 2,
+    "hint": "Think of the staging area.",
+    "explanation": "A commit records the staged project snapshot and its history."
+  },
+  {
+    "prompt": "Why create a branch?",
+    "choices": [
+      "Work on a change separately",
+      "Erase old commits",
+      "Upload all files automatically"
+    ],
+    "answer": 0,
+    "hint": "Imagine trying a change away from main.",
+    "explanation": "A branch lets a line of work progress independently before merging."
+  },
+  {
+    "prompt": "What does git status show?",
+    "choices": [
+      "Only remote outages",
+      "The working tree and staging state",
+      "Disk temperature"
+    ],
+    "answer": 1,
+    "hint": "Check what Git thinks changed.",
+    "explanation": "Status distinguishes staged, unstaged and untracked files."
+  }
+]

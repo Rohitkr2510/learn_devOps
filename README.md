@@ -25,6 +25,10 @@ Follow [dashboard setup](00-start-here/07-dashboard.md) once to install dependen
 
 Open `http://127.0.0.1:8765` when the terminal prints that address. Read the lessons, explore the animated slides and verify a lab. The dashboard saves your place on this computer.
 
+## Practice and test your understanding
+
+Each published module has an animated simulation and three quiz levels with hints, explanations and unlimited retries. The [Docker workshop](modules/04-docker-and-containers/workshop.md) adds three live exercises, five simulated incidents and an independent practical exam. Run `./devops prepare-offline` while connected to cache Docker images. Look for `[PASS] Offline images ready`.
+
 ## Try the local lab runner
 
 In Bash from the repository root, use Python 3.12 or newer. On Windows, run these commands in Ubuntu under Windows Subsystem for Linux 2 (WSL2).

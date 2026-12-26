@@ -1,5 +1,6 @@
 """Loopback-only learning service. Lab commands run through the P02 launcher."""
 import hashlib
+import json
 import re
 import sqlite3
 import subprocess
@@ -13,7 +14,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from scripts import lab_runner as runner
+from scripts import lab_runner as runner, practice
 
 ROOT = runner.ROOT
 UI = ROOT / "platform/frontend/dist"
@@ -54,6 +55,10 @@ def database():
                 module TEXT, version TEXT, tab TEXT DEFAULT 'lesson', section INTEGER DEFAULT 0,
                 slide INTEGER DEFAULT 0, studied INTEGER DEFAULT 0, verified INTEGER DEFAULT 0,
                 PRIMARY KEY(module, version));
+            CREATE TABLE IF NOT EXISTS assessments (
+                id INTEGER PRIMARY KEY, module TEXT, task TEXT, version TEXT,
+                score INTEGER, passed INTEGER, result TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
+            CREATE INDEX IF NOT EXISTS by_activity ON assessments(module,task,version);
             CREATE TABLE IF NOT EXISTS attempts (
                 id INTEGER PRIMARY KEY, module TEXT, version TEXT, action TEXT,
                 passed INTEGER, output TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
@@ -101,6 +106,7 @@ def course():
             latest = db.execute("SELECT * FROM attempts WHERE module=? AND version=? ORDER BY id DESC LIMIT 1",
                                 (key, rev)).fetchone()
             modules.append(dict(id=key, title=item["title"], active=active(db, key),
+                                practice=practice.summary(db, item["folder"], key),
                                 progress=dict(row) if row else {}, latest=dict(latest) if latest else None))
         return dict(**profile, modules=modules)
 
@@ -123,7 +129,7 @@ def content(key: str):
 
 
 class Position(BaseModel):
-    tab: Literal["lesson", "slides", "lab", "help"]
+    tab: Literal["lesson", "slides", "lab", "help", "quiz", "simulation", "pilot"]
     section: int = Field(default=0, ge=0, le=200)
     slide: int = Field(default=0, ge=0, le=1000)
     studied: bool = False
@@ -131,6 +137,8 @@ class Position(BaseModel):
 
 @app.post("/api/position/{key}")
 def position(key: str, data: Position):
+    if data.tab == "pilot" and key != "04":
+        raise HTTPException(404, "Pilot available in Module 04")
     rev = version(lesson(key))
     with database() as db:
         db.execute("UPDATE profile SET last_module=?", (key,))
@@ -171,6 +179,28 @@ def lab(key: str, action: Literal["start", "verify", "reset", "stop"]):
             db.execute("""INSERT INTO progress(module,version,verified) VALUES(?,?,1)
                           ON CONFLICT(module,version) DO UPDATE SET verified=1""", (key, rev))
     return {"output": output, "passed": passed}
+
+
+@app.get("/api/practice/{key}/{task}")
+def questions(key: str, task: str):
+    rev, bank = practice.load(lesson(key), key, task)
+    with database() as db:
+        rows = db.execute("""SELECT result, created FROM assessments WHERE module=? AND task=?
+                           AND version=? ORDER BY id DESC LIMIT 10""", (key, task, rev))
+        history = [dict(json.loads(r["result"]), created=r["created"]) for r in rows]
+    return dict(version=rev, history=history, questions=[
+        {k: v for k, v in q.items() if k not in ("answer", "explanation")} for q in bank
+    ])
+
+
+@app.post("/api/practice/{key}/{task}")
+def grade(key: str, task: str, data: practice.Submission):
+    result = practice.assess(lesson(key), key, task, data)
+    with database() as db:
+        db.execute("""INSERT INTO assessments(module,task,version,score,passed,result)
+                      VALUES(?,?,?,?,?,?)""", (key, task, data.version, result["score"],
+                                               result["passed"], json.dumps(result)))
+    return result
 
 
 # Imported by API tests without building the frontend.

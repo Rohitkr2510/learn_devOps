@@ -97,4 +97,4 @@ python -m unittest discover -s tests -v
 TEST_DOCKER=1 python -m unittest discover -s tests -v
 ```
 
-The first run skips the Docker integration check. The second needs Docker and should report eight passing tests. It includes two concurrent sessions, a deliberate startup timeout and recovery from a broken Compose file.
+The first run skips the Docker checks. Before the second, run `./devops prepare-offline` with Docker running. Expect `[PASS] Offline images ready`. The full suite should report 15 passing tests. It includes two concurrent sessions, a deliberate startup timeout and recovery from a broken Compose file.

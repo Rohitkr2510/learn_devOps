@@ -1,0 +1,68 @@
+[
+  {
+    "prompt": "What does a Docker image provide?",
+    "choices": [
+      "A running process only",
+      "A packaged template for starting containers",
+      "A log of every browser request"
+    ],
+    "answer": 1,
+    "hint": "Think about what exists before a container starts.",
+    "explanation": "An image packages files and startup settings that containers use."
+  },
+  {
+    "prompt": "What does docker create do?",
+    "choices": [
+      "Starts every container",
+      "Deletes an image",
+      "Creates a stopped container from an image"
+    ],
+    "answer": 2,
+    "hint": "Creation and execution can be separate.",
+    "explanation": "The container exists in the created state until it is started."
+  },
+  {
+    "prompt": "Which command starts an existing stopped container?",
+    "choices": [
+      "docker start",
+      "docker build",
+      "docker images"
+    ],
+    "answer": 0,
+    "hint": "Reuse the existing container identity.",
+    "explanation": "docker start starts the main process in an existing container."
+  },
+  {
+    "prompt": "What happens when this app’s main process exits?",
+    "choices": [
+      "The image is deleted",
+      "Another host takes over automatically",
+      "The container stops"
+    ],
+    "answer": 2,
+    "hint": "The main process controls the running state.",
+    "explanation": "Without a restart policy the container remains exited after its main process ends."
+  },
+  {
+    "prompt": "What does docker compose coordinate?",
+    "choices": [
+      "Services in a shared application",
+      "Only image sizes",
+      "Git branches"
+    ],
+    "answer": 0,
+    "hint": "The lab has an app and a proxy.",
+    "explanation": "Compose defines and manages the services, networks and other resources of an application."
+  },
+  {
+    "prompt": "What remains after removing a container with docker rm?",
+    "choices": [
+      "Its running process",
+      "Its original image",
+      "Its writable container layer"
+    ],
+    "answer": 1,
+    "hint": "The image is a separate resource.",
+    "explanation": "Removing the container removes its writable layer. The image remains available for another run."
+  }
+]

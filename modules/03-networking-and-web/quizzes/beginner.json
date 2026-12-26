@@ -1,0 +1,35 @@
+[
+  {
+    "prompt": "What is a port?",
+    "choices": [
+      "A numbered endpoint for a network service",
+      "An encrypted file",
+      "A Git branch"
+    ],
+    "answer": 0,
+    "hint": "One computer can run many services.",
+    "explanation": "The address identifies a host and a port selects a service there."
+  },
+  {
+    "prompt": "What does 127.0.0.1 normally reach?",
+    "choices": [
+      "A public cloud server",
+      "The local machine or network namespace",
+      "The nearest router"
+    ],
+    "answer": 1,
+    "hint": "Think loopback.",
+    "explanation": "Loopback sends traffic back to the current network environment."
+  },
+  {
+    "prompt": "What does the proxy do here?",
+    "choices": [
+      "Compiles Python",
+      "Stores Git history",
+      "Forwards requests to FastAPI"
+    ],
+    "answer": 2,
+    "hint": "Follow a request from the browser.",
+    "explanation": "A reverse proxy accepts client traffic and forwards allowed requests to the backend."
+  }
+]
