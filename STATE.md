@@ -10,7 +10,9 @@ P01 foundation checks passed for Modules 01–04 in Ubuntu. The [audit](00-start
 
 P02 is implemented for Modules 01–04. See the [local runner guide](00-start-here/06-local-runner.md). Eight runner tests passed in Ubuntu with Docker enabled. Concurrent proxy and Compose sessions survived a port conflict and a reset. A one-second Docker timeout returned 124 and left no test containers or networks. Native macOS remains untested.
 
-Next platform task is P03, the dashboard and local progress tracking. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P03 is implemented for the four published modules. Follow the [dashboard guide](00-start-here/07-dashboard.md). Chromium tests covered theme changes, section and slide resume, activity history and progress after reset. All four labs passed through the local learning service and were stopped. Windows with Ubuntu was tested. Native macOS remains untested.
+
+Next platform task is P04, the quiz engine, shared animations and Docker pilot. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

@@ -4,6 +4,10 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 
 - **Argo CD (Argo Continuous Delivery):** A tool that keeps applications in Kubernetes aligned with the configuration saved in Git.
 - **Bats (Bash Automated Testing System):** A tool for checking shell commands and scripts automatically.
+- **npm:** The package manager used to install the dashboard’s JavaScript dependencies.
+- **React:** A library that builds a browser interface from reusable components.
+- **SQLite:** A database engine that saves structured data in a local file.
+- **Vite:** A tool that builds the dashboard’s browser files from its source code.
 - **GiB (Gibibyte):** A memory unit equal to 1,024 mebibytes.
 - **MiB (Mebibyte):** A memory unit equal to 1,048,576 bytes.
 - **HTML (HyperText Markup Language):** The language that structures a web page.

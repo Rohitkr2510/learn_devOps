@@ -171,13 +171,15 @@ Treat these as early experiments. The full acceptance checks above stay open unt
 
 #### Week 3 — Build the dashboard
 
-- [ ] Create the React frontend.
-- [ ] Create FastAPI learning backend.
-- [ ] Add SQLite progress tracking.
-- [ ] Display existing Markdown lessons.
-- [ ] Integrate existing HyperText Markup Language (HTML) animations.
-- [ ] Implement quiz functionality.
-- [ ] Provide dark and light themes.
+- [x] Create the React frontend.
+- [x] Create FastAPI learning backend.
+- [x] Add SQLite progress tracking.
+- [x] Display existing Markdown lessons.
+- [x] Integrate existing HyperText Markup Language (HTML) animations.
+- [ ] Implement quiz functionality in P04.
+- [x] Provide dark and light themes.
+
+[Run the P03 dashboard](00-start-here/07-dashboard.md). It uses a single local learner profile and tracks reading and lab verification. Quizzes and exams remain planned.
 
 #### Week 4 — Complete the Docker prototype
 

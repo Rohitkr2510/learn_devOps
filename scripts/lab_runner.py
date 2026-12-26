@@ -374,6 +374,9 @@ def arguments():
     commands = parser.add_subparsers(dest="command", required=True)
     for action in ("doctor", "modules", "setup", "stop"):
         commands.add_parser(action, parents=[options] if action == "stop" else [])
+    commands.add_parser("build-dashboard", help="install locked npm dependencies and build the local frontend")
+    dashboard = commands.add_parser("start", help="serve the learning dashboard on this computer")
+    dashboard.add_argument("--port", type=int, default=8765)
     lab = commands.add_parser("lab")
     actions = lab.add_subparsers(dest="action", required=True)
     for action in ("start", "verify", "reset", "status", "cleanup", "stop"):
@@ -396,6 +399,27 @@ def main():
                 print(f"{key}  {meta['title']}  ({meta['timeout_seconds']}s)")
             return 0
         HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if args.command == "build-dashboard":
+            frontend = ROOT / "platform/frontend"
+            if not shutil.which("npm"):
+                raise ValueError("Install Node.js with npm. See 00-start-here/07-dashboard.md.")
+            run(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], frontend, os.environ, 300)
+            run(["npm", "run", "build"], frontend, os.environ, 120)
+            print("[PASS] Dashboard built. Run ./devops start.")
+            return 0
+        if args.command == "start":
+            if not 1024 <= args.port <= 65535:
+                raise ValueError("Use a port between 1024 and 65535.")
+            dist = ROOT / "platform/frontend/dist/index.html"
+            if not dist.is_file():
+                raise ValueError("Run ./devops build-dashboard first. See 00-start-here/07-dashboard.md.")
+            env = environment()
+            if not available(["python3", "-c", "import fastapi, uvicorn"], env):
+                raise ValueError("Run ./devops setup before starting the dashboard.")
+            os.chdir(ROOT)
+            os.execvpe("python3", ["python3", "-m", "uvicorn", "scripts.dashboard:app",
+                                   "--host", "127.0.0.1", "--port", str(args.port),
+                                   "--no-proxy-headers"], env)
         if args.command == "doctor":
             return doctor(modules)
         if args.command == "setup":

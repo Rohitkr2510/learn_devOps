@@ -16,6 +16,7 @@ Every module under `modules/` works the exact same way:
 ## Where to Go Next
 
 - **Start on your computer** — [Local setup](03-setup-local.md)
+- **Local learning dashboard** — [Read, practice and resume in your browser](07-dashboard.md)
 - **Optional browser environment** — [GitHub Codespaces](02-setup-codespaces.md)
 - **See the big picture with zero jargon:** [04-devops-mental-model.md](04-devops-mental-model.md)
 - **Learn how to use AI as a patient tutor:** [05-ai-tutor-prompts.md](05-ai-tutor-prompts.md)
