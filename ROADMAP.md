@@ -2,6 +2,18 @@
 
 Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 
+## Zero to Production expansion
+
+[Open the 36-module roadmap](PLATFORM-ROADMAP.md) for nine levels, practical checks, the first 30 days, 12 delivery packages and release targets.
+
+- [x] Map current lessons and planned releases to M00–M35 without changing existing paths.
+- [ ] Complete P01 foundation checks and record the Docker baseline.
+- [ ] Validate the local runner, dashboard and Docker pilot in P02–P04.
+- [ ] Deliver the expanded curriculum and incident library in P05–P10.
+- [ ] Verify exams, capstones and disconnected installation in P11–P12.
+
+The phases below track repository releases. Use the expanded roadmap for implementation order within future work. Phase 4 automation can proceed independently.
+
 ## Phase 0 — Git & GitHub Bootstrap
 
 - [x] Confirm target remote (`https://github.com/Rohitkr2510/learn_devOps.git`) is reachable and empty

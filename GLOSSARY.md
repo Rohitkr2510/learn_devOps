@@ -2,6 +2,14 @@
 
 Every DevOps term and acronym used in this repo, explained in **one plain sentence**. Add any new acronym here the first time you use it in a module.
 
+- **Argo CD (Argo Continuous Delivery):** A tool that keeps applications in Kubernetes aligned with the configuration saved in Git.
+- **Bats (Bash Automated Testing System):** A tool for checking shell commands and scripts automatically.
+- **HTML (HyperText Markup Language):** The language that structures a web page.
+- **HTTPS (Hypertext Transfer Protocol Secure):** HTTP protected by an encrypted connection.
+- **OOMKilled (Out of Memory Killed):** A process was stopped because available memory or its memory allowance ran out.
+- **SLI (Service Level Indicator):** A measurement of service quality, such as the fraction of successful requests.
+- **TCP (Transmission Control Protocol):** A way for two programs to exchange data reliably and in order.
+
 - **.dockerignore:** A filter list telling Docker which files (`.venv`, `.git`, `.env`, tests) must never enter your container image or build context.
 - **502 Bad Gateway:** An HTTP error meaning the front-door proxy/load balancer is working, but the backend app behind it is down or unreachable.
 - **API (Application Programming Interface):** A structured menu of URLs that programs use to ask another program for data or actions.
