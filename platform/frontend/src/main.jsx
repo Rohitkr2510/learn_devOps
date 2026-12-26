@@ -235,7 +235,7 @@ function Overview({ course, open }) {
         </section>
       )}
       <div className="section-title">
-        <h2>Beginner modules</h2>
+        <h2>{modules[0].frames ? 'Beginner modules' : 'Original labs'}</h2>
         <a href="#curriculum">
           View curriculum <ArrowRight />
         </a>
@@ -245,7 +245,9 @@ function Overview({ course, open }) {
           <button className="panel card" key={m.id} onClick={() => open(m)}>
             <div className="between">
               <IconTile id={m.id} />
-              <small>Module {m.id}</small>
+              <small>
+                {m.frames && 'Level ' + m.level + ' · '}Module {m.id}
+              </small>
             </div>
             <h3>{m.title}</h3>
             <p>{details[m.id][1]}</p>
@@ -282,7 +284,9 @@ function Curriculum({ course, open }) {
           <section className="panel module-row" key={m.id}>
             <IconTile id={m.id} />
             <div>
-              <small>Module {m.id}</small>
+              <small>
+                {m.frames && 'Level ' + m.level + ' · '}Module {m.id}
+              </small>
               <h3>{m.title}</h3>
               <p>{details[m.id][1]}</p>
             </div>
@@ -490,6 +494,7 @@ function Reader({ files, position, save, change }) {
 }
 
 function Lab({ module: m, busy, run, change, open, course }) {
+  const [choice, choose] = useState('')
   const [confirm, set] = useState('')
   const next = course.modules.find((x) => x.id > m.id && count(x) < 2)
   return (
@@ -507,14 +512,34 @@ function Lab({ module: m, busy, run, change, open, course }) {
           : 'Start a private working copy on this computer. Your original files stay unchanged.'}
       </p>
       <div className="row">
+        {m.options && m.active && (
+          <fieldset disabled={!!busy}>
+            <legend>{m.challenge}</legend>
+            {m.options.map((option, i) => (
+              <label key={option} style={{ display: 'block', padding: '0.5rem', cursor: 'pointer' }}>
+                <input
+                  type="radio"
+                  name="repair"
+                  checked={choice === String(i + 1)}
+                  onChange={() => choose(String(i + 1))}
+                />{' '}
+                {option}
+              </label>
+            ))}
+          </fieldset>
+        )}
         {Object.entries(actions).map(([action, label], i) => {
           const Icon = [Play, CircleCheck, RotateCcw, Square][i]
           return (
             <button
               key={action}
               className={action === (m.active ? 'verify' : 'start') ? '' : 'outline'}
-              disabled={!!busy || (action === 'start' ? m.active : !m.active)}
-              onClick={() => (['reset', 'stop'].includes(action) ? set(action) : run(m, action))}
+              disabled={
+                !!busy ||
+                (action === 'verify' && m.options && !choice) ||
+                (action === 'start' ? m.active : !m.active)
+              }
+              onClick={() => (['reset', 'stop'].includes(action) ? set(action) : run(m, action, choice))}
             >
               <Icon />
               {label}
@@ -530,6 +555,7 @@ function Lab({ module: m, busy, run, change, open, course }) {
           <div className="row">
             <button
               onClick={() => {
+                choose('')
                 run(m, confirm)
                 set('')
               }}
@@ -619,7 +645,7 @@ function Viewer({ module: m, position, save, open, ...rest }) {
         ) : position.tab === 'slides' ? (
           <Slides html={files['slides.html']} position={position} save={save} />
         ) : position.tab === 'simulation' ? (
-          <Simulation id={m.id} change={change} />
+          <Simulation module={m} id={m.id} change={change} />
         ) : position.tab === 'quiz' || position.tab === 'pilot' ? (
           <Practice
             key={position.tab}
@@ -639,6 +665,7 @@ function Viewer({ module: m, position, save, open, ...rest }) {
 }
 
 function App() {
+  const [track, selectTrack] = useState(null)
   const [course, set] = useState(null)
   const [page, route] = useState(location.hash.slice(1) || 'overview')
   const [busy, pending] = useState('')
@@ -674,11 +701,11 @@ function App() {
     save(m, { tab: tab || m.progress.tab || 'lesson' })
     nav(m.id)
   }
-  async function run(m, action) {
+  async function run(m, action, choice) {
     pending(m.title + ' · ' + actions[action])
     fail('')
     try {
-      await api('lab/' + m.id + '/' + action, {})
+      await api('lab/' + m.id + '/' + action + (action === 'verify' && choice ? '?choice=' + choice : ''), {})
       await queue.current
       await refresh()
     } catch (e) {
@@ -697,10 +724,34 @@ function App() {
     }
   }
   const m = course.modules.find((x) => x.id === page)
+  const expanded = m ? !!m.frames : (track ?? (course.last_module || 'M00').startsWith('M'))
+  for (const item of course.modules) {
+    if (item.frames)
+      details[item.id] = [
+        [Terminal, Terminal, Network, Box][item.level],
+        item.challenge,
+        ['blue', 'orange', 'purple', 'teal'][item.level],
+      ]
+  }
+  const path = { ...course, modules: course.modules.filter((item) => !!item.frames === expanded) }
   return (
     <>
       <Header page={page} theme={theme} toggle={toggle} />
       <main className="wrap">
+        {!m && page !== 'activity' && (
+          <div className="row" style={{ marginBottom: '1.4rem' }}>
+            {[true, false].map((value) => (
+              <button
+                key={String(value)}
+                className={value === expanded ? '' : 'outline'}
+                aria-pressed={value === expanded}
+                onClick={() => selectTrack(value)}
+              >
+                {value ? 'Beginner path' : 'Original labs'}
+              </button>
+            ))}
+          </div>
+        )}
         {error && (
           <div className="between alert" role="alert">
             {error}
@@ -716,17 +767,17 @@ function App() {
             position={{ tab: 'lesson', section: 0, slide: 0, ...m.progress }}
             save={(updates) => save(m, updates)}
             open={open}
-            course={course}
+            course={path}
             busy={busy}
             run={run}
             refresh={refresh}
           />
         ) : page === 'curriculum' ? (
-          <Curriculum course={course} open={open} />
+          <Curriculum course={path} open={open} />
         ) : page === 'activity' ? (
           <History course={course} open={open} />
         ) : (
-          <Overview course={course} open={open} />
+          <Overview course={path} open={open} />
         )}
       </main>
     </>

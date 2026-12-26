@@ -15,6 +15,7 @@ test('offline quiz, simulation and Docker workshop', async ({ page }, info) => {
   })
   const click = (name) => page.getByRole('button', { name, exact: true }).click()
   await page.goto(base)
+  await page.getByRole('button', { name: 'Original labs' }).click()
   await click('Open workshop')
   await click('Explore simulation')
   await click('Next step')

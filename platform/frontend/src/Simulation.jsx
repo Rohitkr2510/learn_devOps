@@ -143,8 +143,8 @@ function Container({ step }) {
   )
 }
 
-export default function Simulation({ id, change }) {
-  const [title, Icon, frames] = tracks[id]
+export default function Simulation({ id, change, module }) {
+  const [title, Icon, frames] = tracks[id] ?? [module.title, Terminal, module.frames]
   const [step, set] = useState(0)
   const [playing, play] = useState(false)
   const [speed, rate] = useState(1)

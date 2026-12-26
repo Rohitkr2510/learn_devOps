@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The owner needs read and write access to a private task file. Which mode grants exactly that?",
+    "choices": [
+      "400",
+      "600",
+      "644"
+    ],
+    "answer": 1,
+    "hint": "Only the owner gets read and write.",
+    "explanation": "Expect -rw------- at the start of the row. A successful read alone cannot prove privacy. Inspect every permission group."
+  }
+]

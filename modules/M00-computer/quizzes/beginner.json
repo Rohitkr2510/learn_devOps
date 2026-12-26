@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which resource keeps a task file across power loss?",
+    "choices": [
+      "Working memory",
+      "Disk",
+      "Processor"
+    ],
+    "answer": 1,
+    "hint": "Each row pairs a process number with its average processor use and name.",
+    "explanation": "The processor runs instructions. Working memory holds live data while storage keeps files after power loss. A process is one running program."
+  }
+]

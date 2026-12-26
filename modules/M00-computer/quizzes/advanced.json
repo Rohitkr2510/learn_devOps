@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why repeat a process sample?",
+    "choices": [
+      "It stops the program",
+      "A short spike may pass",
+      "It increases free memory"
+    ],
+    "answer": 1,
+    "hint": "Free space applies to the disk holding the current folder.",
+    "explanation": "Averages hide short bursts. Record the time and repeat before stopping anything."
+  }
+]

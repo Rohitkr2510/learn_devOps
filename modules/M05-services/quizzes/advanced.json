@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why capture the first error before restarting?",
+    "choices": [
+      "A log repairs permissions",
+      "It releases a port",
+      "Repeated failures may obscure it"
+    ],
+    "answer": 2,
+    "hint": "After repair the practice process exits successfully with ready.",
+    "explanation": "A service manager can retry a process. The underlying dependency must also be available."
+  }
+]

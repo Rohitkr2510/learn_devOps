@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What selects a network path?",
+    "choices": [
+      "Task name",
+      "File mode",
+      "Route"
+    ],
+    "answer": 2,
+    "hint": "The training record points outside the expected local network.",
+    "explanation": "Internet Protocol (IP) addresses identify endpoints. A route selects a path. Transmission Control Protocol (TCP) connects two endpoints through ports. The Domain Name System (DNS) supplies addresses."
+  }
+]

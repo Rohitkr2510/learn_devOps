@@ -1,0 +1,41 @@
+{
+  "id": "M12",
+  "title": "Recovering Git changes",
+  "level": 3,
+  "challenge": "One branch adds testing and a lost commit adds release. What should the final checklist contain?",
+  "options": [
+    "Release only",
+    "Testing and release",
+    "Testing only"
+  ],
+  "frames": [
+    [
+      "Find",
+      "git reflog",
+      "Locate the detached release change after switching branches."
+    ],
+    [
+      "Recover",
+      "git branch rescue HASH",
+      "Give the recovered commit a durable name."
+    ],
+    [
+      "Merge",
+      "git merge rescue",
+      "Resolve the same-line conflict by keeping both checklist steps and commit."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "git"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M11"
+  ],
+  "services": []
+}

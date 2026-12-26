@@ -1,0 +1,45 @@
+{
+  "id": "M10",
+  "title": "Routing with Nginx",
+  "level": 2,
+  "challenge": "Two task servers are ready. A third target is offline. Which upstream pool keeps both healthy servers working?",
+  "options": [
+    "Only the offline target",
+    "Only server A",
+    "Servers A and B"
+  ],
+  "frames": [
+    [
+      "Receive",
+      "GET /health",
+      "A client asks the proxy for a health report."
+    ],
+    [
+      "Distribute",
+      "upstream tasks",
+      "Nginx selects a server from the pool for each request."
+    ],
+    [
+      "Confirm",
+      "A → B → A",
+      "Repeated responses should identify both working servers."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 300,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M09"
+  ],
+  "services": [
+    "nginx",
+    "api",
+    "second"
+  ]
+}

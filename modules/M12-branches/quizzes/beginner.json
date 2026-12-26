@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What finds recent local pointer changes?",
+    "choices": [
+      "Port scan",
+      "Reflog",
+      "File mode"
+    ],
+    "answer": 1,
+    "hint": "Locate the detached release change after switching branches.",
+    "explanation": "A Git branch points to a line of work. The local reference log (reflog) records where a pointer has been. A conflict asks you to reconcile overlapping edits."
+  }
+]

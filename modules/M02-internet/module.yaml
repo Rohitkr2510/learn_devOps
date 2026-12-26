@@ -1,0 +1,40 @@
+{
+  "id": "M02",
+  "title": "From browser to service",
+  "level": 0,
+  "challenge": "Our offline directory returns 127.0.0.1 but the connection is refused. Which layer failed?",
+  "options": [
+    "Service listener",
+    "Name lookup",
+    "Page layout"
+  ],
+  "frames": [
+    [
+      "Resolve",
+      "tasks.local → 127.0.0.1",
+      "The sample directory points to this computer."
+    ],
+    [
+      "Connect",
+      "connection refused",
+      "The local test socket has no listener."
+    ],
+    [
+      "Recover",
+      "listen → connect",
+      "A fresh connection succeeds after the service starts."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M01"
+  ],
+  "services": []
+}

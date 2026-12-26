@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>M08 · Addresses, routes and ports</title>
+<style>
+body{margin:5vh auto;padding:0 5%;max-width:48rem;background:#101d32;color:white;font:1.15rem/1.6 system-ui}
+button,code{border:0;padding:.65rem 1rem;border-radius:.6rem;background:#253c56;color:white;font:inherit}
+button{cursor:pointer;background:#70e6c5;color:#102337}button:disabled{opacity:.5}
+code{display:block;overflow-wrap:anywhere;font-family:monospace}
+progress{width:100%;accent-color:#70e6c5}
+nav{display:flex;align-items:center;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){article{animation:enter .4s ease-out}@keyframes enter{from{transform:translateY(20px);opacity:.1}}}
+</style>
+<body>
+<header></header><progress max="3"></progress>
+<section class="slide" aria-live="polite"></section>
+<nav><button id="prev">Back</button><span id="counter"></span><button id="nextBtn">Next</button></nav>
+<script>
+const slides=[["Resolve","tasks → 192.0.2.9","The training record points outside the expected local network."],["Route","127.0.0.1 → loopback","Traffic to this address stays on the computer."],["Probe","TCP connect","Direct success on the same port isolates the incorrect record."]]
+let idx=0
+document.querySelector('header').textContent=document.title
+function go(n){
+ idx=Math.max(0,Math.min(n,slides.length-1))
+ const card=document.createElement('article')
+ slides[idx].forEach((text,i)=>{
+  const el=document.createElement(['h2','code','p'][i])
+  el.textContent=text
+  card.append(el)
+ })
+ document.querySelector('section').replaceChildren(card)
+ document.querySelector('progress').value=idx+1
+ document.getElementById('counter').textContent='Slide '+(idx+1)+' / '+slides.length
+ document.getElementById('prev').disabled=idx===0
+ document.getElementById('nextBtn').textContent=idx===2?'Replay':'Next'
+}
+document.getElementById('prev').onclick=()=>go(idx-1)
+document.getElementById('nextBtn').onclick=()=>go((idx+1)%3)
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')go(idx+1)
+ if(e.key==='ArrowLeft')go(idx-1)
+})
+go(0)
+</script>
+</body></html>

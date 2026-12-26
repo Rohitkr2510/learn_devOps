@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Where is the cause most likely recorded?",
+    "choices": [
+      "File extension",
+      "User name",
+      "Journal"
+    ],
+    "answer": 2,
+    "hint": "A failed exit tells the supervisor startup failed. This is a sample unit.",
+    "explanation": "A service runs work for other programs. On Linux, systemd can supervise it and keep a journal of messages. This lab models a startup check with a child process and a private log."
+  }
+]

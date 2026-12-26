@@ -1,0 +1,40 @@
+{
+  "id": "M13",
+  "title": "Keeping tasks after restart",
+  "level": 3,
+  "challenge": "Two app processes run in sequence. Where should both look for the same task?",
+  "options": [
+    "Separate temporary files",
+    "In-memory lists",
+    "One shared database file"
+  ],
+  "frames": [
+    [
+      "Create",
+      "POST /tasks",
+      "Submit a title and keep the returned task number."
+    ],
+    [
+      "Restart",
+      "stop → start",
+      "Process memory disappears when the worker exits."
+    ],
+    [
+      "Read",
+      "GET /tasks",
+      "Compare the exact row with the saved response."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M12"
+  ],
+  "services": []
+}

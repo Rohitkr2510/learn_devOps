@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why is 644 too broad for a private export?",
+    "choices": [
+      "Others can read it",
+      "Owner cannot write",
+      "It grants execution"
+    ],
+    "answer": 0,
+    "hint": "Expect -rw------- at the start of the row.",
+    "explanation": "A successful read alone cannot prove privacy. Inspect every permission group."
+  }
+]

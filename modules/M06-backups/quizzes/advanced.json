@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why restore an older version during a drill?",
+    "choices": [
+      "It disables rotation",
+      "The latest file may already be damaged",
+      "It encrypts the disk"
+    ],
+    "answer": 1,
+    "hint": "Silence and exit code zero mean the bytes match.",
+    "explanation": "Counting backups cannot prove recovery. Check the restored content too."
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "id": "M11",
+  "title": "Python health monitoring",
+  "level": 2,
+  "challenge": "A slow probe times out, then a second probe succeeds. Which exit codes let automation notice recovery?",
+  "options": [
+    "1 then 0",
+    "0 then 0",
+    "1 then 1"
+  ],
+  "frames": [
+    [
+      "Wait",
+      "socket timeout",
+      "A local listener delays its reply past the deadline."
+    ],
+    [
+      "Signal",
+      "exit 1",
+      "Automation can detect failure without parsing a sentence."
+    ],
+    [
+      "Retry",
+      "exit 0",
+      "A fresh probe receives ready before its deadline."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M10"
+  ],
+  "services": []
+}

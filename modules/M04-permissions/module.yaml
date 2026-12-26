@@ -1,0 +1,40 @@
+{
+  "id": "M04",
+  "title": "Linux file permissions",
+  "level": 1,
+  "challenge": "The owner needs read and write access to a private task file. Which mode grants exactly that?",
+  "options": [
+    "644",
+    "400",
+    "600"
+  ],
+  "frames": [
+    [
+      "Inspect",
+      "ls -l task",
+      "No read bit means ordinary access can fail."
+    ],
+    [
+      "Repair",
+      "chmod 600 task",
+      "Only the owner gets read and write."
+    ],
+    [
+      "Confirm",
+      "ls -l task",
+      "Expect -rw------- at the start of the row."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M03"
+  ],
+  "services": []
+}

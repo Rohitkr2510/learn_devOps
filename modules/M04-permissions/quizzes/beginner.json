@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which digit grants read alone?",
+    "choices": [
+      "4",
+      "2",
+      "1"
+    ],
+    "answer": 0,
+    "hint": "No read bit means ordinary access can fail.",
+    "explanation": "Linux separates the owner, group and everyone else. A permission digit adds read (4), write (2) and execute (1). Three digits describe those groups in order."
+  }
+]

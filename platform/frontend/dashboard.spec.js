@@ -9,6 +9,7 @@ test('learning path, themes, slides, verification and reset', async ({ page }, i
   const button = (name) => page.getByRole('button', { name, exact: true })
   await page.setViewportSize({ width: 1360, height: 900 })
   await page.goto(base)
+  await page.getByRole('button', { name: 'Original labs' }).click()
   await expect(button('Start lesson')).toBeVisible()
   await page.screenshot({ path: info.outputPath('overview.png') })
   await button('Switch to dark mode').click()

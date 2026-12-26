@@ -52,7 +52,7 @@ class PracticeTests(unittest.TestCase):
                 result = self.client.post(url, json={"version": rev, "choices": answers}).json()
                 self.assertTrue(result["passed"])
                 self.assertEqual(result["score"], 100)
-            self.assertEqual(count, 20 if key == "04" else 9)
+            self.assertEqual(count, 20 if key == "04" else 3 if key.startswith("M") else 9)
 
     def test_retries_and_review(self):
         _, bank = practice.load(dashboard.lesson("04"), "04", "incidents")

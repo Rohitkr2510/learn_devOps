@@ -1,0 +1,40 @@
+{
+  "id": "M05",
+  "title": "Service failures and logs",
+  "level": 1,
+  "challenge": "The journal says missing task directory. What should happen before restart?",
+  "options": [
+    "Create the required directory",
+    "Clear the journal",
+    "Retry unchanged"
+  ],
+  "frames": [
+    [
+      "Inspect",
+      "systemctl --user status tasks",
+      "A failed exit tells the supervisor startup failed. This is a sample unit."
+    ],
+    [
+      "Diagnose",
+      "journalctl --user -u tasks",
+      "The message identifies the missing directory. Our local file stands in for the system journal."
+    ],
+    [
+      "Restart",
+      "systemctl --user restart tasks",
+      "After repair the practice process exits successfully with ready."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M04"
+  ],
+  "services": []
+}

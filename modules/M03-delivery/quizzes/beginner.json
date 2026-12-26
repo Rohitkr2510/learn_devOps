@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which step records a revision?",
+    "choices": [
+      "Read logs",
+      "Commit",
+      "Restart"
+    ],
+    "answer": 1,
+    "hint": "Save a known working version of the task check.",
+    "explanation": "DevOps connects development and operations. A commit records a change. A test checks its behaviour before release. A health check observes it after release."
+  }
+]

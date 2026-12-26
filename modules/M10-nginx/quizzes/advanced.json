@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why inspect several responses?",
+    "choices": [
+      "One success could hide an unused server",
+      "It changes file permissions",
+      "It repairs a dead process"
+    ],
+    "answer": 0,
+    "hint": "Repeated responses should identify both working servers.",
+    "explanation": "A single response proves one route. Look for both backend addresses and successful results across requests."
+  }
+]

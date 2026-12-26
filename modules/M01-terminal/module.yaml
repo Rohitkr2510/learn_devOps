@@ -1,0 +1,40 @@
+{
+  "id": "M01",
+  "title": "Finding files in a terminal",
+  "level": 0,
+  "challenge": "Recover incoming/task.txt as app/task.txt with its original text and no stray copy.",
+  "options": [
+    "Copy it",
+    "Create an empty file",
+    "Move it"
+  ],
+  "frames": [
+    [
+      "Locate",
+      "find . -name task.txt",
+      "The starting dot limits the search to this practice tree."
+    ],
+    [
+      "Recover",
+      "mv incoming/task.txt app/",
+      "Move the original into the existing app directory."
+    ],
+    [
+      "Inspect",
+      "cat app/task.txt",
+      "The expected text is ship lesson."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M00"
+  ],
+  "services": []
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The task app feels slow. Which sample can identify a busy process and measure headroom?",
+    "choices": [
+      "Disk size alone",
+      "Process load, available memory and free space",
+      "Process count alone"
+    ],
+    "answer": 1,
+    "hint": "Available memory estimates what another program can use without swapping.",
+    "explanation": "Free space applies to the disk holding the current folder. Averages hide short bursts. Record the time and repeat before stopping anything."
+  }
+]

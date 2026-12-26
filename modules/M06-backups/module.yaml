@@ -1,0 +1,40 @@
+{
+  "id": "M06",
+  "title": "Bash backups and rotation",
+  "level": 1,
+  "challenge": "Two scheduled runs follow an old backup. Keep the latest two and recover the first run. What should expire?",
+  "options": [
+    "Newest run",
+    "Oldest backup",
+    "Both runs"
+  ],
+  "frames": [
+    [
+      "Save",
+      "cp task backup.1",
+      "The first run stores version one."
+    ],
+    [
+      "Rotate",
+      "cp task backup.2",
+      "Version two arrives. Remove only the stale backup."
+    ],
+    [
+      "Restore",
+      "cmp restored backup.1",
+      "Silence and exit code zero mean the bytes match."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M05"
+  ],
+  "services": []
+}

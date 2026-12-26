@@ -4,7 +4,7 @@
 
 Development and operations (DevOps) teams build, release and maintain software together. Follow one task from a laptop to a simulated production outage. Start at M00 with no prior experience. Each row builds on the previous row. Use the proof column as an independent exercise after the guided lab.
 
-**Planning baseline** — 36 modules across nine levels. All rows start as planned under the expanded requirements. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace Planned with a link to the verification results and update the two trackers above.
+**Planning baseline** — 36 modules across nine levels. M00–M15 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
 
 ## Existing work and stable links
 
@@ -27,10 +27,10 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 
 | Key | Topic | Guided lab | Independent proof | Status |
 | --- | --- | --- | --- | --- |
-| M00 | How computers work | Inspect processor, working memory, disk and processes | Identify the busiest process and record memory and disk headroom | Planned |
-| M01 | Operating systems and terminal | Navigate and manage files | Recover a misplaced file in a practice directory and verify its contents | Planned |
-| M02 | How the internet works | Trace a browser request | Separate a name lookup failure from a stopped web service | Planned |
-| M03 | DevOps fundamentals | Understand a complete deployment lifecycle | Trace a change from commit through testing, release and recovery | Planned |
+| M00 | How computers work | Inspect processor, working memory, disk and processes | Identify the busiest process and record memory and disk headroom | [Practice](modules/M00-computer/README.md) |
+| M01 | Operating systems and terminal | Navigate and manage files | Recover a misplaced file in a practice directory and verify its contents | [Practice](modules/M01-terminal/README.md) |
+| M02 | How the internet works | Trace a browser request | Separate a name lookup failure from a stopped web service | [Practice](modules/M02-internet/README.md) |
+| M03 | DevOps fundamentals | Understand a complete deployment lifecycle | Trace a change from commit through testing, release and recovery | [Practice](modules/M03-delivery/README.md) |
 
 **Level challenge** — A teammate cannot open the local app. Identify the failing step and explain what to check next.
 
@@ -38,10 +38,10 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 
 | Key | Topic | Guided lab | Independent proof | Status |
 | --- | --- | --- | --- | --- |
-| M04 | Linux essentials | Files, users and permissions | Repair a denied file read while keeping other users out | Planned |
-| M05 | Linux administration | Services, processes and systemd | Restart a failed practice service and find the reason in its journal | Planned |
-| M06 | Bash scripting | Automated backup and log rotation | Restore a backup after two scheduled runs and check retention | Planned |
-| M07 | Linux troubleshooting | Processor, memory, disk and inode problems | Distinguish exhausted file entries from exhausted disk space | Planned |
+| M04 | Linux essentials | Files, users and permissions | Repair a denied file read while keeping other users out | [Practice](modules/M04-permissions/README.md) |
+| M05 | Linux administration | Services, processes and systemd | Restart a failed practice service and find the reason in its journal | [Practice](modules/M05-services/README.md) |
+| M06 | Bash scripting | Automated backup and log rotation | Restore a backup after two scheduled runs and check retention | [Practice](modules/M06-backups/README.md) |
+| M07 | Linux troubleshooting | Processor, memory, disk and inode problems | Distinguish exhausted file entries from exhausted disk space | [Practice](modules/M07-storage/README.md) |
 
 **Level challenge** — A service has stopped responding during peak traffic.
 
@@ -49,10 +49,10 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 
 | Key | Topic | Guided lab | Independent proof | Status |
 | --- | --- | --- | --- | --- |
-| M08 | Transmission Control Protocol (TCP), Internet Protocol (IP), Domain Name System (DNS) and routing | Diagnose connectivity failures | Locate a bad route, wrong address or closed port with evidence | Planned |
-| M09 | Hypertext Transfer Protocol (HTTP), secure HTTP (HTTPS) and Transport Layer Security (TLS) | Configure local certificates | Fix a certificate name mismatch without disabling verification | Planned |
-| M10 | Nginx and load balancing | Route traffic between services | Remove an unhealthy upstream and demonstrate successful requests | Planned |
-| M11 | Python for DevOps | Build automation and monitoring scripts | Return a failing exit code on timeout and pass after recovery | Planned |
+| M08 | Transmission Control Protocol (TCP), Internet Protocol (IP), Domain Name System (DNS) and routing | Diagnose connectivity failures | Locate a bad route, wrong address or closed port with evidence | [Practice](modules/M08-routing/README.md) |
+| M09 | Hypertext Transfer Protocol (HTTP), secure HTTP (HTTPS) and Transport Layer Security (TLS) | Configure local certificates | Fix a certificate name mismatch without disabling verification | [Practice](modules/M09-certificates/README.md) |
+| M10 | Nginx and load balancing | Route traffic between services | Remove an unhealthy upstream and demonstrate successful requests | [Practice](modules/M10-nginx/README.md) |
+| M11 | Python for DevOps | Build automation and monitoring scripts | Return a failing exit code on timeout and pass after recovery | [Practice](modules/M11-monitor/README.md) |
 
 **Level challenge** — Users are receiving intermittent 502 errors.
 
@@ -60,10 +60,10 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 
 | Key | Topic | Guided lab | Independent proof | Status |
 | --- | --- | --- | --- | --- |
-| M12 | Git and branching | Resolve conflicts and recover commits | Recover a lost change and merge both contributors’ edits | Planned |
-| M13 | Application architecture | Build and test the FastAPI application programming interface (API) | Create a task, restart the service and read the same task back | Planned |
-| M14 | Docker internals | Build optimized container images | Compare image sizes and show the app runs without administrator rights | Planned |
-| M15 | Docker Compose | Deploy a multi-service application | Rebuild the stack and prove saved tasks survive | Planned |
+| M12 | Git and branching | Resolve conflicts and recover commits | Recover a lost change and merge both contributors’ edits | [Practice](modules/M12-branches/README.md) |
+| M13 | Application architecture | Build and test the FastAPI application programming interface (API) | Create a task, restart the service and read the same task back | [Practice](modules/M13-architecture/README.md) |
+| M14 | Docker internals | Build optimized container images | Compare image sizes and show the app runs without administrator rights | [Practice](modules/M14-images/README.md) |
+| M15 | Docker Compose | Deploy a multi-service application | Rebuild the stack and prove saved tasks survive | [Practice](modules/M15-compose/README.md) |
 
 **Level challenge** — An application works on a developer's laptop but fails inside a container.
 

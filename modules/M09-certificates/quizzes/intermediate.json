@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "A trusted practice certificate covers localhost only. Which name will pass identity checks?",
+    "choices": [
+      "tasks.invalid",
+      "localhost",
+      "example.invalid"
+    ],
+    "answer": 1,
+    "hint": "The name differs even though the issuer is trusted.",
+    "explanation": "Repeat the encrypted handshake with the matching name and full checks enabled. Trust and matching names are separate checks. A correct issuer alone cannot fix a name mismatch."
+  }
+]

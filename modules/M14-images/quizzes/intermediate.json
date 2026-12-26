@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "How do you shrink the task image while keeping its restricted user?",
+    "choices": [
+      "Run the final process as root",
+      "Leave build files out of the final stage",
+      "Copy all build files"
+    ],
+    "answer": 1,
+    "hint": "Start again from the application base with only the required files.",
+    "explanation": "The running process should report 10001. Zero means root. Compare measured image sizes and run an identity check. These test separate properties."
+  }
+]

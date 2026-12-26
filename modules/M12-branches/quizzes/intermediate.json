@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "One branch adds testing and a lost commit adds release. What should the final checklist contain?",
+    "choices": [
+      "Release only",
+      "Testing and release",
+      "Testing only"
+    ],
+    "answer": 1,
+    "hint": "Give the recovered commit a durable name.",
+    "explanation": "Resolve the same-line conflict by keeping both checklist steps and commit. A named branch keeps the commit reachable. Inspect the final file even when Git reports a successful merge."
+  }
+]

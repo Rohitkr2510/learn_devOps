@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Task notebook</title>
+<style>
+body{max-width:38rem;margin:10vh auto;padding:1rem;font:1.2rem/1.6 system-ui;color:#112e40;background:#eef5fa}
+input,button,li{font:inherit;padding:.6rem;border:1px solid #aabed2;border-radius:.5rem}
+button{background:#1459ad;color:white;cursor:pointer}
+li{background:white;margin:.4rem 0;overflow-wrap:anywhere}
+</style>
+<main>
+<small>M15 · Nginx / FastAPI / PostgreSQL</small>
+<h1>Task notebook</h1>
+<form><label>New task <input required maxlength="160" name="title"></label> <button>Save</button></form>
+<p role="status"></p><ol></ol>
+</main>
+<script>
+const form=document.querySelector('form')
+async function refresh(event){
+  event?.preventDefault()
+  const message=document.querySelector('[role=status]')
+  try{
+    if(event){
+      const result=await fetch('/tasks',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({title:form.elements.title.value})})
+      if(!result.ok) throw Error('Could not save')
+      form.reset()
+    }
+    const tasks=await (await fetch('/tasks')).json()
+    document.querySelector('ol').replaceChildren(...tasks.map(task=>{
+      const item=document.createElement('li')
+      item.textContent=task.title
+      return item
+    }))
+    message.textContent=tasks.length+' saved'
+  }catch{message.textContent='Check the service logs and reload.'}
+}
+form.onsubmit=refresh
+refresh()
+</script>
+</html>

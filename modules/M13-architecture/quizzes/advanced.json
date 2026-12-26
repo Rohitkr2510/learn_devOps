@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why compare the returned task number too?",
+    "choices": [
+      "Two tasks can share a title",
+      "Numbers prevent crashes",
+      "Titles are always unique"
+    ],
+    "answer": 0,
+    "hint": "Compare the exact row with the saved response.",
+    "explanation": "A durable write must be committed and the next worker must open the same store."
+  }
+]

@@ -1,4 +1,4 @@
-"""Local, single-user workspaces for the four published labs."""
+"""Local, single-user workspaces for the published labs."""
 import argparse
 import contextlib
 import fcntl
@@ -24,15 +24,16 @@ VENV = HOME / "venv"
 
 def catalog():
     modules = {}
-    for folder in sorted((ROOT / "modules").glob("[0-9][0-9]-*")):
+    folders = ROOT / "modules"
+    for folder in sorted([*folders.glob("[0-9][0-9]-*"), *folders.glob("M[0-9][0-9]-*")]):
         # JSON is a subset of YAML 1.2. No package installation needed for doctor.
         meta = json.loads((folder / "module.yaml").read_text(encoding="utf-8"))
-        if not isinstance(meta, dict) or meta.get("id") != folder.name[:2]:
+        if not isinstance(meta, dict) or meta.get("id") != folder.name.split("-")[0]:
             raise ValueError(f"Incorrect module id in {folder.name}/module.yaml")
         if meta.get("draft"):
             continue
         key = meta["id"]
-        if key in modules or key not in ("01", "02", "03", "04"):
+        if key in modules or not re.fullmatch(r"0[1-4]|M(?:0[0-9]|1[0-5])", key):
             raise ValueError(f"Duplicate or unsupported lab {key}")
         if not isinstance(meta.get("title"), str) or not isinstance(meta.get("tools"), list) or not all(
             isinstance(tool, str) and re.fullmatch(r"[a-z0-9-]+", tool) for tool in meta["tools"]
@@ -86,9 +87,9 @@ def allocate(ports):
 
 def prerequisites(meta, env):
     missing = [t for t in meta["tools"] if not shutil.which(t, path=env["PATH"])]
-    if meta["id"] == "03" and not available(["python3", "-c", "import fastapi, uvicorn"], env):
+    if meta["id"] in ("03", "M13") and not available(["python3", "-c", "import fastapi, uvicorn"], env):
         missing.append("FastAPI and Uvicorn (run ./devops setup)")
-    if meta["id"] == "04" and not missing:
+    if "docker" in meta["tools"] and not missing:
         for args in (["docker", "info"], ["docker", "compose", "version"]):
             if not available(args, env):
                 missing.append(" ".join(args))
@@ -125,7 +126,7 @@ def doctor(modules):
 def limits(meta):
     for kind, value in ((resource.RLIMIT_CPU, meta["cpu_seconds"]),
                         (resource.RLIMIT_AS, meta["memory_mib"] * 1024 ** 2)):
-        if kind == resource.RLIMIT_AS and (sys.platform != "linux" or meta["id"] == "04"):
+        if kind == resource.RLIMIT_AS and (sys.platform != "linux" or "docker" in meta["tools"]):
             continue
         soft, hard = resource.getrlimit(kind)
         bound = min(x for x in (value, soft, hard) if x != resource.RLIM_INFINITY)
@@ -224,7 +225,7 @@ class Session:
     def snapshot(self):
         self.marker.write_text(json.dumps(dict(name=self.name, id=self.key, token=self.token,
                                                ports=self.ports)))
-        for item in ("app/main.py", "app/__init__.py", "app/requirements.txt",
+        for item in ("app/persistent.py", "scripts/beginner.py", "scripts/stack_lab.py", "app/main.py", "app/__init__.py", "app/requirements.txt",
                      ".dockerignore", "scripts/verify_tasks.py"):
             target = self.root / item
             target.parent.mkdir(exist_ok=True)
@@ -289,7 +290,12 @@ class Session:
             raise
         self.exists = True
         try:
-            if self.key == "01":
+            if self.key.startswith("M"):
+                print(self.meta["challenge"])
+                for i, option in enumerate(self.meta["options"], 1):
+                    print(i, option)
+                print("Verify with --choice 1, 2 or 3")
+            elif self.key == "01":
                 self.execute("bash", "lab/analyze_logs.sh")
                 self.execute("bash", "lab/backup_app.sh")
             elif self.key == "02":
@@ -327,10 +333,17 @@ class Session:
             if port.strip() != f"127.0.0.1:{self.ports[-1]}":
                 raise ValueError("Proxy port changed. Use lab reset.")
 
-    def verify(self):
+    def verify(self, choice=None):
         self.status()
         sys.stdout.flush()
-        if self.key == "04":
+        if self.key.startswith("M"):
+            if not choice:
+                raise ValueError("Choose a repair with --choice 1, 2 or 3.")
+            if "docker" in self.meta["tools"]:
+                from scripts.pilot import image
+                self.env.update(BASE_IMAGE=image(), PROJECT=self.project)
+            self.execute("bash", "verify.sh", choice)
+        elif self.key == "04":
             try:
                 self.execute("bash", "verify.sh", "--existing", self.project)
             except subprocess.CalledProcessError:
@@ -364,6 +377,8 @@ class Session:
                         if time.monotonic() >= end:
                             raise TimeoutError("Proxy still stopping. Retry ./devops stop.")
                         time.sleep(0.1)
+        elif self.key.startswith("M") and "docker" in self.meta["tools"]:
+            self.execute("bash", "cleanup.sh", env=dict(self.env, PROJECT=self.project))
         elif self.key == "04":
             self.compose("down", "--timeout", "5", recovery=True)
             image = self.env["LAB_IMAGE"]
@@ -390,6 +405,8 @@ def arguments():
     actions = lab.add_subparsers(dest="action", required=True)
     for action in ("start", "verify", "reset", "status", "cleanup", "stop"):
         child = actions.add_parser(action, parents=[options])
+        if action == "verify":
+            child.add_argument("--choice", choices=("1", "2", "3"))
         child.add_argument("id", nargs=None if action == "start" else "?")
     args = parser.parse_args(namespace=argparse.Namespace(session="default", timeout=None))
     if not re.fullmatch("[a-z0-9][a-z0-9-]{0,31}", args.session):
@@ -460,7 +477,7 @@ def main():
                 session.stop()
                 Session(args.session, modules, key, args.timeout).start()
             elif action == "verify":
-                session.verify()
+                session.verify(args.choice)
             else:
                 session.status()
         return 0

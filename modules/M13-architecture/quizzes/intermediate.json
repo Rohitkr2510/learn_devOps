@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Two app processes run in sequence. Where should both look for the same task?",
+    "choices": [
+      "In-memory lists",
+      "One shared database file",
+      "Separate temporary files"
+    ],
+    "answer": 1,
+    "hint": "Process memory disappears when the worker exits.",
+    "explanation": "Compare the exact row with the saved response. A durable write must be committed and the next worker must open the same store."
+  }
+]

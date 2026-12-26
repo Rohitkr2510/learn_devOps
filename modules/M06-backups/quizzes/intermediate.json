@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Two scheduled runs follow an old backup. Keep the latest two and recover the first run. What should expire?",
+    "choices": [
+      "Newest run",
+      "Oldest backup",
+      "Both runs"
+    ],
+    "answer": 1,
+    "hint": "Version two arrives. Remove only the stale backup.",
+    "explanation": "Silence and exit code zero mean the bytes match. Counting backups cannot prove recovery. Check the restored content too."
+  }
+]
