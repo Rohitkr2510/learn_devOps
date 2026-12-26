@@ -32,7 +32,7 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 - [x] Build tiny Python/FastAPI Task & Notes app in `app/` with pytest tests *(documented & wired into CI)*
 - [x] Module 01: Linux & Shell *(verified locally 2026-12-26; PR #3 pending)*
 - [x] Module 02: Git & GitHub *(verified locally 2026-12-26; PR #4 pending)*
-- [ ] Module 03: Networking & HTTP
+- [x] Module 03: Networking & HTTP *(verified locally 2026-12-26; PR #5 pending)*
 - [ ] Module 04: Docker & Containers (Dockerfile + Compose)
 - [ ] Test every module from scratch in a clean Codespace
 - [ ] Tag `v0.1.0-beginner`

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Module 02: Git &amp; GitHub — Interactive Slides</title>
+  <style>
+    :root {
+      --bg: #0b1020; --surface: #121a30; --surface-2: #192442; --border: #2a3963;
+      --text: #e8eefc; --muted: #9eb0da;
+      --cyan: #38bdf8; --green: #34d399; --amber: #fbbf24; --red: #fb7185; --violet: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+    .bg-glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(55rem 28rem at 85% 12%, rgba(52,211,153,.12), transparent 60%),
+        radial-gradient(55rem 30rem at 15% 88%, rgba(56,189,248,.12), transparent 60%);
+    }
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 1.25rem; background: rgba(11,16,32,.78); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(42,57,99,.7);
+    }
+    .brand { font-weight: 700; font-size: .95rem; display: flex; align-items: center; gap: .6rem; }
+    .pill { font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; background: rgba(167,139,250,.18); color: var(--violet); border: 1px solid rgba(167,139,250,.4); }
+    .progress-wrap { position: fixed; top: 51px; left: 0; right: 0; height: 3px; background: rgba(255,255,255,.06); z-index: 10; }
+    .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--violet), var(--cyan), var(--green)); transition: width .35s ease; }
+    main { position: relative; z-index: 1; height: 100%; }
+    .slide {
+      position: absolute; inset: 4.5rem 2rem 4.8rem;
+      display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+      max-width: 1120px; margin: 0 auto; overflow-y: auto; padding: .5rem;
+      opacity: 0; transform: translateX(36px) scale(.98); pointer-events: none;
+      transition: opacity .38s ease, transform .42s cubic-bezier(.22,.8,.36,1);
+    }
+    .slide.active { opacity: 1; transform: translateX(0) scale(1); pointer-events: auto; }
+    .slide.prev { transform: translateX(-36px) scale(.98); }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); margin: 0; line-height: 1.1; }
+    h2 { font-size: clamp(1.45rem, 2.7vw, 2.15rem); margin: 0; line-height: 1.2; }
+    h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: var(--cyan); }
+    p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 1rem; }
+    .grad { background: linear-gradient(90deg, var(--violet), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.15rem; box-shadow: 0 12px 32px rgba(0,0,0,.28); }
+    .code-wrap { background: #070b16; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; padding: .4rem .8rem; background: var(--surface-2); font-size: .78rem; color: var(--muted); font-family: var(--mono); }
+    pre { margin: 0; padding: .85rem 1rem; font-family: var(--mono); font-size: .84rem; line-height: 1.5; overflow-x: auto; color: #dbeafe; }
+    .btn { cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: .45rem .85rem; border-radius: 9px; font-weight: 600; font-size: .85rem; transition: .18s; }
+    .btn:hover { border-color: var(--cyan); background: #20305a; }
+    .btn.primary { background: linear-gradient(90deg, #7c3aed, #0284c7); border-color: transparent; }
+    .btn-sm { padding: .2rem .55rem; font-size: .73rem; }
+    .c-cyan { color: var(--cyan); } .c-green { color: var(--green); } .c-amber { color: var(--amber); } .c-red { color: var(--red); } .c-violet { color: var(--violet); }
+    .badge { font-size: .72rem; padding: .15rem .45rem; border-radius: 6px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .zone-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; position: relative; }
+    .zone { text-align: center; padding: 1rem .7rem; border-radius: 12px; background: #070b16; border: 2px solid var(--border); transition: .35s; }
+    .zone.lit { border-color: var(--green); background: rgba(52,211,153,.1); transform: translateY(-4px); box-shadow: 0 0 22px rgba(52,211,153,.22); }
+    .draw-path { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 2.2s ease forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .gnode { transition: opacity .45s ease, transform .45s ease; opacity: .2; }
+    .gnode.on { opacity: 1; }
+    .check-row { display: flex; align-items: center; gap: .55rem; padding: .35rem .6rem; border-radius: 8px; background: #070b16; border: 1px solid var(--border); font-family: var(--mono); font-size: .8rem; opacity: .4; transition: .3s; }
+    .check-row.done { opacity: 1; border-color: rgba(52,211,153,.5); color: var(--green); transform: translateX(4px); }
+    footer {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: .75rem 1.25rem; background: rgba(11,16,32,.85); backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(42,57,99,.7);
+    }
+    .dots { display: flex; gap: .38rem; }
+    .dot { width: 9px; height: 9px; border-radius: 999px; background: #2c3b66; border: none; cursor: pointer; padding: 0; transition: .2s; }
+    .dot.active { width: 24px; background: var(--violet); }
+    @media (max-width: 720px) { .zone-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header>
+    <div class="brand"><span class="pill">MODULE 02</span><span>Git &amp; GitHub — learn_devOps</span></div>
+    <div style="display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--muted)">
+      <span id="counter">Slide 1 / 9</span>
+      <button class="btn btn-sm" id="fsBtn">Fullscreen</button>
+    </div>
+  </header>
+  <div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+  <main>
+    <!-- Slide 1: Hero -->
+    <section class="slide active" data-title="Welcome">
+      <span class="pill" style="width:max-content">ISOLATED SANDBOX &bull; $0 LOCAL</span>
+      <h1>Module 02: <span class="grad">Git &amp; GitHub</span></h1>
+      <p style="max-width:680px">Master branches, real merge-conflict rescues, Conventional Commits, and safe <code>git revert</code> inside a throwaway sandbox — without ever risking your real repository history.</p>
+      <div class="card" style="max-width:740px">
+        <svg viewBox="0 0 640 120" style="width:100%;height:auto">
+          <path class="draw-path" d="M 40 70 L 260 70 L 360 70 L 470 70 L 590 70" stroke="#38bdf8" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path class="draw-path" d="M 100 70 C 130 25, 290 25, 360 70" stroke="#a78bfa" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="40" cy="70" r="11" fill="#38bdf8"/><text x="40" y="102" fill="#9eb0da" font-size="12" text-anchor="middle" font-family="monospace">init</text>
+          <circle cx="220" cy="36" r="11" fill="#a78bfa"/><text x="220" y="18" fill="#a78bfa" font-size="12" text-anchor="middle" font-family="monospace">feat/add-git</text>
+          <circle cx="260" cy="70" r="11" fill="#fbbf24"/><text x="260" y="102" fill="#fbbf24" font-size="12" text-anchor="middle" font-family="monospace">docs:</text>
+          <circle cx="360" cy="70" r="12" fill="#34d399"/><text x="360" y="102" fill="#34d399" font-size="12" text-anchor="middle" font-family="monospace">merge</text>
+          <circle cx="470" cy="70" r="11" fill="#fb7185"/><text x="470" y="102" fill="#fb7185" font-size="12" text-anchor="middle" font-family="monospace">bad</text>
+          <circle cx="590" cy="70" r="12" fill="#34d399"/><text x="590" y="102" fill="#34d399" font-size="12" text-anchor="middle" font-family="monospace">revert</text>
+        </svg>
+      </div>
+      <p style="font-size:.88rem">Keys: <span class="badge">&larr;</span> <span class="badge">&rarr;</span> <span class="badge">Space</span> Navigate &nbsp;&bull;&nbsp; <span class="badge">F</span> Fullscreen</p>
+    </section>
+
+    <!-- Slide 2: Why Git -->
+    <section class="slide" data-title="Why Git?">
+      <h2>Stop Mailing <code>final_v2_REALLY_FINAL.docx</code></h2>
+      <div class="grid-2">
+        <div class="card" style="border-color:rgba(251,113,133,.45)">
+          <h3 class="c-red">Without Git</h3>
+          <p><code>essay_final.txt</code><br/><code>essay_final2.txt</code><br/><code>essay_rohit_fixed_v3.txt</code></p>
+          <p style="margin-top:.7rem">One teammate accidentally overwrites another's paragraph and nobody knows what changed or when.</p>
+        </div>
+        <div class="card" style="border-color:rgba(52,211,153,.45)">
+          <h3 class="c-green">With Git + GitHub</h3>
+          <p>Every change is a timestamped snapshot on an isolated <strong>branch</strong>. GitHub adds Pull Requests, code reviews (Codex &amp; CodeRabbit), and automated CI checks before anything touches <code>main</code>!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: 4 Git Zones Animation -->
+    <section class="slide" data-title="4 Git Zones">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <h2>How a File Travels Through Git</h2>
+        <button class="btn primary" id="playZonesBtn">&#9654; Animate Flow</button>
+      </div>
+      <div class="zone-row">
+        <div class="zone lit" id="z0"><h3>1. Working Tree</h3><p>Files you edit on your laptop</p><code class="c-amber">notes.txt</code></div>
+        <div class="zone" id="z1"><h3>2. Staging Area</h3><p>Selected for the next snapshot</p><code class="c-cyan">git add</code></div>
+        <div class="zone" id="z2"><h3>3. Local Repo</h3><p>Permanent commit history</p><code class="c-violet">git commit</code></div>
+        <div class="zone" id="z3"><h3>4. GitHub Remote</h3><p>Shared cloud copy + PR checks</p><code class="c-green">git push</code></div>
+      </div>
+      <div class="card" id="zoneCaption" style="background:#070b16;border-color:var(--cyan)">Step 1: You edit <code>notes.txt</code> locally. Nothing is saved in history yet.</div>
+    </section>
+
+    <!-- Slide 4: Interactive Merge Conflict Simulator -->
+    <section class="slide" data-title="Conflict Simulator">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <h2>Interactive Merge Conflict Walkthrough</h2>
+        <div style="display:flex;gap:.5rem">
+          <button class="btn" id="cfPrev">&larr; Back</button>
+          <button class="btn primary" id="cfNext">Step Forward &rarr;</button>
+        </div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 680 125" style="width:100%;height:auto">
+          <line x1="60" y1="80" x2="260" y2="80" stroke="#2a3963" stroke-width="5"/>
+          <path d="M 60 80 C 90 30, 170 30, 220 30" stroke="#2a3963" stroke-width="5" fill="none"/>
+          <path d="M 220 30 C 310 30, 390 35, 470 80" stroke="#2a3963" stroke-width="4" stroke-dasharray="6 5" fill="none"/>
+          <line x1="260" y1="80" x2="470" y2="80" stroke="#2a3963" stroke-width="5"/>
+          <g class="gnode on" id="gn0"><circle cx="60" cy="80" r="14" fill="#38bdf8"/><text x="60" y="114" fill="#9eb0da" font-size="11" text-anchor="middle" font-family="monospace">cf4e9a5 (init)</text></g>
+          <g class="gnode" id="gn1"><circle cx="220" cy="30" r="14" fill="#a78bfa"/><text x="220" y="14" fill="#a78bfa" font-size="11" text-anchor="middle" font-family="monospace">29f45ee feat/add-git</text></g>
+          <g class="gnode" id="gn2"><circle cx="260" cy="80" r="14" fill="#fbbf24"/><text x="260" y="114" fill="#fbbf24" font-size="11" text-anchor="middle" font-family="monospace">ad2647c main (docs:)</text></g>
+          <g class="gnode" id="gn3"><circle cx="380" cy="58" r="16" fill="#fb7185"/><text x="380" y="63" fill="#0b1020" font-size="16" font-weight="bold" text-anchor="middle">!</text></g>
+          <g class="gnode" id="gn4"><circle cx="470" cy="80" r="16" fill="#34d399"/><text x="470" y="114" fill="#34d399" font-size="11" text-anchor="middle" font-family="monospace">930f5e5 (merged!)</text></g>
+        </svg>
+      </div>
+      <div class="code-wrap">
+        <div class="code-head"><span id="cfTitle">Step 1 / 5 — Initial notes.txt</span></div>
+        <pre id="cfCode">Welcome to learn_devOps!</pre>
+      </div>
+    </section>
+
+    <!-- Slide 5: git revert vs erasing -->
+    <section class="slide" data-title="git revert">
+      <h2>Safe Undo: <code>git revert</code> (Never Erase Shared History!)</h2>
+      <div class="grid-2">
+        <div class="card" style="border-color:rgba(251,113,133,.45)">
+          <h3 class="c-red">Dangerous on Shared Branches</h3>
+          <p><code>git reset --hard</code> + <code>git push --force</code> rewrites history and breaks teammates' copies of <code>main</code> (which is why Branch Protection blocks force-pushes!).</p>
+        </div>
+        <div class="card" style="border-color:rgba(52,211,153,.45)">
+          <h3 class="c-green">Safe Team Habit: <code>git revert HEAD</code></h3>
+          <p>Leaves commit <code>4564c36</code> visible in history and adds a <strong>new undo commit</strong> <code>a858efb</code> that cleanly removes <code>Accidental typo line</code>.</p>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-head"><span>Real Verified Output — git -C sandbox diff HEAD~1 HEAD</span></div>
+        <pre><span style="color:var(--muted)">diff --git a/notes.txt b/notes.txt</span>
+ Welcome to learn_devOps — learning Git branches and shipping via PRs!
+<span style="color:var(--red)">-Accidental typo line</span></pre>
+      </div>
+    </section>
+
+    <!-- Slide 6: Real Command & Output Walkthrough -->
+    <section class="slide" data-title="Commands &amp; Output">
+      <h2>Commands &amp; Verified Sandbox Output</h2>
+      <div class="grid-2">
+        <div class="code-wrap">
+          <div class="code-head"><span>Run Module 02</span><button class="btn btn-sm copy-btn" data-copy="cd modules/02-git-and-github
+bash lab/git_practice.sh
+git -C sandbox status
+git -C sandbox reflog -n 5">Copy</button></div>
+          <pre>cd modules/02-git-and-github
+bash lab/git_practice.sh
+git -C sandbox status
+git -C sandbox reflog -n 5</pre>
+        </div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Verified Commit Graph</span></div>
+          <pre style="color:var(--green)">* a858efb (HEAD -&gt; main) Revert "fix: temporary bad change..."
+* 4564c36 fix: temporary bad change to practice revert
+*   930f5e5 Merge branch 'feat/add-git'
+|\
+| * 29f45ee (feat/add-git) feat: mention Git branches in greeting
+* | ad2647c docs: mention PR workflow in greeting
+|/
+* cf4e9a5 feat: add initial notes.txt</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Conventional Commits -->
+    <section class="slide" data-title="Conventional Commits">
+      <h2>Conventional Commits Cheat Sheet</h2>
+      <p>Short prefixes let humans and automation scan project history in one glance:</p>
+      <div class="grid-4">
+        <div class="card" style="border-top:4px solid var(--green)"><h3 class="c-green"><code>feat:</code></h3><p>New feature or lab</p><small style="font-family:var(--mono);color:var(--muted)">feat(module-02): add Git lab</small></div>
+        <div class="card" style="border-top:4px solid var(--red)"><h3 class="c-red"><code>fix:</code></h3><p>Bug or CI fix</p><small style="font-family:var(--mono);color:var(--muted)">fix(app): add threading.Lock</small></div>
+        <div class="card" style="border-top:4px solid var(--cyan)"><h3 class="c-cyan"><code>docs:</code></h3><p>Documentation only</p><small style="font-family:var(--mono);color:var(--muted)">docs: add expected output</small></div>
+        <div class="card" style="border-top:4px solid var(--amber)"><h3 class="c-amber"><code>chore:</code></h3><p>Deps, CI, maintenance</p><small style="font-family:var(--mono);color:var(--muted)">chore: bump dind to v4</small></div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Rescue Drills & Real Traps -->
+    <section class="slide" data-title="Troubleshooting">
+      <h2>Rescue Drills &amp; Common Beginner Traps</h2>
+      <div class="grid-2">
+        <div class="card"><h3><code>git merge --abort</code></h3><p>Scared mid-conflict? One command returns every file to its exact clean state right before the merge started.</p></div>
+        <div class="card"><h3><code>git reflog</code> (Safety Diary)</h3><p>Git remembers recent <code>HEAD</code> moves for weeks locally — rescue lost commits with <code>git checkout -b rescue &lt;hash&gt;</code>.</p></div>
+        <div class="card"><h3><code>Author identity unknown</code></h3><p>Set <code>git config user.name</code> and <code>git config user.email</code> before your first commit.</p></div>
+        <div class="card" style="border-color:rgba(251,113,133,.5)"><h3 class="c-red">Leaked Secret Emergency!</h3><p><strong>Rotate/revoke it immediately.</strong> A new commit deleting it does <em>not</em> erase it from Git history.</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 9: verify.sh & Summary -->
+    <section class="slide" data-title="Verify &amp; Summary">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <h2>Module 02 Verification (10 Checks)</h2>
+        <button class="btn primary" id="runChecksBtn">&#9654; Replay verify.sh</button>
+      </div>
+      <div class="grid-2" id="checksGrid"></div>
+      <div class="card" style="border-color:rgba(56,189,248,.45)">
+        <h3>Up Next &rarr; Module 03: Networking &amp; HTTP</h3>
+        <p>Open <code>modules/03-networking-and-web/slides.html</code> to route live animated packets through a reverse proxy and trigger a real <strong>502 Bad Gateway</strong>!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="btn" id="prevBtn">&larr; Prev</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn primary" id="nextBtn">Next &rarr;</button>
+  </footer>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsEl = document.getElementById('dots');
+    const counterEl = document.getElementById('counter');
+    const progressEl = document.getElementById('progress');
+    let idx = 0;
+
+    slides.forEach((s, i) => {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.title = s.dataset.title || `Slide ${i + 1}`;
+      d.addEventListener('click', () => go(i));
+      dotsEl.appendChild(d);
+    });
+    const dots = [...dotsEl.children];
+
+    function go(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => { s.classList.toggle('active', i === idx); s.classList.toggle('prev', i < idx); });
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      counterEl.textContent = `Slide ${idx + 1} / ${slides.length}`;
+      progressEl.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+    go(0);
+    document.getElementById('prevBtn').addEventListener('click', () => go(idx - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(idx + 1));
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); go(idx + 1); }
+      else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(slides.length - 1);
+      else if (e.key.toLowerCase() === 'f') document.getElementById('fsBtn').click();
+    });
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (_) {}
+        const old = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = old, 1200);
+      });
+    });
+
+    // Slide 3: 4 Git Zones
+    const zoneMsgs = [
+      'Step 1: You edit notes.txt locally. Nothing is saved in Git history yet.',
+      'Step 2: git add stages the exact lines you want in the next snapshot.',
+      'Step 3: git commit saves a permanent snapshot with a Conventional Commit message.',
+      'Step 4: git push uploads your branch to GitHub so CI, ShellCheck & CodeRabbit review it!'
+    ];
+    let zTimer = null;
+    document.getElementById('playZonesBtn').addEventListener('click', () => {
+      clearInterval(zTimer);
+      let step = 0;
+      const show = (k) => {
+        [0,1,2,3].forEach(i => document.getElementById('z' + i).classList.toggle('lit', i === k));
+        document.getElementById('zoneCaption').textContent = zoneMsgs[k];
+      };
+      show(0);
+      zTimer = setInterval(() => { step++; if (step > 3) clearInterval(zTimer); else show(step); }, 950);
+    });
+
+    // Slide 4: Conflict Simulator
+    const cfSteps = [
+      { t: 'Step 1 / 5 — Initial notes.txt on main (cf4e9a5)', c: 'Welcome to learn_devOps!' },
+      { t: 'Step 2 / 5 — Branch feat/add-git edits line 1 (29f45ee)', c: 'Welcome to learn_devOps — learning Git branches!' },
+      { t: 'Step 3 / 5 — main ALSO edits line 1 differently (ad2647c)', c: 'Welcome to learn_devOps — ship safely via PRs!' },
+      { t: 'Step 4 / 5 — Merge Conflict! Git asks YOU to choose:', c: '<<<<<<< HEAD\nWelcome to learn_devOps — ship safely via PRs!\n=======\nWelcome to learn_devOps — learning Git branches!\n>>>>>>> feat/add-git' },
+      { t: 'Step 5 / 5 — Resolved & Committed (930f5e5 Merge commit!)', c: 'Welcome to learn_devOps — learning Git branches and shipping via PRs!' }
+    ];
+    let cf = 0;
+    function renderCf() {
+      document.getElementById('cfTitle').textContent = cfSteps[cf].t;
+      document.getElementById('cfCode').textContent = cfSteps[cf].c;
+      [0,1,2,3,4].forEach(i => document.getElementById('gn' + i).classList.toggle('on', i <= cf));
+    }
+    document.getElementById('cfNext').addEventListener('click', () => { cf = Math.min(4, cf + 1); renderCf(); });
+    document.getElementById('cfPrev').addEventListener('click', () => { cf = Math.max(0, cf - 1); renderCf(); });
+
+    // Slide 9: 10 Checks
+    const checkLabels = [
+      'git_practice.sh syntax valid', 'git_practice.sh executed cleanly',
+      'sandbox/.git created', 'Conflict markers removed',
+      'Both merged ideas kept', 'Reverted typo line removed',
+      'Merge commit in history', 'git revert commit in history',
+      'Conventional Commits used', 'Working tree clean'
+    ];
+    const grid = document.getElementById('checksGrid');
+    checkLabels.forEach((lbl) => {
+      const r = document.createElement('div');
+      r.className = 'check-row';
+      r.innerHTML = `<span>&#9675;</span><span>${lbl}</span>`;
+      grid.appendChild(r);
+    });
+    document.getElementById('runChecksBtn').addEventListener('click', () => {
+      [...grid.children].forEach((r, i) => {
+        r.classList.remove('done'); r.firstChild.textContent = '○';
+        setTimeout(() => { r.classList.add('done'); r.firstChild.textContent = '✓'; }, i * 130);
+      });
+    });
+  </script>
+</body>
+</html>

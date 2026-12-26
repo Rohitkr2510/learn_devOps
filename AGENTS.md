@@ -20,7 +20,7 @@ Always assume the reader is **seeing DevOps for the very first time**.
    - Explain every acronym on first use and add it to `GLOSSARY.md`.
    - Include expected output after key commands so learners know they succeeded.
    - Include OS notes whenever Windows PowerShell differs from Bash/WSL2/macOS/Linux.
-   - Every module must have `README.md`, `lab/`, `solution/`, `troubleshooting.md`, `verify.sh`, and `cleanup.sh`.
+   - Every module must have `README.md`, `slides.html` (offline animated interactive slide deck), `lab/`, `solution/`, `troubleshooting.md`, `verify.sh`, and `cleanup.sh`.
 8. **Supply-chain safety for skills:**
    - Never vendor unvetted third-party `SKILL.md` files or scripts.
    - Track external references in `skills/skills-manifest.yaml` with upstream URL, pinned commit/tag, license, and security review status.
