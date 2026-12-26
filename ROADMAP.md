@@ -29,7 +29,7 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 
 ## Phase 3 — Sample FastAPI App + Beginner Track (`v0.1.0-beginner`)
 
-- [ ] Build tiny Python/FastAPI Task & Notes app in `app/` with pytest tests *(hands-on in `devops-tutor` mode)*
+- [x] Build tiny Python/FastAPI Task & Notes app in `app/` with pytest tests *(documented & wired into CI)*
 - [ ] Module 01: Linux & Shell
 - [ ] Module 02: Git & GitHub
 - [ ] Module 03: Networking & HTTP

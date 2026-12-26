@@ -4,25 +4,23 @@
 
 ## Current Phase
 
-**Phase 1 & Phase 2 Complete Locally -> Ready for GitHub Push + Phase 3 (`app/` + Module 01)**
+**Phase 3 In Progress (branch `feat/phase-3-sample-app`) — `app/` + CI tests complete, ready for PR #2**
 
 ## What Exists Now
 
 - Initial commit `35557e1` pushed to `main` on `https://github.com/Rohitkr2510/learn_devOps`
+- PR #1 (`2edff1a`) merged: fixed all 32 `markdownlint` errors, bumped `docker-in-docker` to `:4`, and fixed `.coderabbit.yaml` (`profile: "chill"` + schema header)
 - Free CodeRabbit GitHub App installed (manual **Trigger review** checkbox until the repo reaches 10 stars); **ChatGPT Codex Connector** is also active on PRs
 - Secret Push Protection, Dependency graph, Dependabot alerts, and Copilot Autofix enabled
-- Complete root governance, onboarding (`00-start-here/`), GSD tracking (`PROJECT.md`, `ROADMAP.md`, `STATE.md`), and `GLOSSARY.md`
-- `.devcontainer/devcontainer.json` for zero-install GitHub Codespaces labs
-- `.coderabbit.yaml` configured for free open-source beginner-friendly PR reviews
-- `.github/workflows/ci-validate.yml` + `.github/dependabot.yml` + Issue/PR templates
-- Five custom repo skills under `skills/*/SKILL.md` + `skills-manifest.yaml` + `AWESOME-INDEX.md`
-- Pure-stdlib scripts: `scripts/validate_skills.py` and `scripts/new_module.py`
+- `app/main.py` (`GET /health`, `GET /tasks`, `POST /tasks`, `DELETE /tasks/{task_id}`) verified live with `curl` (2026-12-26)
+- `app/tests/test_main.py` verified locally: `5 passed, 1 warning in 0.44s` via `python -m pytest -v app/tests`
+- `app/README.md` fully documented (Git Bash / PowerShell / WSL2 notes, status codes, harmless log explanations, `pytest` import-path gotcha, and verified outputs)
+- `.github/workflows/ci-validate.yml` now runs `test-sample-app` (`python -m pytest -v app/tests`) on every PR
 
 ## Immediate Next Actions
 
-1. **Merge PR `fix/ci-markdownlint-and-state`** once `CI Validate` is green and verify CodeRabbit posts its PR review.
-2. **You (2 min on GitHub):** Turn on Private Vulnerability Reporting, Malware Alerts, Dependabot security updates, CodeQL Default setup, and the `protect-main` branch ruleset. Check the Dependabot `devcontainers` update log (`network/updates/1821725041`) so we can fix that config too.
-3. **Together (`devops-tutor` mode):** Start **Phase 3** by building the tiny Python/FastAPI app in `app/` step by step!
+1. **You (2 min):** Commit and push `feat/phase-3-sample-app`, open PR #2, verify all 6 CI checks pass green, and merge to `main`.
+2. **Next:** Scaffold and build **Module 01: Linux & Shell** (`modules/01-linux-and-shell/`)!
 
 ## Deferred Until Phase 4
 

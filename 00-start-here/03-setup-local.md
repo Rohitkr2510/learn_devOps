@@ -27,6 +27,8 @@ DevOps runs on Linux. **WSL2** (Windows Subsystem for Linux) gives you a real Li
 
 4. For Module 04+, install **Docker Desktop for Windows** and turn on **Settings → Resources → WSL Integration** for your Ubuntu distro.
 
+> **Using Git Bash on Windows (when your prompt ends with `$`)?** Remember Bash treats `\` as an escape character and cannot run `.ps1` scripts. Use forward slashes and `source app/.venv/Scripts/activate` instead of `app\.venv\Scripts\Activate.ps1`.
+
 ### macOS
 
 1. Install [Homebrew](https://brew.sh) if you do not have it.

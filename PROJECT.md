@@ -14,7 +14,7 @@ Make `learn_devOps` the easiest, safest, most practical **zero-to-advanced DevOp
 | PR Review Layer | Deterministic CI + CodeRabbit (`.coderabbit.yaml`) | Fast, exact checks first; free OSS AI review on every PR |
 | Scheduled AI Reviewer | `google-github-actions/run-gemini-cli` (`GEMINI_API_KEY`) — added in Phase 4 | Weekly freshness & beginner-clarity checks opening focused PRs/Issues |
 | External Skills Policy | Manifest + install guides + curated `AWESOME-INDEX.md` | Avoids prompt-injection risks, license violations, and context bloat |
-| Authoring Mode | Hands-on **Build -> Break -> Explain -> Verify** in `devops-tutor` mode | Ensures the maintainer genuinely learns every topic by building |
+| Authoring Mode | AI creates each task/file; learner runs commands & shares output (`devops-tutor`) | Fast hands-on learning by running, inspecting, and verifying every step |
 
 ## Target Learner
 

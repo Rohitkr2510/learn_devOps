@@ -4,6 +4,7 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 
 - **API (Application Programming Interface):** A structured menu of URLs that programs use to ask another program for data or actions.
 - **Artifact:** A built output produced by a pipeline (like a container image, ZIP archive, or compiled binary).
+- **ASGI (Asynchronous Server Gateway Interface):** The standard plug that connects modern Python web frameworks like FastAPI to servers like Uvicorn.
 - **CI (Continuous Integration):** Automatically running tests and checks every time code is pushed or a pull request is opened.
 - **CD (Continuous Delivery / Deployment):** Automatically packaging and shipping tested software to an environment.
 - **CLI (Command-Line Interface):** Typing text commands in a terminal instead of clicking buttons in a graphical window.
@@ -22,6 +23,7 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **GitOps:** Managing live infrastructure and Kubernetes apps strictly through Git commits so Git is always the single source of truth.
 - **Helm:** A package manager for Kubernetes that bundles related YAML files into one reusable, customizable chart.
 - **HTTP:** The request-and-response language web browsers and APIs use to talk over a network.
+- **HTTP Status Code:** A 3-digit number summarizing an HTTP result (e.g., `200` OK, `201` Created, `204` No Content, `404` Not Found, `422` Invalid Input).
 - **IaC (Infrastructure as Code):** Defining servers, networks, and cloud resources in text files instead of clicking around in web consoles.
 - **IAM (Identity and Access Management):** Rules controlling *who* (or *what service*) is allowed to do *which* action.
 - **Image (Container Image):** A read-only snapshot built from a Dockerfile that you can launch into one or more running containers.
@@ -35,6 +37,8 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **Metric:** A number measured over time (like CPU usage, error count, or request speed).
 - **Observability:** Combining logs, metrics, and traces so you can figure out *why* a system broke without guessing.
 - **PR (Pull Request):** A polite proposal to merge changes from one Git branch into another after review and automated checks.
+- **Pydantic:** A Python library used by FastAPI that automatically checks incoming JSON data matches the expected shape and types.
+- **pytest:** A popular Python testing tool that runs automated checks against your code and reports pass/fail results.
 - **RBAC (Role-Based Access Control):** Granting permissions to roles (like "viewer" or "deployer") rather than individual people.
 - **Reverse Proxy:** A front-door server (like Nginx) that receives incoming traffic and safely forwards it to backend apps.
 - **SBOM (Software Bill of Materials):** An ingredient list showing every library and package inside a built app or container image.
@@ -43,5 +47,7 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **SRE (Site Reliability Engineering):** Applying software engineering and automation to keep systems reliable, measurable, and calm during outages.
 - **Terraform:** A popular IaC tool that creates, updates, and destroys infrastructure cleanly from declarative files.
 - **TLS (Transport Layer Security):** The encryption (the padlock in HTTPS) that keeps web traffic private in transit.
+- **Uvicorn:** A lightweight Python ASGI web server that runs FastAPI apps.
+- **venv (Virtual Environment):** An isolated folder holding a project's own Python packages so different projects never clash.
 - **VPC (Virtual Private Cloud):** Your own isolated private network inside a cloud provider (or emulated locally).
 - **WSL2 (Windows Subsystem for Linux):** A real Linux terminal built into Windows so Windows users can run native DevOps commands.
