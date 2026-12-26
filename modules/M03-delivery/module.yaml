@@ -1,0 +1,41 @@
+{
+  "id": "M03",
+  "title": "From change to recovery",
+  "level": 0,
+  "challenge": "A new release compiles but returns broken. How do you restore service?",
+  "options": [
+    "Keep retrying the same build",
+    "Restore the last healthy revision",
+    "Delete the history"
+  ],
+  "frames": [
+    [
+      "Record",
+      "git commit",
+      "Save a known working version of the task check."
+    ],
+    [
+      "Release",
+      "python3 check.py",
+      "A valid program can still print the wrong result."
+    ],
+    [
+      "Recover",
+      "git restore --source=HEAD~1 check.py",
+      "Recover the previous file inside the disposable repository and expect healthy."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "git"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M02"
+  ],
+  "services": []
+}

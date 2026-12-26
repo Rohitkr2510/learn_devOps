@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The journal says missing task directory. What should happen before restart?",
+    "choices": [
+      "Retry unchanged",
+      "Create the required directory",
+      "Clear the journal"
+    ],
+    "answer": 1,
+    "hint": "The message identifies the missing directory. Our local file stands in for the system journal.",
+    "explanation": "After repair the practice process exits successfully with ready. A service manager can retry a process. The underlying dependency must also be available."
+  }
+]

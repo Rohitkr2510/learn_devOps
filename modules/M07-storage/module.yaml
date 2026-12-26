@@ -1,0 +1,40 @@
+{
+  "id": "M07",
+  "title": "When a disk looks empty",
+  "level": 1,
+  "challenge": "A sample volume has 8 gigabytes available and zero free inodes. Which repair frees records?",
+  "options": [
+    "Extend the same file",
+    "Restart the app",
+    "Archive many tiny files and remove verified originals"
+  ],
+  "frames": [
+    [
+      "Measure",
+      "df -h .",
+      "Check available bytes on the affected filesystem."
+    ],
+    [
+      "Compare",
+      "df -i .",
+      "The sample shows no available file records."
+    ],
+    [
+      "Recover",
+      "100 files → 1 archive",
+      "After confirming the archive, removing originals releases records."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M06"
+  ],
+  "services": []
+}

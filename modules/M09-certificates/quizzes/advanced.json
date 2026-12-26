@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "You must keep a new service name. What is the durable fix?",
+    "choices": [
+      "Restart the browser forever",
+      "Issue a trusted certificate covering it",
+      "Disable verification"
+    ],
+    "answer": 1,
+    "hint": "Repeat the encrypted handshake with the matching name and full checks enabled.",
+    "explanation": "Trust and matching names are separate checks. A correct issuer alone cannot fix a name mismatch."
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The fixture has a working local route and listener but DNS returns a different address. What needs repair?",
+    "choices": [
+      "Port number",
+      "Name record",
+      "Default route"
+    ],
+    "answer": 1,
+    "hint": "Traffic to this address stays on the computer.",
+    "explanation": "Direct success on the same port isolates the incorrect record. Compare a direct connection with the name-based result using the same port. Change one variable per probe."
+  }
+]

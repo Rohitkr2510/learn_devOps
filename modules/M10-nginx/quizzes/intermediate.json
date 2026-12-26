@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Two task servers are ready. A third target is offline. Which upstream pool keeps both healthy servers working?",
+    "choices": [
+      "Only server A",
+      "Servers A and B",
+      "Only the offline target"
+    ],
+    "answer": 1,
+    "hint": "Nginx selects a server from the pool for each request.",
+    "explanation": "Repeated responses should identify both working servers. A single response proves one route. Look for both backend addresses and successful results across requests."
+  }
+]

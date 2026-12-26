@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Recreate the stack and recover the original task. Where should the database live?",
+    "choices": [
+      "Container writable layer",
+      "Named volume mounted at the data folder",
+      "Process memory"
+    ],
+    "answer": 1,
+    "hint": "The ordinary shutdown preserves named volumes. Recreate both services.",
+    "explanation": "Compare the exact record through the proxy before the lab removes its private resources. Removing volumes removes stored rows. Keep destructive cleanup separate from a restart drill."
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "A correct local address immediately refuses a connection. What should you inspect next?",
+    "choices": [
+      "Commit message",
+      "Storage volume",
+      "Listening port"
+    ],
+    "answer": 2,
+    "hint": "Direct success on the same port isolates the incorrect record.",
+    "explanation": "Compare a direct connection with the name-based result using the same port. Change one variable per probe."
+  }
+]

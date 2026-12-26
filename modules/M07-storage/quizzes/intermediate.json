@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "A sample volume has 8 gigabytes available and zero free inodes. Which repair frees records?",
+    "choices": [
+      "Restart the app",
+      "Archive many tiny files and remove verified originals",
+      "Extend the same file"
+    ],
+    "answer": 1,
+    "hint": "The sample shows no available file records.",
+    "explanation": "After confirming the archive, removing originals releases records. A directory entry still points at the existing file after truncation. Check both limits before choosing a repair."
+  }
+]

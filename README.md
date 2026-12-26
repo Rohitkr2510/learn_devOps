@@ -5,10 +5,10 @@
 ## Start on your computer
 
 1. Follow the [local installation guide](00-start-here/03-setup-local.md) for Windows, macOS or Linux.
-2. Open [Module 01](modules/01-linux-and-shell/README.md) and inspect the sample log. Docker can wait until Module 04.
+2. Start with [M00](modules/M00-computer/README.md) in the [16-module path](PLATFORM-ROADMAP.md). If you are following the original series, continue at [Module 01](modules/01-linux-and-shell/README.md).
 3. Run the checks in each lesson, compare the output and clean up before moving on.
 
-The four beginner labs run locally without a cloud account or paid subscription. [Browser setup](00-start-here/02-setup-codespaces.md) is optional and subject to account limits.
+Both paths run locally without a cloud account or paid subscription. [Browser setup](00-start-here/02-setup-codespaces.md) is optional and subject to account limits.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Cloud Cost: $0 Local](https://img.shields.io/badge/Labs-%240%20Local--First-brightgreen.svg)](#how-it-works)
@@ -27,7 +27,7 @@ Open `http://127.0.0.1:8765` when the terminal prints that address. Read the les
 
 ## Practice and test your understanding
 
-Each published module has an animated simulation and three quiz levels with hints, explanations and unlimited retries. The [Docker workshop](modules/04-docker-and-containers/workshop.md) adds three live exercises, five simulated incidents and an independent practical exam. Run `./devops prepare-offline` while connected to cache Docker images. Look for `[PASS] Offline images ready`.
+The beginner path leads to a [task notebook](modules/M15-compose/README.md) served by Nginx, FastAPI and PostgreSQL. Choose **Original labs** for the earlier lessons and the Docker workshop. Each published module has an animated simulation and three quiz levels with hints, explanations and unlimited retries. The [Docker workshop](modules/04-docker-and-containers/workshop.md) adds three live exercises, five simulated incidents and an independent practical exam. Run `./devops prepare-offline` while connected to cache Docker images. Look for `[PASS] Offline images ready`.
 
 ## Try the local lab runner
 

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why can a second move fail?",
+    "choices": [
+      "The source path is now empty",
+      "The text changed",
+      "The disk expanded"
+    ],
+    "answer": 0,
+    "hint": "The expected text is ship lesson.",
+    "explanation": "Check the destination before retrying a move. A missing source can indicate earlier success."
+  }
+]

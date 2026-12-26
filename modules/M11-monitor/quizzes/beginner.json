@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which code usually signals success?",
+    "choices": [
+      "1",
+      "127",
+      "0"
+    ],
+    "answer": 2,
+    "hint": "A local listener delays its reply past the deadline.",
+    "explanation": "A monitor makes a bounded request and reports an exit code to automation. Zero signals success. A timeout keeps a stalled service from blocking the next check."
+  }
+]

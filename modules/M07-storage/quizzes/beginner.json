@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What tracks file metadata?",
+    "choices": [
+      "Inode",
+      "Port",
+      "Processor"
+    ],
+    "answer": 0,
+    "hint": "Check available bytes on the affected filesystem.",
+    "explanation": "A filesystem tracks bytes and file records called inodes. Many tiny files can exhaust records long before the disk fills."
+  }
+]

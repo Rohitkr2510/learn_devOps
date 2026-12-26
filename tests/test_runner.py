@@ -28,6 +28,26 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result.returncode, code, result.stdout)
         return result.stdout
 
+    def test_beginner_path(self):
+        for index, solution in enumerate("2312312312312312"):
+            key = f"M{index:02}"
+            with self.subTest(module=key):
+                module = runner.catalog()[key]
+                if "docker" in module["tools"] and not os.getenv("TEST_DOCKER"):
+                    continue
+                self.assertEqual(len(module["frames"]), 3)
+                self.assertEqual(len(set(module["options"])), 3)
+                self.cli("lab", "start", key)
+                try:
+                    if "docker" not in module["tools"]:
+                        wrong = str(int(solution) % 3 + 1)
+                        self.assertIn("[RETRY]", self.cli("lab", "verify", key, "--choice", wrong, code=1))
+                    result = self.cli("lab", "verify", key, "--choice", solution)
+                    self.assertIn("[PASS] Verified " + key, result)
+                finally:
+                    self.cli("lab", "stop", key)
+                self.assertFalse(self.root.exists())
+
     def test_catalog_and_bad_inputs(self):
         listing = self.cli("modules")
         for key in ("01", "02", "03", "04"):

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What protects an HTTPS connection?",
+    "choices": [
+      "A routing table",
+      "TLS",
+      "File permissions"
+    ],
+    "answer": 1,
+    "hint": "A temporary certificate lists the local host name.",
+    "explanation": "Hypertext Transfer Protocol (HTTP) carries web requests. Its secure form (HTTPS) uses Transport Layer Security (TLS) to encrypt traffic and check identity. A trusted certificate must also cover the requested name."
+  }
+]

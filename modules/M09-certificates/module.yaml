@@ -1,0 +1,41 @@
+{
+  "id": "M09",
+  "title": "Secure browser connections",
+  "level": 2,
+  "challenge": "A trusted practice certificate covers localhost only. Which name will pass identity checks?",
+  "options": [
+    "tasks.invalid",
+    "localhost",
+    "example.invalid"
+  ],
+  "frames": [
+    [
+      "Issue",
+      "subjectAltName=DNS:localhost",
+      "A temporary certificate lists the local host name."
+    ],
+    [
+      "Reject",
+      "tasks.invalid",
+      "The name differs even though the issuer is trusted."
+    ],
+    [
+      "Verify",
+      "localhost",
+      "Repeat the encrypted handshake with the matching name and full checks enabled."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "openssl"
+  ],
+  "ports": [],
+  "timeout_seconds": 45,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M08"
+  ],
+  "services": []
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why can deleting a file in a later layer leave a large image?",
+    "choices": [
+      "The port stays open",
+      "File names expand",
+      "Earlier layers retain the bytes"
+    ],
+    "answer": 2,
+    "hint": "The running process should report 10001. Zero means root.",
+    "explanation": "Compare measured image sizes and run an identity check. These test separate properties."
+  }
+]

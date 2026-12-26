@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What stores an image change?",
+    "choices": [
+      "Listening socket",
+      "Task row",
+      "Layer"
+    ],
+    "answer": 2,
+    "hint": "A disposable build artifact makes the first image larger.",
+    "explanation": "A Docker image packages files in layers. A container runs a process from that package. Each copied build artifact can increase the download size."
+  }
+]

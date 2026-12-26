@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What is an upstream here?",
+    "choices": [
+      "A backend server",
+      "A file owner",
+      "A certificate name"
+    ],
+    "answer": 0,
+    "hint": "A client asks the proxy for a health report.",
+    "explanation": "A reverse proxy accepts traffic and forwards it to an upstream service. Nginx can alternate between healthy servers so one process need not serve every request."
+  }
+]

@@ -14,7 +14,9 @@ P03 is implemented for the four published modules. Follow the [dashboard guide](
 
 P04 is implemented. The four modules now have 47 scored questions, 12 quiz levels and four simulations. The [Docker workshop](modules/04-docker-and-containers/workshop.md) includes three live labs, five simulated cases and one live recovery exam. All 15 runner and dashboard tests passed with Docker enabled. Chromium covered failed attempts, hints, retries and a successful exam with external browser requests blocked.
 
-Next platform task is P05, expanding beginner coverage across M00–M15. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P05 adds M00–M15 alongside 01–04. The [beginner path](PLATFORM-ROADMAP.md) includes 48 questions, 16 simulations and 16 isolated exercises. Ubuntu verification covered both Nginx upstreams, a smaller restricted image and a PostgreSQL record recovered through the proxy after container recreation. The systemd journal, exhausted filesystem and name records use safe local models. Full release certification remains separate.
+
+Next platform task is P06, covering M16–M19. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

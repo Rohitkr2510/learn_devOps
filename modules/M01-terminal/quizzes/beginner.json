@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What does pwd show?",
+    "choices": [
+      "Current folder",
+      "File contents",
+      "Disk capacity"
+    ],
+    "answer": 0,
+    "hint": "The starting dot limits the search to this practice tree.",
+    "explanation": "A terminal takes typed commands. A path gives a file an address. Relative paths begin at your current folder. Moving a file changes that address."
+  }
+]

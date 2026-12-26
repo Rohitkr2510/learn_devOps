@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which operation creates a task here?",
+    "choices": [
+      "POST",
+      "GET",
+      "Restart"
+    ],
+    "answer": 0,
+    "hint": "Submit a title and keep the returned task number.",
+    "explanation": "An application programming interface (API) lets clients create and list tasks. FastAPI handles requests. SQLite stores rows in a file that can outlive a Python process."
+  }
+]

@@ -87,7 +87,7 @@ def version(folder):
 
 
 def workspace(db, key):
-    return db.execute("SELECT prefix FROM profile").fetchone()[0] + "-" + key
+    return db.execute("SELECT prefix FROM profile").fetchone()[0] + "-" + key.lower()
 
 
 def active(db, key):
@@ -106,6 +106,7 @@ def course():
             latest = db.execute("SELECT * FROM attempts WHERE module=? AND version=? ORDER BY id DESC LIMIT 1",
                                 (key, rev)).fetchone()
             modules.append(dict(id=key, title=item["title"], active=active(db, key),
+                                **{k: item[k] for k in ("challenge", "options", "frames", "level") if k in item},
                                 practice=practice.summary(db, item["folder"], key),
                                 progress=dict(row) if row else {}, latest=dict(latest) if latest else None))
         return dict(**profile, modules=modules)
@@ -158,7 +159,8 @@ def theme(theme: Literal["light", "dark"]):
 
 
 @app.post("/api/lab/{key}/{action}")
-def lab(key: str, action: Literal["start", "verify", "reset", "stop"]):
+def lab(key: str, action: Literal["start", "verify", "reset", "stop"],
+        choice: Literal["1", "2", "3"] | None = None):
     rev = version(lesson(key))
     with database() as db:
         name = workspace(db, key)
@@ -166,7 +168,8 @@ def lab(key: str, action: Literal["start", "verify", "reset", "stop"]):
             raise HTTPException(409, "Session changed. Refresh the page and try again.")
     # No shell, user-defined commands, paths or session names cross this boundary.
     result = subprocess.run(
-        [sys.executable, str(ROOT / "devops"), "--session", name, "lab", action, key],
+        [sys.executable, str(ROOT / "devops"), "--session", name, "lab", action, key,
+         *(["--choice", choice] if choice and action == "verify" else [])],
         cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         text=True, errors="replace",
     )

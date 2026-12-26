@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Recover incoming/task.txt as app/task.txt with its original text and no stray copy.",
+    "choices": [
+      "Create an empty file",
+      "Move it",
+      "Copy it"
+    ],
+    "answer": 1,
+    "hint": "Move the original into the existing app directory.",
+    "explanation": "The expected text is ship lesson. Check the destination before retrying a move. A missing source can indicate earlier success."
+  }
+]

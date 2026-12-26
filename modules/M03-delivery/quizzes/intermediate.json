@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "A new release compiles but returns broken. How do you restore service?",
+    "choices": [
+      "Keep retrying the same build",
+      "Restore the last healthy revision",
+      "Delete the history"
+    ],
+    "answer": 1,
+    "hint": "A valid program can still print the wrong result.",
+    "explanation": "Recover the previous file inside the disposable repository and expect healthy. A rollback restores service. Preserve the failed revision for diagnosis and add a regression test."
+  }
+]

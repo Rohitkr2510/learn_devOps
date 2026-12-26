@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What connects services by name here?",
+    "choices": [
+      "Git commit",
+      "Compose network",
+      "File permission"
+    ],
+    "answer": 1,
+    "hint": "The proxy forwards a new task to the application.",
+    "explanation": "Docker Compose starts related services together. An Nginx proxy forwards requests to the task application. A named volume gives the SQLite file a lifetime independent of its container."
+  }
+]

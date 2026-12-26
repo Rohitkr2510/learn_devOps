@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What does DNS supply here?",
+    "choices": [
+      "A page title",
+      "A password",
+      "An address"
+    ],
+    "answer": 2,
+    "hint": "The sample directory points to this computer.",
+    "explanation": "The Domain Name System (DNS) maps names to addresses like a directory. A browser then connects to a numbered port where a service listens."
+  }
+]

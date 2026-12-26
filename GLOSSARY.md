@@ -90,3 +90,9 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **VPC (Virtual Private Cloud):** Your own isolated private network inside a cloud provider (or emulated locally).
 - **XDG_STATE_HOME:** The desktop setting that tells a program where to store local state across runs.
 - **WSL2 (Windows Subsystem for Linux):** A real Linux terminal built into Windows so Windows users can run native DevOps commands.
+- **Inode** — A filesystem record containing details about a file.
+- **Reflog** — The local Git reference log that remembers previous branch positions.
+- **PostgreSQL** — A database server that stores records for applications.
+- **WSL** — Windows Subsystem for Linux runs a Linux environment on Windows.
+- **GET** — A web request method for reading a resource.
+- **POST** — A web request method for submitting data.

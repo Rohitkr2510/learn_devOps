@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "An unknown name fails before any connection. What should you check first?",
+    "choices": [
+      "Page colour",
+      "Task contents",
+      "Directory entry"
+    ],
+    "answer": 2,
+    "hint": "A fresh connection succeeds after the service starts.",
+    "explanation": "Name resolution precedes a connection. The exercise uses a private directory so no external lookup occurs."
+  }
+]

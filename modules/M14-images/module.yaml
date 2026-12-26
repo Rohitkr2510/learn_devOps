@@ -1,0 +1,43 @@
+{
+  "id": "M14",
+  "title": "Docker layers and users",
+  "level": 3,
+  "challenge": "How do you shrink the task image while keeping its restricted user?",
+  "options": [
+    "Leave build files out of the final stage",
+    "Copy all build files",
+    "Run the final process as root"
+  ],
+  "frames": [
+    [
+      "Build",
+      "COPY payload /payload",
+      "A disposable build artifact makes the first image larger."
+    ],
+    [
+      "Trim",
+      "FROM runtime",
+      "Start again from the application base with only the required files."
+    ],
+    [
+      "Inspect",
+      "id -u",
+      "The running process should report 10001. Zero means root."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 300,
+  "cpu_seconds": 60,
+  "memory_mib": 768,
+  "prerequisites": [
+    "M13"
+  ],
+  "services": [
+    "docker"
+  ]
+}

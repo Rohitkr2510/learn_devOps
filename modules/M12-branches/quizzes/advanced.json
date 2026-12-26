@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why create a branch promptly after recovery?",
+    "choices": [
+      "It compresses files",
+      "Unreferenced history can expire",
+      "It disables tests"
+    ],
+    "answer": 1,
+    "hint": "Resolve the same-line conflict by keeping both checklist steps and commit.",
+    "explanation": "A named branch keeps the commit reachable. Inspect the final file even when Git reports a successful merge."
+  }
+]

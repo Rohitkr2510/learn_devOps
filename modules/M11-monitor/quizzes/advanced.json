@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What happens when a monitor always returns zero?",
+    "choices": [
+      "It retries faster",
+      "The deadline shrinks",
+      "Outages look healthy"
+    ],
+    "answer": 2,
+    "hint": "A fresh probe receives ready before its deadline.",
+    "explanation": "Report each outcome independently so an alert can open and close."
+  }
+]

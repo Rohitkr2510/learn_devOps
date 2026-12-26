@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why keep a health probe after a successful build?",
+    "choices": [
+      "It increases disk size",
+      "Runtime behaviour can differ",
+      "It replaces version control"
+    ],
+    "answer": 1,
+    "hint": "Recover the previous file inside the disposable repository and expect healthy.",
+    "explanation": "A rollback restores service. Preserve the failed revision for diagnosis and add a regression test."
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why might truncating a large file fail to help?",
+    "choices": [
+      "Its inode remains allocated",
+      "Truncation adds a port",
+      "The machine loses memory"
+    ],
+    "answer": 0,
+    "hint": "After confirming the archive, removing originals releases records.",
+    "explanation": "A directory entry still points at the existing file after truncation. Check both limits before choosing a repair."
+  }
+]

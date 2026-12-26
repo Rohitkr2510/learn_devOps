@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "A slow probe times out, then a second probe succeeds. Which exit codes let automation notice recovery?",
+    "choices": [
+      "1 then 1",
+      "1 then 0",
+      "0 then 0"
+    ],
+    "answer": 1,
+    "hint": "Automation can detect failure without parsing a sentence.",
+    "explanation": "A fresh probe receives ready before its deadline. Report each outcome independently so an alert can open and close."
+  }
+]

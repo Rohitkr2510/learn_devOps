@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What does cp produce?",
+    "choices": [
+      "A running service",
+      "A separate copy",
+      "A schedule"
+    ],
+    "answer": 1,
+    "hint": "The first run stores version one.",
+    "explanation": "A Bash script repeats file operations in order. A retention rule limits how many copies survive. A restore test compares recovered contents with a known original."
+  }
+]

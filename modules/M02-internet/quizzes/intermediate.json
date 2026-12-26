@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Our offline directory returns 127.0.0.1 but the connection is refused. Which layer failed?",
+    "choices": [
+      "Page layout",
+      "Service listener",
+      "Name lookup"
+    ],
+    "answer": 1,
+    "hint": "The local test socket has no listener.",
+    "explanation": "A fresh connection succeeds after the service starts. Name resolution precedes a connection. The exercise uses a private directory so no external lookup occurs."
+  }
+]
