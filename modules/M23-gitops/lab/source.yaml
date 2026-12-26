@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: source
+spec:
+  selector:
+    matchLabels:
+      app: source
+  template:
+    metadata:
+      labels:
+        app: source
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: git
+          image: learn-devops-charts:p07
+          imagePullPolicy: Never
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 2
+          resources:
+            limits:
+              cpu: 500m
+              memory: 192Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: source
+spec:
+  selector:
+    app: source
+  ports:
+    - port: 8080

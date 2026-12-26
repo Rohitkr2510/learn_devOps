@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What groups the running application containers?",
+    "choices": [
+      "Storage claim",
+      "Pod",
+      "Image registry"
+    ],
+    "answer": 1,
+    "hint": "One replica tells the controller to maintain one working copy.",
+    "explanation": "Kubernetes runs containers in units called pods. A Deployment declares how many copies should be ready. Its controller works to restore that count. A Service gives clients one address for the ready pods."
+  }
+]

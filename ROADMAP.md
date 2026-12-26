@@ -13,7 +13,8 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 - [x] P04 — Deliver 12 quizzes, four interactive simulations and the [offline Docker workshop](modules/04-docker-and-containers/workshop.md).
 - [x] P05 — Publish [M00–M15](PLATFORM-ROADMAP.md) and verify the [local release](modules/M15-compose/README.md) across a full stack restart.
 - [x] P06 — Test the [delivery pipeline](modules/M16-integration/README.md), roll back with PostgreSQL data intact and verify [repeatable configuration](modules/M19-ansible/README.md).
-- [ ] Deliver M20–M35 and the incident library in P07–P10.
+- [x] P07 — Verify local [access policy](modules/M20-cloud/README.md), pod replacement, persistent storage and [GitOps recovery](modules/M23-gitops/README.md) in disposable labs.
+- [ ] Deliver M24–M35 and the incident library in P08–P10.
 - [ ] Verify exams, capstones and disconnected installation in P11–P12.
 
 The phases below track repository releases. Use the expanded roadmap for implementation order within future work. Phase 4 automation can proceed independently.

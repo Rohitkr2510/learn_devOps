@@ -4,7 +4,7 @@
 
 Development and operations (DevOps) teams build, release and maintain software together. Follow one task from a laptop to a simulated production outage. Start at M00 with no prior experience. Each row builds on the previous row. Use the proof column as an independent exercise after the guided lab.
 
-**Planning baseline** — 36 modules across nine levels. M00–M19 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
+**Planning baseline** — 36 modules across nine levels. M00–M23 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
 
 ## Existing work and stable links
 
@@ -82,10 +82,10 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 
 | Key | Topic | Guided lab | Independent proof | Status |
 | --- | --- | --- | --- | --- |
-| M20 | Cloud architecture | Simulate storage, networking and access control | Allow one local identity to read a stored object and deny another | Planned |
-| M21 | Kubernetes fundamentals | Deploy a local Kubernetes in Docker (Kind) cluster | Delete a practice pod and observe its replacement becoming ready | Planned |
-| M22 | Kubernetes administration | Configure storage, networking and scheduling | Explain a pending workload and show storage survives rescheduling | Planned |
-| M23 | Helm and GitOps | Automate deployment using Argo Continuous Delivery (Argo CD) | Change live configuration and watch Argo CD restore the Git version | Planned |
+| M20 | Cloud architecture | Simulate storage, networking and access control | Allow one local identity to read a stored object and deny another | [Practice](modules/M20-cloud/README.md) |
+| M21 | Kubernetes fundamentals | Deploy a local Kubernetes in Docker (Kind) cluster | Delete a practice pod and observe its replacement becoming ready | [Practice](modules/M21-kubernetes/README.md) |
+| M22 | Kubernetes administration | Configure storage, networking and scheduling | Explain a pending workload and show storage survives rescheduling | [Practice](modules/M22-scheduling/README.md) |
+| M23 | Helm and GitOps | Automate deployment using Argo Continuous Delivery (Argo CD) | Change live configuration and watch Argo CD restore the Git version | [Practice](modules/M23-gitops/README.md) |
 
 **Level challenge** — Kubernetes workloads are stuck in Pending, CrashLoopBackOff or OOMKilled (out of memory) states.
 

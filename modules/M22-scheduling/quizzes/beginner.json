@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What decides which node receives a pod?",
+    "choices": [
+      "Scheduler",
+      "Image tag",
+      "Readiness endpoint"
+    ],
+    "answer": 0,
+    "hint": "The scheduler reports that no node matches the requested label.",
+    "explanation": "A scheduler matches a pod to a machine called a node. Labels describe each node. A selector restricts where a pod may run. A persistent volume claim asks for storage with a lifetime separate from a single pod."
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Someone sets an unavailable image on the live Deployment. Git still has a working version. Which action proves automatic drift recovery?",
+    "choices": [
+      "Keep Git unchanged and observe self-healing",
+      "Commit the missing image to Git",
+      "Disable the controller"
+    ],
+    "answer": 0,
+    "hint": "The new pod cannot use the unavailable image. Healthy copies continue receiving requests.",
+    "explanation": "Argo CD restores the chart image and the rollout completes against the same Git revision. Self-healing follows Git. A bad desired state requires a reviewed change or revert in the repository."
+  }
+]

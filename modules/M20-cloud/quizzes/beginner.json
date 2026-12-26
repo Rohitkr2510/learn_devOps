@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What identifies the caller in this model?",
+    "choices": [
+      "File size",
+      "Port number",
+      "Temporary credential"
+    ],
+    "answer": 2,
+    "hint": "The practice bucket keeps a single task file in temporary storage.",
+    "explanation": "A storage bucket groups objects under names. A network request carries a credential that identifies the caller. A policy decides which actions that identity may perform. This local model gives two callers different credentials."
+  }
+]

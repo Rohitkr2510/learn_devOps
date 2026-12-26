@@ -1,0 +1,43 @@
+{
+  "id": "M21",
+  "prerequisites": [
+    "M20"
+  ],
+  "services": [
+    "Kind"
+  ],
+  "title": "Kubernetes fundamentals",
+  "level": 5,
+  "challenge": "One replica should be running. Which action demonstrates automatic replacement while keeping the desired count at one?",
+  "options": [
+    "Delete the Deployment",
+    "Delete just the managed pod",
+    "Scale the Deployment to zero"
+  ],
+  "frames": [
+    [
+      "Declare",
+      "kubectl get deployment tasks",
+      "One replica tells the controller to maintain one working copy."
+    ],
+    [
+      "Interrupt",
+      "kubectl delete pod NAME",
+      "Kubernetes creates another pod after the first one disappears."
+    ],
+    [
+      "Verify",
+      "kubectl get pods",
+      "Compare the new unique identifier and wait for readiness before probing the Service."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 900,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}

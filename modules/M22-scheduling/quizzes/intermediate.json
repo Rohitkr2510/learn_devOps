@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The pod stays Pending because no node matches training-pool=absent. How do you run it without discarding its data claim?",
+    "choices": [
+      "Delete the storage claim",
+      "Restart the same pending pod",
+      "Remove the unnecessary selector"
+    ],
+    "answer": 2,
+    "hint": "Compare the available labels and remove the unmatched restriction from the Deployment.",
+    "explanation": "After a replacement uses the same volume, read back the exact text through its mount. A volume can survive a pod restart on one node. Cross-node recovery requires a suitable storage backend and a separate test."
+  }
+]

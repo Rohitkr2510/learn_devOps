@@ -23,7 +23,7 @@ class RunnerTests(unittest.TestCase):
 
     def cli(self, *args, code=0):
         result = subprocess.run([sys.executable, str(runner.ROOT / "devops"), *args],
-                                cwd=self.base, env=self.env, text=True, timeout=360,
+                                cwd=self.base, env=self.env, text=True, timeout=930,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         self.assertEqual(result.returncode, code, result.stdout)
         return result.stdout
@@ -79,6 +79,36 @@ class RunnerTests(unittest.TestCase):
         self.assertIn("Inventory ['web1', 'web2'] Final plan exit 0", result.stdout)
         self.assertEqual(result.stdout.count("changed=0"), 2)
         self.assertIn("[PASS] Delivery rehearsal", result.stdout)
+
+    def test_object_permissions(self):
+        self.cli("lab", "start", "M20")
+        try:
+            for choice in ("1", "2"):
+                self.assertIn("[RETRY]", self.cli("lab", "verify", "M20", "--choice", choice, code=1))
+            result = self.cli("lab", "verify", "M20", "--choice", "3")
+            self.assertIn("reader 200", result)
+            self.assertIn("guest 403", result)
+        finally:
+            self.cli("lab", "stop", "M20")
+
+    @unittest.skipUnless(os.getenv("TEST_CLUSTER") == "1", "run ./devops prepare-cluster first")
+    def test_cluster(self):
+        for key, choice, proof in [
+            ("M21", "2", "Replacement ready"),
+            ("M22", "1", "Recovered release rehearsal"),
+            ("M23", "3", "Argo CD restored Git under traffic"),
+        ]:
+            with self.subTest(module=key):
+                self.cli("lab", "start", key)
+                try:
+                    project = "learn-devops-" + json.loads((self.root / ".session.json").read_text())["token"]
+                    result = self.cli("lab", "verify", key, "--choice", choice)
+                    self.assertIn(proof, result)
+                    self.assertIn("[PASS] Verified " + key, result)
+                finally:
+                    self.cli("lab", "stop", key)
+                self.assertFalse(subprocess.check_output([
+                    "docker", "ps", "-aq", "--filter", "label=io.x-k8s.kind.cluster=" + project]).strip())
 
     def test_catalog_and_bad_inputs(self):
         listing = self.cli("modules")

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What if the incorrect image is committed to Git?",
+    "choices": [
+      "Wait for the same bad revision to fix itself",
+      "Delete the Service permanently",
+      "Restore the working version in Git first"
+    ],
+    "answer": 2,
+    "hint": "Argo CD restores the chart image and the rollout completes against the same Git revision.",
+    "explanation": "Self-healing follows Git. A bad desired state requires a reviewed change or revert in the repository."
+  }
+]

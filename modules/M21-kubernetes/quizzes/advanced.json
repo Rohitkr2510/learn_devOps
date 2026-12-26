@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why check the Service after replacement?",
+    "choices": [
+      "A new name guarantees connectivity",
+      "A running container might still fail readiness",
+      "The Service stores task rows"
+    ],
+    "answer": 1,
+    "hint": "Compare the new unique identifier and wait for readiness before probing the Service.",
+    "explanation": "A different pod identifier proves replacement. A successful request verifies that the Service can reach the new application."
+  }
+]
