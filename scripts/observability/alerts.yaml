@@ -1,0 +1,8 @@
+groups:
+  - name: practice
+    rules:
+      - alert: SlowTask
+        expr: task_slow{job="task-proxy"} == 1
+        for: 2s
+        annotations:
+          summary: Last task read exceeded 250 milliseconds

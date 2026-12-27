@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What measures actual user outcomes?",
+    "choices": [
+      "Image size",
+      "Service level indicator",
+      "Release name"
+    ],
+    "answer": 1,
+    "hint": "Count every completed practice read. Exactly two include the injected delay in a normal run.",
+    "explanation": "Site reliability engineering (SRE) measures how well a service works for users. A service level indicator (SLI) is the measured good fraction. A service level objective (SLO) is the target. An error budget counts how many bad outcomes the target allows."
+  }
+]

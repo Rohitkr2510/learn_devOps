@@ -35,7 +35,7 @@ class DashboardTests(unittest.TestCase):
     def test_only_known_lessons_and_local_actions(self):
         catalog = self.course()["modules"]
         self.assertEqual([m["id"] for m in catalog], ["01", "02", "03", "04"] +
-                         [f"M{i:02}" for i in range(24)])
+                         [f"M{i:02}" for i in range(28)])
         for module in catalog:
             files = self.client.get("/api/content/" + module["id"]).json()
             self.assertIn("## ", files["README.md"])
@@ -46,6 +46,13 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual(self.client.post("/api/lab/01/start", headers=headers).status_code, 403)
         self.assertEqual(self.client.post("/api/lab/01/shell", headers=self.headers).status_code, 422)
         self.assertEqual(self.client.post("/api/lab/01/reset", headers=self.headers).status_code, 409)
+
+    def test_course_reader_does_not_reserve_a_write_lock(self):
+        with dashboard.database() as reader:
+            reader.execute("SELECT theme FROM profile").fetchone()
+            self.assertFalse(reader.in_transaction)
+            self.post("theme/dark")
+        self.assertEqual(self.course()["theme"], "dark")
 
     def test_resume_theme_and_content_versions(self):
         self.post("theme/dark")

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why avoid summing every span in a trace?",
+    "choices": [
+      "Every trace takes one second",
+      "Child spans are always unrelated",
+      "A parent already includes the time spent in its children"
+    ],
+    "answer": 2,
+    "hint": "Compare the same operation on a second request after removing the delay. Report the saving in milliseconds.",
+    "explanation": "Compare matching operations across requests and verify parent links. Two samples demonstrate the repair in this exercise. Use many observations for a production latency claim."
+  }
+]

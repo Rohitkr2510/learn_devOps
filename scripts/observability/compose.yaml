@@ -1,0 +1,62 @@
+x-limits: &limits
+  cpus: 0.75
+  mem_limit: 384m
+  pids_limit: 128
+  pull_policy: never
+
+services:
+  api:
+    <<: *limits
+    image: learn-devops-observe:p08
+    environment: {ROLE: api}
+    volumes: [events:/events]
+  proxy:
+    <<: *limits
+    image: learn-devops-observe:p08
+    environment: {ROLE: proxy}
+    volumes: [events:/events]
+  prometheus:
+    <<: *limits
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yaml:/etc/prometheus/alerts.yml:ro
+  grafana:
+    <<: *limits
+    image: grafana/grafana:12.2.0
+    mem_limit: 512m
+    environment:
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_SECURITY_ADMIN_PASSWORD: ${PRACTICE_ADMIN:?Use the launcher}
+    volumes:
+      - ./sources.yaml:/etc/grafana/provisioning/datasources/local.yaml:ro
+      - ./provider.yaml:/etc/grafana/provisioning/dashboards/local.yaml:ro
+      - ./dashboard.json:/var/lib/practice/tasks.json:ro
+  loki:
+    <<: *limits
+    image: grafana/loki:3.5.5
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+  alloy:
+    <<: *limits
+    image: grafana/alloy:v1.10.2
+    command: ["run", "--disable-reporting", "/etc/alloy/practice.alloy"]
+    volumes:
+      - events:/events:ro
+      - ./practice.alloy:/etc/alloy/practice.alloy:ro
+    depends_on: [api, proxy]
+  tempo:
+    <<: *limits
+    image: grafana/tempo:2.8.2
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./tempo.yaml:/etc/tempo.yaml:ro
+
+networks:
+  default:
+    internal: true
+volumes:
+  events:

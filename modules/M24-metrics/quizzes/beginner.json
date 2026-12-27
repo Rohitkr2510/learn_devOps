@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which tool evaluates the alert rule?",
+    "choices": [
+      "A log file",
+      "Prometheus",
+      "The task database"
+    ],
+    "answer": 1,
+    "hint": "Prometheus can reach the proxy. Check that the initial slow gauge is zero.",
+    "explanation": "A metric is a number sampled over time. Prometheus collects measurements from the task proxy. Grafana displays them. The training alert fires when the latest task read stays above 250 milliseconds for two seconds of evaluation."
+  }
+]

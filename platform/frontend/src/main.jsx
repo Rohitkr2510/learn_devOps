@@ -38,6 +38,7 @@ import {
 import '@fontsource-variable/inter'
 import Stack from './Stack'
 import './style.css'
+import Incident from './Incident'
 import './practice.css'
 import { Practice, QuizStat, levels } from './Practice'
 import Simulation from './Simulation'
@@ -235,15 +236,7 @@ function Overview({ course, open }) {
         </section>
       )}
       <div className="section-title">
-        <h2>
-          {modules[0].level === 5
-            ? 'Cloud and Kubernetes'
-            : modules[0].level === 4
-              ? 'Delivery and automation'
-              : modules[0].frames
-                ? 'Beginner modules'
-                : 'Original labs'}
-        </h2>
+        <h2>{group(modules[0]) === 'Beginner path' ? 'Beginner modules' : group(modules[0])}</h2>
         <a href="#curriculum">
           View curriculum <ArrowRight />
         </a>
@@ -319,15 +312,18 @@ function Curriculum({ course, open }) {
 
 function Result({ record }) {
   return (
-    <div className="console">
-      <div className="between">
-        <span>
-          <SquareTerminal /> {actions[record.action]} output
-        </span>
-        <b className={record.passed ? 'ok' : 'bad'}>{record.passed ? 'Passed' : 'Failed'}</b>
+    <>
+      <Incident record={record} />
+      <div className="console">
+        <div className="between">
+          <span>
+            <SquareTerminal /> {actions[record.action]} output
+          </span>
+          <b className={record.passed ? 'ok' : 'bad'}>{record.passed ? 'Passed' : 'Failed'}</b>
+        </div>
+        <pre>{record.output}</pre>
       </div>
-      <pre>{record.output}</pre>
-    </div>
+    </>
   )
 }
 
@@ -672,6 +668,15 @@ function Viewer({ module: m, position, save, open, ...rest }) {
   )
 }
 
+const tracks = [
+  'Beginner path',
+  'Delivery and automation',
+  'Cloud and Kubernetes',
+  'Observability and reliability',
+  'Original labs',
+]
+const group = (item) => (!item?.frames ? tracks[4] : tracks[Math.max(0, item.level - 3)])
+
 function App() {
   const [track, selectTrack] = useState(null)
   const [course, set] = useState(null)
@@ -732,22 +737,14 @@ function App() {
     }
   }
   const m = course.modules.find((x) => x.id === page)
-  const group = (item) =>
-    !item?.frames
-      ? 'Original labs'
-      : item.level === 5
-        ? 'Cloud and Kubernetes'
-        : item.level === 4
-          ? 'Delivery and automation'
-          : 'Beginner path'
   const last = course.modules.find((item) => item.id === course.last_module)
   const expanded = m ? group(m) : (track ?? (last ? group(last) : 'Beginner path'))
   for (const item of course.modules) {
     if (item.frames)
       details[item.id] = [
-        [Terminal, Terminal, Network, Box, GitBranch, Network][item.level],
+        [Terminal, Terminal, Network, Box, GitBranch, Network, Activity][item.level],
         item.challenge,
-        ['blue', 'orange', 'purple', 'teal', 'orange', 'teal'][item.level],
+        ['blue', 'orange', 'purple', 'teal', 'orange', 'teal', 'purple'][item.level],
       ]
   }
   const path = { ...course, modules: course.modules.filter((item) => group(item) === expanded) }
@@ -757,18 +754,16 @@ function App() {
       <main className="wrap">
         {!m && page !== 'activity' && (
           <div className="row" style={{ marginBottom: '1.4rem' }}>
-            {['Beginner path', 'Delivery and automation', 'Cloud and Kubernetes', 'Original labs'].map(
-              (value) => (
-                <button
-                  key={String(value)}
-                  className={value === expanded ? '' : 'outline'}
-                  aria-pressed={value === expanded}
-                  onClick={() => selectTrack(value)}
-                >
-                  {value}
-                </button>
-              ),
-            )}
+            {tracks.map((value) => (
+              <button
+                key={String(value)}
+                className={value === expanded ? '' : 'outline'}
+                aria-pressed={value === expanded}
+                onClick={() => selectTrack(value)}
+              >
+                {value}
+              </button>
+            ))}
           </div>
         )}
         {error && (

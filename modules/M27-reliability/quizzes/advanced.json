@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why can the alert clear while the budget stays exhausted?",
+    "choices": [
+      "A healthy scrape deletes history",
+      "The fixed window still includes earlier slow reads",
+      "The objective becomes zero"
+    ],
+    "answer": 1,
+    "hint": "Record user impact, mitigate the delay, confirm recovery and assign a follow-up owner.",
+    "explanation": "Recovery changes the latest observation. It cannot rewrite the completed window. The exercise policy permits urgent repairs while optional releases wait."
+  }
+]

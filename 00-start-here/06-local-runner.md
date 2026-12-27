@@ -11,7 +11,7 @@ Use Bash in the repository root on Linux or macOS. On Windows, open Ubuntu under
 ./devops doctor
 ```
 
-The first four entries should look like this. The expanded path continues from M00 to M23.
+The first four entries should look like this. The expanded path continues from M00 to M27.
 
 ```text
 01  Linux and shell  (30s)
@@ -137,3 +137,27 @@ Run `./devops lab start M21` and read the choices. Replace N in `./devops lab ve
 Kind runs a privileged Docker node. Use a personal practice environment. Each session gets a unique cluster name and temporary Kubernetes configuration. The launcher passes the configuration explicitly. No action requires switching your normal cluster context. Examine the example kubectl commands in the slides as illustrations. Run the launcher commands above to keep changes inside the lab.
 
 The normal exit path deletes the practice cluster even after an incorrect choice. After an interruption use the same session's Stop control or `./devops lab stop M21` with the appropriate module number. Docker keeps prepared images and the launcher keeps its tools under `$XDG_CACHE_HOME/learn-devops/p07` or `~/.cache/learn-devops/p07` when the variable is unset.
+
+## Observe a slow task
+
+Use Bash from the repository root with Docker and Compose 2.23.1 or newer. On Windows open Ubuntu under Windows Subsystem for Linux. Start Docker first. This exercise uses seven containers and needs no hosted monitoring account. Run one exercise at a time if your computer is low on memory.
+
+```bash
+./devops prepare-observability
+```
+
+Allow several minutes for the first download. Expect `[PASS] Observability tools ready`. This caches the images and builds a separate instrumented copy of the task application. Repeat after changing the instrumentation or clearing Docker images.
+
+```bash
+./devops observe
+```
+
+Open the printed local address. Give Grafana a moment to start and reload if necessary. Look for **Task service incident**. The top panels show the latest slow read and cumulative reads grouped by outcome. The lower panel shows events from both services. The practice launcher binds Grafana to a random port on 127.0.0.1 with anonymous viewing. Keep this dashboard local and use practice data only.
+
+In the terminal look for `SlowTask firing`, then `SlowTask cleared`. Copy the first trace identifier and compare the two durations in the output. The exercise measures 100 reads. On a typical run two exceed 250 milliseconds, leaving 98 percent within the target. Other delays on your computer can affect the measurements. Press Enter when finished to remove the temporary stack and its data. The prepared images remain available.
+
+### Practice one decision
+
+Start with `./devops lab start M24` and read the three choices. Replace N in `./devops lab verify M24 --choice N` with your answer. Expect the incident report followed by `[PASS] Verified M24` or a retry hint. Use `./devops lab stop M24` to close the session. Substitute M25, M26 or M27 for the other exercises.
+
+Each verification runs a fresh incident inside an isolated Compose network without publishing a browser port. To compare signals, use the same run's report. Trace identifiers differ between runs. Start the dashboard to record progress. If startup fails, check Docker resources and rerun preparation. If you interrupt verification, stop the same session before starting another.

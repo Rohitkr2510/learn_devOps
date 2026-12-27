@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What represents one timed operation?",
+    "choices": [
+      "Container image",
+      "Alert rule",
+      "Span"
+    ],
+    "answer": 2,
+    "hint": "The proxy span is the parent of the application span. Their durations overlap.",
+    "explanation": "A trace follows a request across services. A span records one timed operation. OpenTelemetry passes the trace context along the request path and exports spans. Tempo stores them for inspection."
+  }
+]
