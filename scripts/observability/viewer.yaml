@@ -1,0 +1,8 @@
+services:
+  grafana:
+    ports:
+      - "127.0.0.1::3000"
+    networks: [default, viewer]
+networks:
+  viewer:
+    driver: bridge

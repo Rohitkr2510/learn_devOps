@@ -20,7 +20,9 @@ P06 adds [delivery and automation](00-start-here/06-local-runner.md) for M16–M
 
 P07 adds [Cloud and Kubernetes](00-start-here/06-local-runner.md#cloud-and-kubernetes) for M20–M23 with four simulations and 12 quiz questions. M20 uses a loopback object store. M21–M23 use separate single-node Kind clusters. M23 installs Argo CD Core and deploys from a local read-only Git repository. Use `./devops prepare-cluster` before the cluster exercises.
 
-Next platform task is P08, covering M24–M27. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P08 adds [Observability and reliability](00-start-here/06-local-runner.md#observe-a-slow-task) for M24–M27. The local exercise sends 100 reads through the task proxy, checks the alert lifecycle, matches two Loki records, compares child spans in Tempo and calculates the release budget. The four lessons add 12 questions, four simulations and a dashboard evidence panel. Prepare with `./devops prepare-observability` and inspect with `./devops observe`.
+
+Next platform task is P09, covering M28–M31. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

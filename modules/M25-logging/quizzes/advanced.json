@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why keep a unique identifier in the line instead of a stream label?",
+    "choices": [
+      "One stream per request would create too many streams",
+      "Labels automatically encrypt it",
+      "Every request has the same identifier"
+    ],
+    "answer": 0,
+    "hint": "Both events should carry the same identifier and route. Their durations overlap.",
+    "explanation": "Use labels with a small stable set of values to select streams. Then filter their content for a single request."
+  }
+]

@@ -1,0 +1,8 @@
+ARG BASE_IMAGE=learn-devops-api:local
+FROM ${BASE_IMAGE}
+USER root
+COPY requirements.txt /opt/requirements.txt
+RUN pip install --no-cache-dir -r /opt/requirements.txt && mkdir /events && chown 10001:10001 /events
+COPY service.py drill.py budget.py /app/
+USER 10001:10001
+CMD ["python", "-m", "uvicorn", "service:app", "--host", "0.0.0.0", "--port", "8000"]

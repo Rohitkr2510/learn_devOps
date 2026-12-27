@@ -1,0 +1,49 @@
+{
+  "id": "M26",
+  "prerequisites": [
+    "M25"
+  ],
+  "services": [
+    "Prometheus",
+    "Grafana",
+    "Alloy",
+    "Loki",
+    "Tempo",
+    "api",
+    "proxy"
+  ],
+  "title": "Distributed tracing with OpenTelemetry and Tempo",
+  "level": 6,
+  "challenge": "The task read is slow. Which operation should you investigate first among the measured child operations?",
+  "options": [
+    "task.lookup",
+    "task.encode",
+    "The Grafana dashboard refresh"
+  ],
+  "frames": [
+    [
+      "Follow",
+      "proxy → api",
+      "The proxy span is the parent of the application span. Their durations overlap."
+    ],
+    [
+      "Compare",
+      "task.lookup vs task.encode",
+      "Compare sibling durations to isolate the artificial delay in the task lookup."
+    ],
+    [
+      "Retest",
+      "before − after",
+      "Compare the same operation on a second request after removing the delay. Report the saving in milliseconds."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 540,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}

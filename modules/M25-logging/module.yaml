@@ -1,0 +1,49 @@
+{
+  "id": "M25",
+  "prerequisites": [
+    "M24"
+  ],
+  "services": [
+    "Prometheus",
+    "Grafana",
+    "Alloy",
+    "Loki",
+    "Tempo",
+    "api",
+    "proxy"
+  ],
+  "title": "Centralized logging with Loki and Alloy",
+  "level": 6,
+  "challenge": "Many task requests reach the same route in one second. What links exactly one proxy event to one application event?",
+  "options": [
+    "The route alone",
+    "The nearest timestamp",
+    "The shared trace identifier"
+  ],
+  "frames": [
+    [
+      "Collect",
+      "job = tasks",
+      "Alloy tails the two practice files. A job label narrows the search to the task system."
+    ],
+    [
+      "Filter",
+      "trace_id",
+      "Use the slow request identifier to filter the body of each line."
+    ],
+    [
+      "Compare",
+      "proxy → api",
+      "Both events should carry the same identifier and route. Their durations overlap."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 540,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The SlowTask alert disappears. Which evidence proves recovery?",
+    "choices": [
+      "The chart is blank",
+      "The scrape still succeeds and the slow gauge returns to zero",
+      "The monitoring process stopped"
+    ],
+    "answer": 1,
+    "hint": "Two delayed reads leave the gauge at one long enough for the alert to fire.",
+    "explanation": "Fast traffic clears the alert. Verify that the target remains reachable. A gauge represents a current value. Compare it with the request counters and target health before claiming recovery."
+  }
+]

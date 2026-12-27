@@ -80,6 +80,40 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result.stdout.count("changed=0"), 2)
         self.assertIn("[PASS] Delivery rehearsal", result.stdout)
 
+    def test_error_budget(self):
+        from scripts.observability.budget import assess
+
+        self.assertEqual(assess(100, 2), dict(total=100, slow=2, good_percent=98,
+                                             target=99, allowed=1, remaining=-1, decision="hold"))
+        self.assertEqual(assess(100, 1)["decision"], "hold")
+        self.assertEqual(assess(100, 0)["decision"], "proceed")
+        self.assertEqual(assess(199, 1)["allowed"], 1)
+        for invalid in ((0, 0), (100, -1), (100, 101), (100, 1, 101)):
+            with self.assertRaises(ValueError):
+                assess(*invalid)
+
+    @unittest.skipUnless(os.getenv("TEST_OBSERVABILITY") == "1", "run ./devops prepare-observability first")
+    def test_observability(self):
+        for key, answer in zip(("M24", "M25", "M26", "M27"), "2312", strict=True):
+            with self.subTest(module=key):
+                self.cli("lab", "start", key)
+                try:
+                    project = "learn-devops-" + json.loads((self.root / ".session.json").read_text())["token"]
+                    output = self.cli("lab", "verify", key, "--choice", answer)
+                    report = json.loads(next(line for line in output.splitlines() if line.startswith('{"alert"')))
+                    self.assertEqual(report["alert"], ["firing", "cleared"])
+                    self.assertEqual(set(report["logs"]), {"api", "proxy"})
+                    self.assertGreater(report["before"]["task.lookup"], report["after"]["task.lookup"])
+                    self.assertLess(report["budget"]["remaining"], 0)
+                    self.assertIn("[PASS] Verified " + key, output)
+                finally:
+                    self.cli("lab", "stop", key)
+                for kind in ("container", "volume", "network"):
+                    args = ["docker", kind, "ls", "-q", "--filter", "label=com.docker.compose.project=" + project]
+                    if kind == "container":
+                        args.append("-a")
+                    self.assertFalse(subprocess.check_output(args).strip())
+
     def test_object_permissions(self):
         self.cli("lab", "start", "M20")
         try:

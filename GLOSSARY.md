@@ -119,3 +119,17 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **GitOps** uses a Git repository to record the intended state of a system.
 - **Argo CD (Argo Continuous Delivery)** compares a deployment with that state and can correct differences.
 - **Reconciliation** is the process of moving the current state toward the desired state.
+
+## Observability and reliability terms
+
+- **Telemetry** is data emitted by a running system, including measurements, logs and traces.
+- **Scrape** means a monitoring tool reads measurements from a service.
+- **Gauge** records a current value that can rise or fall. A counter accumulates events until reset.
+- **Prometheus** collects time series and evaluates alert rules. **Grafana** displays signals together.
+- **Alloy** forwards telemetry. **Loki** stores and searches log streams.
+- **OpenTelemetry** provides common tools for collecting telemetry. **Tempo** stores and retrieves traces.
+- **Trace** records one request across services. A **span** times a single operation within that request.
+- **Site reliability engineering (SRE)** uses engineering practices to measure and improve service reliability.
+- **Service level indicator (SLI)** is a measurement of service quality experienced by users.
+- **Service level objective (SLO)** sets a target for an indicator over a specified window.
+- **Error budget** counts how many bad events the objective permits within its window.

@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The target is 99 percent within 250 milliseconds. Two of 100 reads were slow. Our policy freezes optional releases at zero remaining budget. What now?",
+    "choices": [
+      "Release because the alert cleared",
+      "Hold the optional release and record the overrun",
+      "Exclude the slow reads from the window"
+    ],
+    "answer": 1,
+    "hint": "The allowance is one slow request. A negative balance records how far the service exceeded it.",
+    "explanation": "Record user impact, mitigate the delay, confirm recovery and assign a follow-up owner. Recovery changes the latest observation. It cannot rewrite the completed window. The exercise policy permits urgent repairs while optional releases wait."
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "id": "M27",
+  "prerequisites": [
+    "M26"
+  ],
+  "services": [
+    "Prometheus",
+    "Grafana",
+    "Alloy",
+    "Loki",
+    "Tempo",
+    "api",
+    "proxy"
+  ],
+  "title": "Site reliability and incident response",
+  "level": 6,
+  "challenge": "The target is 99 percent within 250 milliseconds. Two of 100 reads were slow. Our policy freezes optional releases at zero remaining budget. What now?",
+  "options": [
+    "Release because the alert cleared",
+    "Hold the optional release and record the overrun",
+    "Exclude the slow reads from the window"
+  ],
+  "frames": [
+    [
+      "Measure",
+      "98 / 100",
+      "Count every completed practice read. Exactly two include the injected delay in a normal run."
+    ],
+    [
+      "Budget",
+      "1 allowed − 2 slow",
+      "The allowance is one slow request. A negative balance records how far the service exceeded it."
+    ],
+    [
+      "Respond",
+      "Hold optional changes",
+      "Record user impact, mitigate the delay, confirm recovery and assign a follow-up owner."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 540,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}

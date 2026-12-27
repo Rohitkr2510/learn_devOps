@@ -41,6 +41,12 @@ Start with [M20 access control](modules/M20-cloud/README.md). Its local storage 
 
 Follow the [cluster setup guide](00-start-here/06-local-runner.md#cloud-and-kubernetes) before M21. The last three exercises create private Kubernetes clusters in Docker and remove them after verification. No hosted cluster, payment details or cloud account are required.
 
+## Investigate a slow task
+
+In **Observability and reliability**, follow one incident through [M24 metrics](modules/M24-metrics/README.md), [M25 centralized logs](modules/M25-logging/README.md), [M26 traces](modules/M26-tracing/README.md) and [M27 incident response](modules/M27-reliability/README.md). Compare a request before and after recovery. Decide whether the team can safely ship another optional change.
+
+Use the [monitoring setup guide](00-start-here/06-local-runner.md#observe-a-slow-task) to open the local Grafana dashboard. The exercise runs separately from the Kubernetes path. Docker is sufficient for the monitoring services.
+
 ## Try the local lab runner
 
 In Bash from the repository root, use Python 3.12 or newer. On Windows, run these commands in Ubuntu under Windows Subsystem for Linux 2 (WSL2).

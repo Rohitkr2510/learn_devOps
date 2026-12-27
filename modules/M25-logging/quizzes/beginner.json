@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which component forwards log lines?",
+    "choices": [
+      "Alloy",
+      "The scheduler",
+      "A browser cookie"
+    ],
+    "answer": 0,
+    "hint": "Alloy tails the two practice files. A job label narrows the search to the task system.",
+    "explanation": "A log is a record of an event. The proxy forwards a task read to the application. Each writes a structured line. Grafana Alloy collects the files and ships them to Loki so you can search one place."
+  }
+]

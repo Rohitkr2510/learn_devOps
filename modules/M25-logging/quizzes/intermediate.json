@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Many task requests reach the same route in one second. What links exactly one proxy event to one application event?",
+    "choices": [
+      "The nearest timestamp",
+      "The shared trace identifier",
+      "The route alone"
+    ],
+    "answer": 1,
+    "hint": "Use the slow request identifier to filter the body of each line.",
+    "explanation": "Both events should carry the same identifier and route. Their durations overlap. Use labels with a small stable set of values to select streams. Then filter their content for a single request."
+  }
+]

@@ -46,6 +46,11 @@ def cleanup():
 
 
 if __name__ == "__main__":
+    if LAB.parent.name[:3] in ("M24", "M25", "M26", "M27"):
+        sys.path.insert(0, str(ROOT))
+        if sys.argv[1:] == ["cleanup"] and "PROJECT" in os.environ:
+            from scripts.observability import cleanup as stop_observability
+            stop_observability(PROJECT)
     if LAB.parent.name[:3] in ("M21", "M22", "M23"):
         sys.path.insert(0, str(ROOT))
         if sys.argv[1:] == ["cleanup"] and "PROJECT" in os.environ:

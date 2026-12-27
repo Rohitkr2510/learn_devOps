@@ -1040,3 +1040,20 @@ details[open] summary > svg {
     transition: none !important;
   }
 }
+
+.incident {
+  padding: 1rem;
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  margin-block: 1rem;
+  overflow-wrap: anywhere;
+}
+.incident .between { flex-wrap: wrap; gap: 0.5rem; }
+.incident .timing {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.incident meter { width: 100%; min-width: 0; }

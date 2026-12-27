@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why can the last-read gauge mislead you during quiet periods?",
+    "choices": [
+      "It always equals the error count",
+      "Its old value persists until another request arrives",
+      "It measures every user forever"
+    ],
+    "answer": 1,
+    "hint": "Fast traffic clears the alert. Verify that the target remains reachable.",
+    "explanation": "A gauge represents a current value. Compare it with the request counters and target health before claiming recovery."
+  }
+]

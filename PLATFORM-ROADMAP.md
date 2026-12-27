@@ -4,7 +4,7 @@
 
 Development and operations (DevOps) teams build, release and maintain software together. Follow one task from a laptop to a simulated production outage. Start at M00 with no prior experience. Each row builds on the previous row. Use the proof column as an independent exercise after the guided lab.
 
-**Planning baseline** — 36 modules across nine levels. M00–M23 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
+**Planning baseline** — 36 modules across nine levels. M00–M27 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
 
 ## Existing work and stable links
 
@@ -93,10 +93,10 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 
 | Key | Topic | Guided lab | Independent proof | Status |
 | --- | --- | --- | --- | --- |
-| M24 | Monitoring | Prometheus and Grafana | Trigger an alert with test traffic and show it clears | Planned |
-| M25 | Centralized logging | Loki and Grafana Alloy | Follow one request across proxy and application logs | Planned |
-| M26 | Distributed tracing | OpenTelemetry and Tempo | Find the slowest operation in a trace and measure the improvement | Planned |
-| M27 | Site reliability engineering | Service level indicators (SLIs), service level objectives (SLOs), alerting and error budgets | Calculate the remaining error budget and justify a release decision | Planned |
+| M24 | Monitoring | Prometheus and Grafana | Trigger an alert with test traffic and show it clears | [Practice](modules/M24-metrics/README.md) |
+| M25 | Centralized logging | Loki and Grafana Alloy | Follow one request across proxy and application logs | [Practice](modules/M25-logging/README.md) |
+| M26 | Distributed tracing | OpenTelemetry and Tempo | Find the slowest operation in a trace and measure the improvement | [Practice](modules/M26-tracing/README.md) |
+| M27 | Site reliability engineering | Service level indicators (SLIs), service level objectives (SLOs), alerting and error budgets | Calculate the remaining error budget and justify a release decision | [Practice](modules/M27-reliability/README.md) |
 
 **Level challenge** — Application latency increases from 100 milliseconds to 8 seconds without an obvious error.
 

@@ -33,7 +33,7 @@ def catalog():
         if meta.get("draft"):
             continue
         key = meta["id"]
-        if key in modules or not re.fullmatch(r"0[1-4]|M(?:[01][0-9]|2[0-3])", key):
+        if key in modules or not re.fullmatch(r"0[1-4]|M(?:[01][0-9]|2[0-7])", key):
             raise ValueError(f"Duplicate or unsupported lab {key}")
         if not isinstance(meta.get("title"), str) or not isinstance(meta.get("tools"), list) or not all(
             isinstance(tool, str) and re.fullmatch(r"[a-z0-9-]+", tool) for tool in meta["tools"]
@@ -231,6 +231,9 @@ class Session:
             target = self.root / item
             target.parent.mkdir(exist_ok=True)
             shutil.copyfile(ROOT / item, target)
+        if self.key in ("M24", "M25", "M26", "M27"):
+            shutil.copytree(ROOT / "scripts/observability", self.root / "scripts/observability",
+                            ignore=shutil.ignore_patterns("__pycache__", ".env*", "*.pyc"))
         source = self.meta["folder"]
         shutil.copytree(source / "lab", self.directory / "lab",
                         ignore=shutil.ignore_patterns("__pycache__", ".env*", ".venv", ".git"))
@@ -398,6 +401,8 @@ def arguments():
     commands = parser.add_subparsers(dest="command", required=True)
     for action in ("doctor", "modules", "setup", "stop"):
         commands.add_parser(action, parents=[options] if action == "stop" else [])
+    commands.add_parser("prepare-observability", help="cache the monitoring stack and task instrumentation")
+    commands.add_parser("observe", help="rehearse a local incident and inspect it in Grafana")
     commands.add_parser("prepare-cluster", help="cache Kind, kubectl and GitOps images")
     commands.add_parser("prepare-delivery", help="cache delivery, OpenTofu and Ansible images")
     commands.add_parser("prepare-offline", help="cache images for the Docker pilot")
@@ -428,6 +433,13 @@ def main():
                 print(f"{key}  {meta['title']}  ({meta['timeout_seconds']}s)")
             return 0
         HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if args.command in ("prepare-observability", "observe"):
+            from scripts import observability
+            if args.command == "observe":
+                observability.observe()
+            else:
+                observability.prepare()
+            return 0
         if args.command == "prepare-cluster":
             from scripts.cluster import prepare
             prepare()

@@ -1,0 +1,49 @@
+{
+  "id": "M24",
+  "prerequisites": [
+    "M23"
+  ],
+  "services": [
+    "Prometheus",
+    "Grafana",
+    "Alloy",
+    "Loki",
+    "Tempo",
+    "api",
+    "proxy"
+  ],
+  "title": "Monitoring with Prometheus and Grafana",
+  "level": 6,
+  "challenge": "The SlowTask alert disappears. Which evidence proves recovery?",
+  "options": [
+    "The chart is blank",
+    "The scrape still succeeds and the slow gauge returns to zero",
+    "The monitoring process stopped"
+  ],
+  "frames": [
+    [
+      "Observe",
+      "up = 1",
+      "Prometheus can reach the proxy. Check that the initial slow gauge is zero."
+    ],
+    [
+      "Trigger",
+      "task_slow = 1",
+      "Two delayed reads leave the gauge at one long enough for the alert to fire."
+    ],
+    [
+      "Recover",
+      "task_slow = 0",
+      "Fast traffic clears the alert. Verify that the target remains reachable."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 540,
+  "cpu_seconds": 60,
+  "memory_mib": 768
+}

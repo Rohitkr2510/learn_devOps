@@ -65,6 +65,8 @@ def database():
             """)
             db.execute("INSERT OR IGNORE INTO profile(id,prefix) VALUES(1,?)",
                        ("web-" + uuid.uuid4().hex[:16],))
+            # Release the profile initialization write lock before reading lesson files.
+            db.commit()
             yield db
     finally:
         db.close()
