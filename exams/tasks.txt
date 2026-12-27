@@ -1,0 +1,36 @@
+22|A process uses 320 of its 512 memory units. How many remain?|192|A working set larger than available memory can trigger paging|Free disk guarantees every process fits in memory
+4|From /srv/app enter logs. Write the resulting absolute path.|/srv/app/logs|An absolute path starts at the filesystem root|Every command starts in the home directory
+27|Write the default numeric port for a secure web request using HTTPS.|443|A name lookup can fail before a connection starts|An address lookup always tests the web application
+45|Release 18 failed. Type the last tested tag if 16 and 17 passed. Use v followed by the number.|v17|A rollback needs an identifiable earlier artifact|Rebuilding from current source always restores an old artifact
+13|Enter the three octal digits for owner read and write, group read, others none.|640|The process inherits access from its identity|Making a file executable grants its contents confidentiality
+17|A log contains 3 starts and 2 subsequent stops. Enter the number of starts without a matching stop.|1|A service can fail before opening its port|A configured service must be running
+24|Keep the newest three of backups 01 through 07. Give the oldest retained two-digit number.|05|Retention should run after a verified copy|An empty archive is proof of a completed backup
+12|The disk has 800 file slots and uses 794. How many new files fit ignoring byte limits?|6|Free bytes and free file entries are separate limits|Every empty file consumes zero filesystem metadata
+28|A route uses gateway 10.0.0.1 and destination 10.0.0.8. Enter the next hop.|10.0.0.1|A route selects where to send packets next|An open local port creates a remote route
+32|The browser opens https://notes.test/tasks. Enter the exact host the certificate must cover.|notes.test|A trusted issuer alone cannot prove the requested name|A valid date makes any host name acceptable
+1|Enter host:port for service orders listening internally on 8100 and published on 9100. Use the private network.|orders:8100|Peer containers use the service listener|The browser port must equal the internal port
+38|Allow one original attempt and two retries. Enter the maximum total requests.|3|A retry budget bounds repeated work|Retrying indefinitely protects a failing dependency
+42|Git lists commits a1 then b2 then c3. Which identifier should a rescue branch preserve before undoing the latest change?|c3|A branch keeps a commit reachable|Untracked work is always saved inside a commit
+86|Three workers each hold two database connections. Enter the smallest pool supporting all at once.|6|Separate workers compete for shared database connections|Every connection is available to all transactions simultaneously
+108|The runtime account has numeric identity 12001. Enter its numeric user setting.|12001|A restricted runtime identity limits file access|A smaller image automatically removes administrator privileges
+6|A database writes /data/orders.db. Enter the parent directory to mount.|/data|Only writes under the mount survive replacement|Rebuilding a container preserves its writable layer
+46|Tests report 11 passed and 2 failed. Enter the number of failures a required clean gate may allow.|0|A failing gate blocks promotion|Uploading an artifact proves its tests succeeded
+53|Candidate green failed. Enter the previous target if the last verified traffic destination was blue.|blue|Recovery should restore the known working release|A new tag alone proves the service recovered
+59|Two operators request a state lock. How many writers should hold it at once?|1|A lock prevents conflicting state writes|A saved plan makes concurrent changes harmless
+63|A repeat run on unchanged hosts reports changed=4. Enter the correct changed count.|0|Desired state avoids repeated append operations|Every run must rewrite every file
+106|Choose the minimum action for an object reader. Type read, write or delete.|read|An object reader needs no destructive permission|A reader must create the bucket before every read
+70|A service matches app=notes but the pods carry app=orders. Enter the corrected selector as key=value.|app=orders|Ready pods still need matching service labels|A running node automatically routes every service
+75|The original claim is orders-v2. The replacement uses a new empty claim. Enter the claim name to reuse.|orders-v2|A replacement must mount the original data|Identical container names restore lost storage
+83|Git pins tag r14 while a manual change sets r15. Enter the target tag during reconciliation.|r14|Reconciliation restores the declared version|Every manual change becomes the desired version
+96|The exporter serves counters at /stats on port 9100. Enter just the scrape path.|/stats|A working dashboard depends on collected samples|An empty panel proves there were no errors
+100|Choose the lower-cardinality label. Type service or request_id.|service|Per-request labels create many streams|A new stream per request always reduces storage
+101|The incoming trace identifier is abc123. Enter the trace identifier expected on a child span.|abc123|A trace connects related work across services|Every span requires an unrelated trace
+104|At 99 percent success over 1000 requests how many failures fit the budget?|10|A consumed budget can justify pausing optional changes|Faster responses replenish a failed-request budget
+109|A build includes a practice secret in layer two and deletes it in layer three. Enter the number of earlier layers still containing it.|1|A later deletion cannot rewrite an earlier layer|Deleting a file erases all previous copies
+107|The old certificate expires on day 30. The new one starts on day 27. Enter the overlap in whole days using end minus start.|3|Overlap allows clients to adopt the new identity|A new certificate automatically invalidates all prior credentials
+89|The primary has committed sequence 122 and the replica has applied 118. Enter the missing entry count.|4|Lag can expose stale reads|A connected standby always has every recent write
+112|A snapshot includes entry 40. The final acknowledged entry is 44. How many later entries must be replayed?|4|A restored snapshot can predate acknowledged work|Starting a database proves all acknowledged data returned
+79|The measured ceiling is 60 reads per second. Reserve 25 percent. Enter the planning rate.|45|A headroom allowance absorbs short bursts|Average latency proves every request meets its target
+80|Four replicas are ready and at least three must remain available. Enter the maximum concurrent disruptions.|1|Limit the blast radius before injecting failure|Restarting all copies gives a reliable baseline
+76|A preview named pr42 must use a namespace formed by preview- followed by its name. Enter the namespace.|preview-pr42|An ownership boundary makes selective removal possible|A shared writable directory isolates tenants
+116|Three replicas serve orders. Two fail readiness simultaneously. Enter the remaining serving count.|1|A task read checks more than a process heartbeat|An open port proves the database retained every order

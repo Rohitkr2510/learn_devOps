@@ -17,8 +17,8 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 - [x] P08 — Correlate a [slow-task alert](modules/M24-metrics/README.md) with logs and traces, measure recovery and make a [release decision](modules/M27-reliability/README.md).
 - [x] P09 — Verify [image inventory](modules/M28-supply-chain/README.md), role restrictions and certificate rotation, database replication and [application recovery](modules/M31-disaster-recovery/README.md).
 - [x] P10 — Measure capacity in M32, interrupt a worker in M33 and replay the [120 incident simulations](incidents/README.md).
-- [ ] Deliver M34–M35 in the remaining platform milestones.
-- [ ] Verify exams, capstones and disconnected installation in P11–P12.
+- [x] P11 — Deliver M34–M35, [36 independent exams](exams/README.md), [five capstones](capstones/README.md) and the [final recovery runbook](capstones/M35/README.md).
+- [ ] P12 — Verify disconnected installation and reconcile final platform counts.
 
 The phases below track repository releases. Use the expanded roadmap for implementation order within future work. Phase 4 automation can proceed independently.
 

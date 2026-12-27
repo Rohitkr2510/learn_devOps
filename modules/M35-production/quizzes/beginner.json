@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What does a readiness check decide?",
+    "choices": [
+      "How many orders to delete",
+      "Whether to send traffic",
+      "What time to deploy"
+    ],
+    "answer": 1,
+    "hint": "Establish baseline",
+    "explanation": "Whether to send traffic. A replica is one running copy of a service. Here all three use the same local database."
+  }
+]

@@ -6,7 +6,7 @@
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
 }
-.drills :is(input:not([type='checkbox']), textarea, select) {
+.drills :is(input:not([type='checkbox'], [type='radio']), textarea, select) {
   width: 100%;
   min-width: 0;
   font: inherit;

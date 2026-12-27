@@ -60,11 +60,13 @@ const tabs = {
   help: [Wrench, 'Troubleshooting'],
 }
 const moduleTabs = (m) => Object.entries(tabs).filter(([id]) => id !== 'pilot' || m.id === '04')
+import Exams from './Exams'
 import Incidents from './Incidents'
 const pages = {
   incidents: [Activity, 'Incidents'],
   overview: [LayoutDashboard, 'Overview'],
   curriculum: [ListTree, 'Curriculum'],
+  exams: [BrainCircuit, 'Exams'],
   activity: [Activity, 'Lab activity'],
 }
 const actions = { start: 'Start lab', verify: 'Verify', reset: 'Reset', stop: 'Stop' }
@@ -757,7 +759,7 @@ function App() {
     <>
       <Header page={page} theme={theme} toggle={toggle} />
       <main className="wrap">
-        {!m && page !== 'activity' && page !== 'incidents' && (
+        {!m && page !== 'activity' && page !== 'incidents' && page !== 'exams' && (
           <div className="row" style={{ marginBottom: '1.4rem' }}>
             {tracks.map((value) => (
               <button
@@ -791,6 +793,8 @@ function App() {
             run={run}
             refresh={refresh}
           />
+        ) : page === 'exams' ? (
+          <Exams api={api} modules={course.modules} />
         ) : page === 'incidents' ? (
           <Incidents api={api} />
         ) : page === 'curriculum' ? (

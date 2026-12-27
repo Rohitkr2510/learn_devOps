@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What proves prevention?",
+    "choices": [
+      "The same bad release fails a preflight read",
+      "A restart finished",
+      "An alert disappeared"
+    ],
+    "answer": 0,
+    "hint": "Recover and prevent",
+    "explanation": "The same bad release fails a preflight read. Compare every order after rollback and block the faulty build with a task-read check."
+  }
+]

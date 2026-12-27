@@ -153,3 +153,11 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **ms** means milliseconds. One second contains 1,000 milliseconds.
 - **Redelivery** means offering a job again when its earlier completion is uncertain.
 - **Fault injection** deliberately introduces a controlled failure to observe recovery.
+
+## Platform and deployment terms
+
+- **Deployment template** means a repeatable recipe for starting a service with chosen settings.
+- **Replica** means one running copy of a service.
+- **Readiness gate** means a check that must pass before a service receives traffic.
+- **Drain** means to stop sending new requests to a copy before changing it.
+- **Capstone** means a project that combines skills from several lessons.

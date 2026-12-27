@@ -46,6 +46,23 @@ with cluster(PROJECT, gitops=True) as (k, image):
     revision = status()["sync"]["revision"]
     print("Git revision", revision, flush=True)
     wait(lambda: health(k), "task service")
+    # Exercise the controller before testing Git drift.
+    original = read(k, "pods", "-l", "app=tasks")["items"]
+    old = original[0]["metadata"]
+    k("delete", "pod", old["name"], "--wait=false")
+    probes = []
+
+    def replaced():
+        probes.append(health(k))
+        pods = read(k, "pods", "-l", "app=tasks")["items"]
+        ready = {p["metadata"]["uid"] for p in pods if not p["metadata"].get("deletionTimestamp")
+                 and any(c["type"] == "Ready" and c["status"] == "True"
+                         for c in p["status"].get("conditions", []))}
+        return len(ready) == 2 and old["uid"] not in ready
+
+    wait(replaced, "two ready pods after replacement")
+    check(all(probes), "Traffic failed during pod replacement.")
+    print("Replaced pod under traffic", old["name"], flush=True)
     faulty = json.loads(k("set", "image", "deployment/tasks", "api=learn-devops-api:missing", "-o", "json"))
     check(faulty["spec"]["template"]["spec"]["containers"][0]["image"] == "learn-devops-api:missing",
           "Expected drift on the live deployment.")

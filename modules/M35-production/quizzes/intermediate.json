@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "One process is down and another returns errors for tasks. What is the safest response?",
+    "choices": [
+      "Keep the ready copy serving and restore both failed copies to stable",
+      "Restart every copy together",
+      "Admit any process that answers health checks"
+    ],
+    "answer": 0,
+    "hint": "Identify both faults",
+    "explanation": "Keep the ready copy serving and restore both failed copies to stable. A process can respond to health checks while task reads are unavailable."
+  }
+]
