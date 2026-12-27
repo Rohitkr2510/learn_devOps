@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What proves safe retirement?",
+    "choices": [
+      "Both processes stopped",
+      "The preview was once reachable",
+      "Preview stopped and primary data unchanged"
+    ],
+    "answer": 2,
+    "hint": "Retire one instance",
+    "explanation": "Preview stopped and primary data unchanged. Check both removal and continued access to the original record."
+  }
+]

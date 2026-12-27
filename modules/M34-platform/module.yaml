@@ -1,0 +1,43 @@
+{
+  "id": "M34",
+  "title": "Platform engineering",
+  "level": 8,
+  "prerequisites": [
+    "M33"
+  ],
+  "services": [
+    "Task service",
+    "SQLite"
+  ],
+  "challenge": "How should the preview be provisioned?",
+  "options": [
+    "Reuse the primary database",
+    "Give each instance its own database and port",
+    "Remove both instances after review"
+  ],
+  "frames": [
+    [
+      "Create the primary",
+      "primary.db → Keep me",
+      "A template defines the repeatable steps for starting a service."
+    ],
+    [
+      "Launch a preview",
+      "preview.db → Draft",
+      "An empty preview proves it did not inherit the primary task."
+    ],
+    [
+      "Retire one instance",
+      "preview stopped → primary readable",
+      "Check both removal and continued access to the original record."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 180,
+  "cpu_seconds": 90,
+  "memory_mib": 768
+}

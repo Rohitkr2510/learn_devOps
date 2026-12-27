@@ -26,7 +26,9 @@ P09 adds [Security and recovery](00-start-here/06-local-runner.md#security-and-r
 
 P10 adds M32 and M33 with six quiz questions and [120 incident simulations](incidents/README.md). In Ubuntu on Windows the load test first exceeded 150 milliseconds at 40 requests per second. The worker saved six distinct results after redelivery. All 120 recovery and interruption checks passed. Live Docker INC-001 produced three 502 responses, recovered the original task and passed cleanup in both modes.
 
-Next platform task is P11, covering M34–M35, five capstones and independent exams. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P11 adds [M34](modules/M34-platform/README.md), [M35](modules/M35-production/README.md), [36 scored exams](exams/README.md) and [five capstones](capstones/README.md). All five reference projects and all 36 live exam verifiers passed with reference answers on Ubuntu under Windows. The final three-replica rehearsal preserved three orders during rollback and blocked the faulty candidate on replay.
+
+Next platform task is P12, covering offline distribution, disconnected installation and final checks. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

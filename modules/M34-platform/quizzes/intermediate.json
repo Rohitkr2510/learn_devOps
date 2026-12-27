@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "How should the preview be provisioned?",
+    "choices": [
+      "Reuse the primary database",
+      "Give each instance its own database and port",
+      "Remove both instances after review"
+    ],
+    "answer": 1,
+    "hint": "Launch a preview",
+    "explanation": "Give each instance its own database and port. An empty preview proves it did not inherit the primary task."
+  }
+]

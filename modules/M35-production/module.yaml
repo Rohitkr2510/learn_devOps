@@ -1,0 +1,43 @@
+{
+  "id": "M35",
+  "title": "Final production capstone",
+  "level": 8,
+  "prerequisites": [
+    "M34"
+  ],
+  "services": [
+    "Task service",
+    "SQLite"
+  ],
+  "challenge": "One process is down and another returns errors for tasks. What is the safest response?",
+  "options": [
+    "Keep the ready copy serving and restore both failed copies to stable",
+    "Restart every copy together",
+    "Admit any process that answers health checks"
+  ],
+  "frames": [
+    [
+      "Establish baseline",
+      "3 replicas → 3 saved orders",
+      "A replica is one running copy of a service. Here all three use the same local database."
+    ],
+    [
+      "Identify both faults",
+      "health 200 → tasks 503",
+      "A process can respond to health checks while task reads are unavailable."
+    ],
+    [
+      "Recover and prevent",
+      "stable × 3 → reject candidate",
+      "Compare every order after rollback and block the faulty build with a task-read check."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 180,
+  "cpu_seconds": 90,
+  "memory_mib": 768
+}

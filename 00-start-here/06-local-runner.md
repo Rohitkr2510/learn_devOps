@@ -11,7 +11,7 @@ Use Bash in the repository root on Linux or macOS. On Windows, open Ubuntu under
 ./devops doctor
 ```
 
-The first four entries should look like this. The expanded path continues from M00 to M33.
+The first four entries should look like this. The expanded path continues from M00 to M35.
 
 ```text
 01  Linux and shell  (30s)
@@ -199,4 +199,4 @@ The rehearsal deletes the temporary archive, practice databases and journal on n
 
 ## Performance and chaos
 
-After setup run `./devops lab start M32`. Expect three choices. Run `./devops lab verify M32 --choice N` with your number for N. Look for the first breach and a planning rate. Run `./devops lab stop M32` and expect session removal. Repeat with M33 to check pending and completed tasks. Try the [incident terminal](../incidents/README.md) next.
+After setup run `./devops lab start M32`. Expect three choices. Run `./devops lab verify M32 --choice N` with your number for N. Look for the first breach and a planning rate. Run `./devops lab stop M32` and expect session removal. Repeat with M33 to check pending and completed tasks. Continue with M34 for isolated deployments and M35 for rollback under traffic. Try the [incident terminal](../incidents/README.md), [independent exams](../exams/README.md) and [capstone commands](../capstones/README.md).

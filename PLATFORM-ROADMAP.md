@@ -4,7 +4,7 @@
 
 Development and operations (DevOps) teams build, release and maintain software together. Follow one task from a laptop to a simulated production outage. Start at M00 with no prior experience. Each row builds on the previous row. Use the proof column as an independent exercise after the guided lab.
 
-**Planning baseline** — 36 modules across nine levels. M00–M33 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
+**Planning baseline** — 36 modules across nine levels. M00–M35 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
 
 ## Existing work and stable links
 
@@ -117,8 +117,8 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 | --- | --- | --- | --- | --- |
 | M32 | Performance engineering | Load testing and capacity planning | Identify the traffic rate where response times exceed the target | [Practice](modules/M32-performance/README.md) |
 | M33 | Chaos engineering | Controlled dependency and service failures | Stop a disposable worker and prove queued tasks finish once after restart | [Practice](modules/M33-chaos/README.md) |
-| M34 | Platform engineering | Build a self-service deployment platform | Deploy a second instance from a template and remove only that instance | Planned |
-| M35 | Final production capstone | Operate and recover a complete platform | Resolve concurrent faults, verify data and publish a recovery timeline | Planned |
+| M34 | Platform engineering | Build a self-service deployment platform | Deploy a second instance from a template and remove only that instance | [Practice](modules/M34-platform/README.md) |
+| M35 | Final production capstone | Operate and recover a complete platform | Resolve concurrent faults, verify data and publish a recovery timeline | [Practice](modules/M35-production/README.md) |
 
 **Level challenge** — Resolve multiple simultaneous failures without step-by-step instructions.
 
@@ -167,7 +167,7 @@ Treat these as early experiments. The full acceptance checks above stay open unt
 - [x] Add automatic port detection.
 - [x] Add resource limits and timeout handling.
 
-[Run P02 locally](00-start-here/06-local-runner.md) for Modules 01–04. Dashboard, incident and exam commands remain planned.
+[Run P02 locally](00-start-here/06-local-runner.md) for Modules 01–04. See the [dashboard](00-start-here/07-dashboard.md), [incident practice](incidents/README.md), [exams](exams/README.md) and [capstones](capstones/README.md).
 
 #### Week 3 — Build the dashboard
 
@@ -251,7 +251,7 @@ Weight the module score by conceptual quiz (10%), commands and configuration (15
 
 For the deployment exam, check three ready replicas, working readiness probes, continuous availability under test traffic, rollback to the earlier version and intact records.
 
-| Proposed capstone | Deliverable | Acceptance test |
+| Capstone | Deliverable | Acceptance test |
 | --- | --- | --- |
 | M15 Local release | Reproducible Compose stack | A fresh checkout serves requests and retains a task after restart |
 | M19 Repeatable deployment | Pipeline and configuration inventory | A second run makes no changes and a bad release can be reversed |

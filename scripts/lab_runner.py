@@ -33,7 +33,7 @@ def catalog():
         if meta.get("draft"):
             continue
         key = meta["id"]
-        if key in modules or not re.fullmatch(r"0[1-4]|M(?:[0-2][0-9]|3[0-3])", key):
+        if key in modules or not re.fullmatch(r"0[1-4]|M(?:[0-2][0-9]|3[0-5])", key):
             raise ValueError(f"Duplicate or unsupported lab {key}")
         if not isinstance(meta.get("title"), str) or not isinstance(meta.get("tools"), list) or not all(
             isinstance(tool, str) and re.fullmatch(r"[a-z0-9-]+", tool) for tool in meta["tools"]
@@ -87,7 +87,7 @@ def allocate(ports):
 
 def prerequisites(meta, env):
     missing = [t for t in meta["tools"] if not shutil.which(t, path=env["PATH"])]
-    if meta["id"] in ("03", "M13", "M32") and not available(["python3", "-c", "import fastapi, uvicorn"], env):
+    if meta["id"] in ("03", "M13", "M32", "M34", "M35") and not available(["python3", "-c", "import fastapi, uvicorn"], env):
         missing.append("FastAPI and Uvicorn (run ./devops setup)")
     if "docker" in meta["tools"] and not missing:
         for args in (["docker", "info"], ["docker", "compose", "version"]):
@@ -225,7 +225,7 @@ class Session:
     def snapshot(self):
         self.marker.write_text(json.dumps(dict(name=self.name, id=self.key, token=self.token,
                                                ports=self.ports)))
-        for item in ("app/persistent.py", "scripts/beginner.py", "scripts/stack_lab.py", "scripts/delivery.py",
+        for item in ("app/persistent.py", "scripts/beginner.py", "scripts/stack_lab.py", "scripts/platform_lab.py", "scripts/delivery.py",
                      "scripts/cluster.py", "app/main.py", "app/__init__.py", "app/requirements.txt",
                      ".dockerignore", "scripts/verify_tasks.py"):
             target = self.root / item
@@ -407,6 +407,11 @@ def arguments():
     commands.add_parser("prepare-recovery", help="cache the local security and database tools")
     from scripts import incidents
     incidents.arguments(commands)
+    capstone = commands.add_parser("capstone")
+    capstone.add_argument("project", choices=["M15", "M19", "M23", "M31", "M35", "all"])
+    exam = commands.add_parser("exam")
+    exam.add_argument("action", choices=["start", "progress"])
+    exam.add_argument("module", nargs="?")
     commands.add_parser("recovery-drill", help="run M28 through M31 and save inventory and recovery reports")
     commands.add_parser("prepare-observability", help="cache the monitoring stack and task instrumentation")
     commands.add_parser("observe", help="rehearse a local incident and inspect it in Grafana")
@@ -443,6 +448,10 @@ def main():
                 print(f"{key}  {meta['title']}  ({meta['timeout_seconds']}s)")
             return 0
         HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if args.command in ("capstone", "exam"):
+            from scripts import assessment
+            assessment.main(args)
+            return 0
         if args.command in ("prepare-recovery", "recovery-drill"):
             from scripts import recovery
             if args.command == "prepare-recovery":

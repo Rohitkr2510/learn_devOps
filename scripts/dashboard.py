@@ -1,4 +1,5 @@
 """Loopback-only learning service. Lab commands run through the P02 launcher."""
+from functools import lru_cache
 import hashlib
 import json
 import re
@@ -14,7 +15,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from scripts import lab_runner as runner, practice, incidents
+from scripts import lab_runner as runner, practice, incidents, assessment
 
 ROOT = runner.ROOT
 UI = ROOT / "platform/frontend/dist"
@@ -80,11 +81,23 @@ def lesson(key):
 
 
 def version(folder):
-    digest = hashlib.sha256()
+    # Avoid rereading all 40 lessons on every progress update across a WSL mount.
+    stamps = []
     for filename in (*FILES, "module.yaml"):
         path = folder / filename
-        if path.is_file():
-            digest.update(path.read_bytes())
+        try:
+            stat = path.stat()
+        except FileNotFoundError:
+            continue
+        stamps.append((path, stat.st_mtime_ns, stat.st_size, stat.st_ino))
+    return content_digest(tuple(stamps))
+
+
+@lru_cache(maxsize=128)
+def content_digest(stamps):
+    digest = hashlib.sha256()
+    for path, *_ in stamps:
+        digest.update(path.read_bytes())
     return digest.hexdigest()[:16]
 
 
@@ -206,6 +219,36 @@ def grade(key: str, task: str, data: practice.Submission):
                       VALUES(?,?,?,?,?,?)""", (key, task, data.version, result["score"],
                                                result["passed"], json.dumps(result)))
     return result
+
+
+@app.get("/api/exams")
+def exam_progress():
+    return assessment.progress()
+
+
+@app.get("/api/exams/{key}")
+def exam_form(key: str):
+    if key not in assessment.KEYS:
+        raise HTTPException(404, "Unknown exam")
+    return assessment.paper(key, runner.catalog()[key])[0]
+
+
+class ExamSubmission(BaseModel):
+    version: str = Field(max_length=16)
+    answers: dict[str, str | list[str]] = Field(max_length=6)
+
+
+@app.post("/api/exams/{key}")
+def score_exam(key: str, data: ExamSubmission):
+    if key not in assessment.KEYS:
+        raise HTTPException(404, "Unknown exam")
+    # Run resource-limited labs outside the multithreaded web server.
+    result = subprocess.run([sys.executable, "-m", "scripts.assessment", key],
+                            input=data.model_dump_json(), text=True, cwd=ROOT,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if result.returncode:
+        raise HTTPException(422, result.stdout[-500:])
+    return json.loads(result.stdout.splitlines()[-1])
 
 
 class IncidentAttempt(BaseModel):

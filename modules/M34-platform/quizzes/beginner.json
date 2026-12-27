@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why give each instance a distinct port?",
+    "choices": [
+      "Both must listen simultaneously",
+      "To share a database",
+      "To encrypt requests"
+    ],
+    "answer": 0,
+    "hint": "Create the primary",
+    "explanation": "Both must listen simultaneously. A template defines the repeatable steps for starting a service."
+  }
+]
