@@ -80,6 +80,47 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result.stdout.count("changed=0"), 2)
         self.assertIn("[PASS] Delivery rehearsal", result.stdout)
 
+    @unittest.skipUnless(os.getenv("TEST_RECOVERY") == "1", "run ./devops prepare-recovery first")
+    def test_recovery_labs(self):
+        for key, answer, wrong, proof in [
+            ("M28", "2", "3", "CycloneDX library count"),
+            ("M29", "1", "2", "Original revoked. Replacement active."),
+            ("M30", "3", "2", "Fresh restore matched all rows"),
+            ("M31", "2", "1", "Unrecovered records 0"),
+        ]:
+            with self.subTest(module=key):
+                self.cli("lab", "start", key)
+                project = "learn-devops-" + json.loads((self.root / ".session.json").read_text())["token"]
+                try:
+                    rejected = self.cli("lab", "verify", key, "--choice", wrong, code=1)
+                    self.assertIn("[RETRY]", rejected)
+                    result = self.cli("lab", "verify", key, "--choice", answer)
+                    self.assertIn(proof, result)
+                    self.assertIn("[PASS] Verified " + key, result)
+                    self.assertNotIn("PRIVATE KEY", result + rejected)
+                    if key == "M29":
+                        self.assertEqual(result.count("Restricted reader denied (403)"), 2)
+                finally:
+                    self.cli("lab", "stop", key)
+                for kind in ("container", "image", "network"):
+                    args = ["docker", kind, "ls", "-q", "--filter", "label=learn-devops.recovery=" + project]
+                    if kind == "container":
+                        args.append("-a")
+                    self.assertFalse(subprocess.check_output(args).strip())
+
+    @unittest.skipUnless(os.getenv("TEST_RECOVERY") == "1", "run ./devops prepare-recovery first")
+    def test_recovery_reports(self):
+        self.assertIn("[PASS] Recovery rehearsal", self.cli("recovery-drill"))
+        folder, = (self.home / "evidence").iterdir()
+        bill = json.loads((folder / "inventory.cdx.json").read_text())
+        result = json.loads((folder / "recovery.json").read_text())
+        self.assertEqual(bill["bomFormat"], "CycloneDX")
+        self.assertTrue(result["certificate_rotated"] and result["reader_denied"])
+        self.assertTrue(result["previous_login_rejected"] and result["replication_verified"])
+        self.assertGreater(result["recovery_seconds"], 0)
+        self.assertEqual((result["missing_after_restore"], result["unrecovered"], result["verified_rows"]),
+                         (1, 0, 3))
+
     def test_error_budget(self):
         from scripts.observability.budget import assess
 

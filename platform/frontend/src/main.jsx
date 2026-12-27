@@ -24,6 +24,7 @@ import {
   RotateCcw,
   Square,
   SquareTerminal,
+  ShieldCheck,
   Sun,
   Terminal,
   TriangleAlert,
@@ -673,9 +674,10 @@ const tracks = [
   'Delivery and automation',
   'Cloud and Kubernetes',
   'Observability and reliability',
+  'Security and recovery',
   'Original labs',
 ]
-const group = (item) => (!item?.frames ? tracks[4] : tracks[Math.max(0, item.level - 3)])
+const group = (item) => (!item?.frames ? tracks.at(-1) : tracks[Math.max(0, item.level - 3)])
 
 function App() {
   const [track, selectTrack] = useState(null)
@@ -742,9 +744,9 @@ function App() {
   for (const item of course.modules) {
     if (item.frames)
       details[item.id] = [
-        [Terminal, Terminal, Network, Box, GitBranch, Network, Activity][item.level],
+        [Terminal, Terminal, Network, Box, GitBranch, Network, Activity, ShieldCheck][item.level],
         item.challenge,
-        ['blue', 'orange', 'purple', 'teal', 'orange', 'teal', 'purple'][item.level],
+        ['blue', 'orange', 'purple', 'teal', 'orange', 'teal', 'purple', 'blue'][item.level],
       ]
   }
   const path = { ...course, modules: course.modules.filter((item) => group(item) === expanded) }

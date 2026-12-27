@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "A practice image contains a fake credential. How should you prepare a release?",
+    "choices": [
+      "Disable the detection rule",
+      "Rebuild from a clean base without the marker and rescan",
+      "Publish the flagged image unchanged"
+    ],
+    "answer": 1,
+    "hint": "Build a second image from the original clean base. The replacement file contains only an instruction to load the value at runtime.",
+    "explanation": "The launcher builds and exports two disposable Docker images. The scanner sees only a read-only practice directory and runs without a network connection. The first scan is a positive control. If it fails to find the known marker, a clean second result would prove very little."
+  }
+]

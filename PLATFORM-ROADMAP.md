@@ -4,7 +4,7 @@
 
 Development and operations (DevOps) teams build, release and maintain software together. Follow one task from a laptop to a simulated production outage. Start at M00 with no prior experience. Each row builds on the previous row. Use the proof column as an independent exercise after the guided lab.
 
-**Planning baseline** — 36 modules across nine levels. M00–M27 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
+**Planning baseline** — 36 modules across nine levels. M00–M31 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
 
 ## Existing work and stable links
 
@@ -104,10 +104,10 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 
 | Key | Topic | Guided lab | Independent proof | Status |
 | --- | --- | --- | --- | --- |
-| M28 | Development, security and operations (DevSecOps) | Secret detection, image scanning and software bills of materials (SBOMs) | Reject a synthetic secret and produce a clean image inventory after repair | Planned |
-| M29 | Identity and secrets management | OpenBao, role-based access control (RBAC) and certificate rotation | Rotate a test certificate and confirm a restricted role remains blocked | Planned |
-| M30 | Database operations | PostgreSQL backups, recovery and replication | Restore a backup to a fresh instance and compare rows with the source | Planned |
-| M31 | Disaster recovery | Restore a failed application and its data | Rebuild after simulated deletion and measure downtime and data loss | Planned |
+| M28 | Development, security and operations (DevSecOps) | Secret detection, image scanning and software bills of materials (SBOMs) | Reject a synthetic secret and produce a clean image inventory after repair | [Practice](modules/M28-supply-chain/README.md) |
+| M29 | Identity and secrets management | OpenBao, role-based access control (RBAC) and certificate rotation | Rotate a test certificate and confirm a restricted role remains blocked | [Practice](modules/M29-identity/README.md) |
+| M30 | Database operations | PostgreSQL backups, recovery and replication | Restore a backup to a fresh instance and compare rows with the source | [Practice](modules/M30-database/README.md) |
+| M31 | Disaster recovery | Restore a failed application and its data | Rebuild after simulated deletion and measure downtime and data loss | [Practice](modules/M31-disaster-recovery/README.md) |
 
 **Level challenge** — Recover from an accidental database deletion using verified backups.
 

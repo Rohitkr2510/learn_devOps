@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why repeat the reader check after rotation?",
+    "choices": [
+      "A repair could accidentally broaden permissions",
+      "Revocation always changes every role",
+      "The reader must become an administrator"
+    ],
+    "answer": 0,
+    "hint": "The authority records the old certificate as revoked. Repeat the reader check to detect permission changes.",
+    "explanation": "A repair could accidentally broaden permissions. Write a rotation checklist for a live service. Include installation of the replacement, a client connection test and an explicit retirement step. This lab verifies authority records. It does not switch a production server certificate."
+  }
+]

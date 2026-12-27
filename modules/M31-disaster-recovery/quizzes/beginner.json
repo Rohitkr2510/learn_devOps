@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What does the recovery clock measure here?",
+    "choices": [
+      "Elapsed time from simulated failure to verified records",
+      "Backup size",
+      "Certificate lifetime"
+    ],
+    "answer": 0,
+    "hint": "Save a snapshot, then record a confirmed write in a separate temporary file before the simulated outage.",
+    "explanation": "Elapsed time from simulated failure to verified records. Save a snapshot, then record a confirmed write in a separate temporary file before the simulated outage."
+  }
+]

@@ -35,7 +35,7 @@ class DashboardTests(unittest.TestCase):
     def test_only_known_lessons_and_local_actions(self):
         catalog = self.course()["modules"]
         self.assertEqual([m["id"] for m in catalog], ["01", "02", "03", "04"] +
-                         [f"M{i:02}" for i in range(28)])
+                         [f"M{i:02}" for i in range(32)])
         for module in catalog:
             files = self.client.get("/api/content/" + module["id"]).json()
             self.assertIn("## ", files["README.md"])

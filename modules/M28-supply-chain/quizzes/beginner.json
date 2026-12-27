@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why include a known fake marker?",
+    "choices": [
+      "To confirm the detection rule works",
+      "To authenticate to Docker",
+      "To make the image smaller"
+    ],
+    "answer": 0,
+    "hint": "A Trivy rule detects a deliberately fake marker in the practice settings. The scanner must reject that image first.",
+    "explanation": "To confirm the detection rule works. A Trivy rule detects a deliberately fake marker in the practice settings. The scanner must reject that image first."
+  }
+]

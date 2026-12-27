@@ -1,0 +1,44 @@
+{
+  "id": "M28",
+  "title": "Secure the task image",
+  "level": 7,
+  "prerequisites": [
+    "M27"
+  ],
+  "services": [
+    "Trivy",
+    "Docker"
+  ],
+  "challenge": "A practice image contains a fake credential. How should you prepare a release?",
+  "options": [
+    "Disable the detection rule",
+    "Rebuild from a clean base without the marker and rescan",
+    "Publish the flagged image unchanged"
+  ],
+  "frames": [
+    [
+      "Detect",
+      "Blocked synthetic secret",
+      "A Trivy rule detects a deliberately fake marker in the practice settings. The scanner must reject that image first."
+    ],
+    [
+      "Repair",
+      "COPY settings.txt /app/settings.txt",
+      "Build a second image from the original clean base. The replacement file contains only an instruction to load the value at runtime."
+    ],
+    [
+      "Inventory",
+      "CycloneDX library count",
+      "Scan the repaired archive again and check that the inventory includes FastAPI and the PostgreSQL driver psycopg."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 480,
+  "cpu_seconds": 120,
+  "memory_mib": 768
+}

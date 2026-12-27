@@ -133,3 +133,16 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **Service level indicator (SLI)** is a measurement of service quality experienced by users.
 - **Service level objective (SLO)** sets a target for an indicator over a specified window.
 - **Error budget** counts how many bad events the objective permits within its window.
+
+## Security and recovery terms
+
+- **DevSecOps (development, security and operations)** integrates security checks into building and running software.
+- **SBOM (software bill of materials)** lists software components in a package. CycloneDX is a format for exchanging that list.
+- **Trivy** is the scanner used here to detect a training marker and inventory image components.
+- **OpenBao** manages secrets and can issue and revoke practice certificates.
+- **RBAC (role-based access control)** grants permissions according to a role.
+- **Certificate rotation** replaces a certificate and retires its predecessor.
+- **Replication** copies ongoing changes from a primary database to a standby.
+- **Write journal** is a record of confirmed changes that can be replayed during recovery.
+- **RTO (recovery time objective)** is the target time to restore service after a disruption.
+- **RPO (recovery point objective)** is the maximum acceptable loss of recent history, expressed as time.

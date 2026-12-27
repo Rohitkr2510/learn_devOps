@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What distinguishes the new certificate from the original at the authority?",
+    "choices": [
+      "A new log filename",
+      "A different serial number",
+      "A restart of Docker"
+    ],
+    "answer": 1,
+    "hint": "The reader has a valid identity but receives a forbidden response when attempting issuance.",
+    "explanation": "A different serial number. The reader has a valid identity but receives a forbidden response when attempting issuance."
+  }
+]
