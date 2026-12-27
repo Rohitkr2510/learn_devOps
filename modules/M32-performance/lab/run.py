@@ -50,7 +50,9 @@ with socket.socket() as sock:
         read_task_list(time.monotonic())
         ceiling = 0
         breach = None
-        with ThreadPoolExecutor(max_workers=12) as pool:
+        # Four clients bound thread stacks under the lab memory cap.
+        # Scheduled arrivals include time waiting for a client.
+        with ThreadPoolExecutor(max_workers=4) as pool:
             for rate in (10, 20, 40):
                 start = time.monotonic() + 0.03
                 samples = sorted(pool.map(read_task_list, [start + n / rate for n in range(20)]))
