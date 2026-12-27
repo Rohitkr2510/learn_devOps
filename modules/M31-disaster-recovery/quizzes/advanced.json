@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why check for a task number before replaying?",
+    "choices": [
+      "A journal always contains every task",
+      "It extends certificate validity",
+      "Repeated recovery could create a duplicate"
+    ],
+    "answer": 2,
+    "hint": "Start the application, replay the missing entry and compare all rows through the task service. Report elapsed recovery time.",
+    "explanation": "Repeated recovery could create a duplicate. Set a practice recovery time target before running the exercise again. Compare the measured time with your target and identify which step you would investigate first. Explain how you would handle duplicate or reordered journal entries."
+  }
+]

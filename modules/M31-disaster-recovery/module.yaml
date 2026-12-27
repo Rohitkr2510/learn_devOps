@@ -1,0 +1,45 @@
+{
+  "id": "M31",
+  "title": "Rebuild the application after data loss",
+  "level": 7,
+  "prerequisites": [
+    "M30"
+  ],
+  "services": [
+    "FastAPI",
+    "PostgreSQL",
+    "practice journal"
+  ],
+  "challenge": "The backup contains two tasks. A separate journal confirms one more successful write. Which sequence recovers all acknowledged records?",
+  "options": [
+    "Restore only the snapshot",
+    "Restore the snapshot, replay the missing write once and compare all records",
+    "Launch an empty application and rely on the health check"
+  ],
+  "frames": [
+    [
+      "Record",
+      "2 saved + 1 journal entry",
+      "Save a snapshot, then record a confirmed write in a separate temporary file before the simulated outage."
+    ],
+    [
+      "Rebuild",
+      "new database · new login",
+      "Remove only the labeled practice containers. Start a fresh database, reject the previous password and restore the archive."
+    ],
+    [
+      "Recover",
+      "3 expected · 0 missing",
+      "Start the application, replay the missing entry and compare all rows through the task service. Report elapsed recovery time."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 480,
+  "cpu_seconds": 120,
+  "memory_mib": 768
+}

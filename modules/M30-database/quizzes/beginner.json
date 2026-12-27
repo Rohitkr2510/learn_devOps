@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Which copy follows changes from the primary?",
+    "choices": [
+      "Closed backup archive",
+      "Image inventory",
+      "Streaming standby"
+    ],
+    "answer": 2,
+    "hint": "Initialize a standby from the primary. Wait for streaming and confirm a later write arrives.",
+    "explanation": "Streaming standby. Initialize a standby from the primary. Wait for streaming and confirm a later write arrives."
+  }
+]

@@ -22,7 +22,9 @@ P07 adds [Cloud and Kubernetes](00-start-here/06-local-runner.md#cloud-and-kuber
 
 P08 adds [Observability and reliability](00-start-here/06-local-runner.md#observe-a-slow-task) for M24–M27. The local exercise sends 100 reads through the task proxy, checks the alert lifecycle, matches two Loki records, compares child spans in Tempo and calculates the release budget. The four lessons add 12 questions, four simulations and a dashboard evidence panel. Prepare with `./devops prepare-observability` and inspect with `./devops observe`.
 
-Next platform task is P09, covering M28–M31. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P09 adds [Security and recovery](00-start-here/06-local-runner.md#security-and-recovery) for M28–M31. Four lessons and 12 quiz questions cover image inventory, certificate rotation, streaming replication and application recovery. The end-to-end drill detected the synthetic marker, rejected the restricted reader twice and recovered three records after replaying one journal entry. Use `./devops prepare-recovery` before `./devops recovery-drill`.
+
+Next platform task is P10, covering M32–M33 and the 120-fault incident library. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

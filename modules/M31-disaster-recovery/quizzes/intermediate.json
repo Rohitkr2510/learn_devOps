@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The backup contains two tasks. A separate journal confirms one more successful write. Which sequence recovers all acknowledged records?",
+    "choices": [
+      "Restore only the snapshot",
+      "Restore the snapshot, replay the missing write once and compare all records",
+      "Launch an empty application and rely on the health check"
+    ],
+    "answer": 1,
+    "hint": "Remove only the labeled practice containers. Start a fresh database, reject the previous password and restore the archive.",
+    "explanation": "The lab sends requests to the same FastAPI task service used earlier. It stores a backup and one acknowledged write outside the temporary database. It then removes its own application and database containers. The source repository, dashboard progress and other Docker projects stay separate."
+  }
+]

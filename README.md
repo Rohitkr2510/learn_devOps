@@ -47,6 +47,12 @@ In **Observability and reliability**, follow one incident through [M24 metrics](
 
 Use the [monitoring setup guide](00-start-here/06-local-runner.md#observe-a-slow-task) to open the local Grafana dashboard. The exercise runs separately from the Kubernetes path. Docker is sufficient for the monitoring services.
 
+## Secure and recover the task service
+
+Choose **Security and recovery** to [inspect an image](modules/M28-supply-chain/README.md), [rotate a practice certificate](modules/M29-identity/README.md), [test a PostgreSQL restore](modules/M30-database/README.md) and [recover after deletion](modules/M31-disaster-recovery/README.md).
+
+For a single end-to-end exercise, follow the [recovery rehearsal](00-start-here/06-local-runner.md#security-and-recovery). It uses the repaired task image, disposable identities and temporary databases. It saves a component inventory and recovery results on your computer.
+
 ## Try the local lab runner
 
 In Bash from the repository root, use Python 3.12 or newer. On Windows, run these commands in Ubuntu under Windows Subsystem for Linux 2 (WSL2).

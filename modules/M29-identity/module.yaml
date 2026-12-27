@@ -1,0 +1,43 @@
+{
+  "id": "M29",
+  "title": "Rotate a service certificate",
+  "level": 7,
+  "prerequisites": [
+    "M28"
+  ],
+  "services": [
+    "OpenBao"
+  ],
+  "challenge": "The task service needs a replacement certificate. Which action keeps the reader restricted?",
+  "options": [
+    "Issue with the issuer role, verify the new serial and revoke the old certificate",
+    "Keep the original certificate and call it rotated",
+    "Give the reader permission to issue certificates"
+  ],
+  "frames": [
+    [
+      "Authorize",
+      "reader → 403",
+      "The reader has a valid identity but receives a forbidden response when attempting issuance."
+    ],
+    [
+      "Rotate",
+      "tasks.test → new serial",
+      "The issuer requests a new short-lived certificate for the same practice name. Its serial number must change."
+    ],
+    [
+      "Verify",
+      "old revoked · new active",
+      "The authority records the old certificate as revoked. Repeat the reader check to detect permission changes."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3",
+    "docker"
+  ],
+  "ports": [],
+  "timeout_seconds": 480,
+  "cpu_seconds": 120,
+  "memory_mib": 768
+}

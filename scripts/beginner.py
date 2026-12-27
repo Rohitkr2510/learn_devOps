@@ -46,6 +46,13 @@ def cleanup():
 
 
 if __name__ == "__main__":
+    recovery_lab = None
+    if LAB.parent.name[:3] in ("M28", "M29", "M30", "M31"):
+        sys.path.insert(0, str(ROOT))
+        from scripts.recovery import Lab
+        recovery_lab = Lab(PROJECT)
+        if sys.argv[1:] == ["cleanup"] and "PROJECT" in os.environ:
+            recovery_lab.cleanup()
     if LAB.parent.name[:3] in ("M24", "M25", "M26", "M27"):
         sys.path.insert(0, str(ROOT))
         if sys.argv[1:] == ["cleanup"] and "PROJECT" in os.environ:
@@ -92,6 +99,8 @@ if __name__ == "__main__":
             else:
                 runpy.run_path(str(LAB / "run.py"), init_globals={"choice": int(sys.argv[1]), "artifacts": {}})
         finally:
+            if recovery_lab:
+                recovery_lab.cleanup()
             if docker:
                 cleanup()
     print("[PASS]", "Delivery rehearsal" if release_drill else LAB.parent.name[:3])

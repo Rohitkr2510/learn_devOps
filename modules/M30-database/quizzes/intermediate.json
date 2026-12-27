@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Three records appear on the standby. What would prove the backup is usable?",
+    "choices": [
+      "Trust the replica without restoring",
+      "Compare only the number of rows",
+      "Restore into a fresh database and compare every ordered record"
+    ],
+    "answer": 2,
+    "hint": "Create a separate archive of the task database in the temporary workspace.",
+    "explanation": "The exercise creates a primary database, a read-only standby and a separate restore destination on a private network. A restricted replication login initializes the standby. A third task is inserted after streaming starts. Seeing that task on the standby proves that it followed a later change."
+  }
+]

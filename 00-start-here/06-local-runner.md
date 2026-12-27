@@ -11,7 +11,7 @@ Use Bash in the repository root on Linux or macOS. On Windows, open Ubuntu under
 ./devops doctor
 ```
 
-The first four entries should look like this. The expanded path continues from M00 to M27.
+The first four entries should look like this. The expanded path continues from M00 to M31.
 
 ```text
 01  Linux and shell  (30s)
@@ -161,3 +161,38 @@ In the terminal look for `SlowTask firing`, then `SlowTask cleared`. Copy the fi
 Start with `./devops lab start M24` and read the three choices. Replace N in `./devops lab verify M24 --choice N` with your answer. Expect the incident report followed by `[PASS] Verified M24` or a retry hint. Use `./devops lab stop M24` to close the session. Substitute M25, M26 or M27 for the other exercises.
 
 Each verification runs a fresh incident inside an isolated Compose network without publishing a browser port. To compare signals, use the same run's report. Trace identifiers differ between runs. Start the dashboard to record progress. If startup fails, check Docker resources and rerun preparation. If you interrupt verification, stop the same session before starting another.
+
+## Security and recovery
+
+Use Bash at the repository root with Python 3.12 or newer and Docker running. On Windows use Ubuntu in Windows Subsystem for Linux. Start Docker Desktop with Ubuntu integration. On macOS or Linux open Bash. Keep these exercises on a local practice machine. They require no cloud login, personal keys or existing database.
+
+### Prepare the tools once
+
+```bash
+./devops prepare-recovery
+```
+
+Expect `[PASS] Recovery tools ready`. The first run downloads OpenBao, Trivy and PostgreSQL and builds the task image with its database client. Run preparation again after changing the application or clearing the Docker cache. The experiments use local images, isolated networks and disposable data. OpenBao runs in development mode for this exercise only.
+
+### Verify one prediction
+
+Run `./devops lab start M28`. Expect three choices and a workspace path. Replace N in `./devops lab verify M28 --choice N` with your prediction. A successful attempt shows `Blocked synthetic secret`, the library count and `[PASS] Verified M28`. Use `./devops lab stop M28` to remove that session. The same commands work with M29, M30 or M31. After an interruption, stop the same named session to clean up remaining labeled resources.
+
+### Rehearse a complete recovery
+
+```bash
+./devops recovery-drill
+```
+
+Look for `[PASS] Recovery rehearsal` and the printed reports directory. The command works from the repository root and creates a new project for each run. It exercises the repaired image and uses only generated test identities. The certificate drill checks issuance and revocation in OpenBao. The database drill independently tests a replacement login. No certificate is installed on your machine.
+
+| Evidence | What to look for |
+| --- | --- |
+| Image inventory | The marker is rejected before a clean rebuild. Open `inventory.cdx.json` to inspect the CycloneDX software bill of materials. |
+| Access control | The reader receives a forbidden response twice. The first certificate is revoked and the replacement remains active. |
+| Database restore | A standby follows a new write. A separate database restored from the archive matches every row. |
+| Application recovery | The snapshot is one row short. Replaying the confirmed journal entry recovers the final row. |
+
+Open `recovery.json` in the printed folder. Expect `verified_rows` of 3, `missing_after_restore` of 1 and `unrecovered` of 0. The elapsed time varies with your computer. The timer starts before practice containers are removed and ends after checking the rebuilt service. These measurements cover a small local exercise. They do not predict a production outage duration.
+
+The rehearsal deletes the temporary archive, practice databases and journal on normal exit. It keeps the two reports and the prepared tool images. The reports contain inventory metadata and recovery evidence. They do not include issued private keys or database passwords. Dashboard progress is tracked separately.

@@ -6,6 +6,23 @@ test.skip(!base, 'Use a disposable dashboard profile')
 test('beginner path, retry and progress', async ({ page }) => {
   const click = (name) => page.getByRole('button', { name, exact: true }).click()
   await page.goto(base)
+  await click('Security and recovery')
+  await expect(page.locator('.cards .card')).toHaveCount(4)
+  if (process.env.TEST_RECOVERY === '1') {
+    test.setTimeout(240000)
+    await page.locator('.cards .card').last().click()
+    await click('Lab')
+    await click('Start lab')
+    await page
+      .getByLabel('Restore the snapshot, replay the missing write once and compare all records')
+      .check()
+    await click('Verify')
+    await expect(page.getByText(/Unrecovered records 0/)).toBeVisible({ timeout: 120000 })
+    await click('Stop')
+    await click('Confirm stop')
+    await expect(page.getByRole('button', { name: 'Start lab' })).toBeEnabled()
+    await page.getByRole('link', { name: 'Overview' }).click()
+  }
   await click('Observability and reliability')
   await expect(page.locator('.cards .card')).toHaveCount(4)
   if (process.env.TEST_OBSERVABILITY === '1') {

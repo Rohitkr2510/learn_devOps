@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The task service needs a replacement certificate. Which action keeps the reader restricted?",
+    "choices": [
+      "Issue with the issuer role, verify the new serial and revoke the old certificate",
+      "Keep the original certificate and call it rotated",
+      "Give the reader permission to issue certificates"
+    ],
+    "answer": 0,
+    "hint": "The issuer requests a new short-lived certificate for the same practice name. Its serial number must change.",
+    "explanation": "This lab runs a temporary OpenBao development server inside a network-isolated container. Its short-lived issuer and reader tokens are generated for this run. The reader can read the public authority certificate. The issuer can request a certificate only through the configured role. No private keys or access tokens belong in your evidence."
+  }
+]

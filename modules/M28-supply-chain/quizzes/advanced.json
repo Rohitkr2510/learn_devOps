@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Can a clean secret scan prove that every dependency is safe?",
+    "choices": [
+      "Yes, all packages are patched automatically",
+      "Yes, the inventory blocks all defects",
+      "No, inventory and secret checks answer different questions"
+    ],
+    "answer": 2,
+    "hint": "Scan the repaired archive again and check that the inventory includes FastAPI and the PostgreSQL driver psycopg.",
+    "explanation": "No, inventory and secret checks answer different questions. Explain why deleting a sensitive file in a later image layer would be insufficient. For a real exposed credential, start by revoking or rotating it through your organization’s incident process."
+  }
+]
