@@ -1,0 +1,43 @@
+{
+  "id": "M33",
+  "title": "Chaos engineering and resilience testing",
+  "level": 8,
+  "prerequisites": [
+    "M32"
+  ],
+  "services": [
+    "Worker",
+    "SQLite"
+  ],
+  "challenge": "A worker stops midway through a write. Which observation proves recovery here?",
+  "options": [
+    "A replacement process started",
+    "The queue looks empty",
+    "Every original task has one matching result after redelivery"
+  ],
+  "frames": [
+    [
+      "Queue tasks",
+      "pending = 6",
+      "A worker processes jobs from a waiting list called a queue."
+    ],
+    [
+      "Interrupt a write",
+      "insert → stop → rollback",
+      "A transaction groups changes so an interruption before commit leaves no partial result."
+    ],
+    [
+      "Restart and repeat",
+      "6 tasks → 6 distinct results",
+      "A unique task number makes redelivery safe. Compare titles and counts after a second run."
+    ]
+  ],
+  "tools": [
+    "bash",
+    "python3"
+  ],
+  "ports": [],
+  "timeout_seconds": 480,
+  "cpu_seconds": 120,
+  "memory_mib": 768
+}

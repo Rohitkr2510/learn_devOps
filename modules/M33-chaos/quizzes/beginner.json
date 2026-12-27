@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What does a worker consume?",
+    "choices": [
+      "Traffic graphs",
+      "Queued jobs",
+      "Monitor colors"
+    ],
+    "answer": 1,
+    "hint": "A worker processes jobs from a waiting list called a queue.",
+    "explanation": "Queued jobs. A worker processes jobs from a waiting list called a queue."
+  }
+]

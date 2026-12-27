@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why try the same jobs twice?",
+    "choices": [
+      "Detect duplicate effects",
+      "Erase earlier results",
+      "Increase network bandwidth"
+    ],
+    "answer": 0,
+    "hint": "A unique task number makes redelivery safe. Compare titles and counts after a second run.",
+    "explanation": "Detect duplicate effects. Consider an email sent before commit. A rollback cannot recall it. Design a recipient that remembers previously processed task numbers."
+  }
+]

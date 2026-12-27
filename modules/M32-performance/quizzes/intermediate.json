@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "The 95th percentile exceeds 150 milliseconds. What should you use for a first capacity estimate?",
+    "choices": [
+      "The fastest single response",
+      "The highest tested rate that still meets the target",
+      "The first rate above the limit"
+    ],
+    "answer": 1,
+    "hint": "The 95th percentile (p95) includes waiting behind earlier requests.",
+    "explanation": "The lab adds a 40 millisecond delay in a single lane in front of the real task service. Even without other costs this lane can admit only about 25 requests per second. Timing starts at the planned arrival so late starts count. Short samples estimate a boundary on this machine only."
+  }
+]

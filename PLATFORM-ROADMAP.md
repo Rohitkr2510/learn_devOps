@@ -4,7 +4,7 @@
 
 Development and operations (DevOps) teams build, release and maintain software together. Follow one task from a laptop to a simulated production outage. Start at M00 with no prior experience. Each row builds on the previous row. Use the proof column as an independent exercise after the guided lab.
 
-**Planning baseline** — 36 modules across nine levels. M00–M31 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
+**Planning baseline** — 36 modules across nine levels. M00–M33 are available for guided practice. These links indicate implementation. Full certification is tracked separately. Existing lessons remain available. When a module passes the [release checks](#module-release-checks), replace the status with a link to the verification results and update the two trackers above.
 
 ## Existing work and stable links
 
@@ -115,8 +115,8 @@ Use M-prefixed keys in future learning paths and saved progress. Keep the origin
 
 | Key | Topic | Guided lab | Independent proof | Status |
 | --- | --- | --- | --- | --- |
-| M32 | Performance engineering | Load testing and capacity planning | Identify the traffic rate where response times exceed the target | Planned |
-| M33 | Chaos engineering | Controlled dependency and service failures | Stop a disposable worker and prove queued tasks finish once after restart | Planned |
+| M32 | Performance engineering | Load testing and capacity planning | Identify the traffic rate where response times exceed the target | [Practice](modules/M32-performance/README.md) |
+| M33 | Chaos engineering | Controlled dependency and service failures | Stop a disposable worker and prove queued tasks finish once after restart | [Practice](modules/M33-chaos/README.md) |
 | M34 | Platform engineering | Build a self-service deployment platform | Deploy a second instance from a template and remove only that instance | Planned |
 | M35 | Final production capstone | Operate and recover a complete platform | Resolve concurrent faults, verify data and publish a recovery timeline | Planned |
 
@@ -241,7 +241,7 @@ Start with the Task and Notes API and add persistent PostgreSQL storage in M13. 
 | Combined production failures | 5 |
 | **Total** | **120** |
 
-Start with INC-001, a 20-minute high-priority outage after a Compose deployment. Every request returns HTTP 502 Bad Gateway. Provide a lab terminal, logs, configuration, monitoring and deployment history. Ask learners to assess impact, gather evidence, restore service, verify records and write a cause and prevention note.
+Open the [incident practice guide](incidents/README.md). Start with INC-001, a 20-minute high-priority outage after a Compose deployment. Every request returns HTTP 502 Bad Gateway. Provide a lab terminal, logs, configuration, monitoring and deployment history. Ask learners to assess impact, gather evidence, restore service, verify records and write a cause and prevention note.
 
 Score each incident out of 100 points. Award 20 for diagnosis, 30 for restoration, 15 for preserving data, 15 for verification, 10 for root cause and 10 for prevention. Automate observable checks and publish a rubric for written reasoning. Progress from a known fault with hints to an unknown fault, related failures, intermittent symptoms and a timed business scenario.
 

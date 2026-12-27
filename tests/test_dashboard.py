@@ -32,10 +32,20 @@ class DashboardTests(unittest.TestCase):
     def course(self):
         return self.client.get("/api/course").json()
 
+    def test_incident(self):
+        self.assertEqual(len(self.client.get("/api/incidents").json()), 120)
+        path = "incidents/INC-001"
+        names = ["upstream_port"]
+        fields = dict(diagnosis=names, repairs=names, verify=True, cause="port", prevention="probe")
+        self.assertEqual(self.post(path, **fields, score=100)["score"], 80)
+        self.assertEqual(self.client.get("/api/" + path).json()["previous"]["score"], 80)
+        fields["repairs"] = ["unknown"]
+        self.assertEqual(self.client.post("/api/" + path, headers=self.headers, json=fields).status_code, 422)
+
     def test_only_known_lessons_and_local_actions(self):
         catalog = self.course()["modules"]
         self.assertEqual([m["id"] for m in catalog], ["01", "02", "03", "04"] +
-                         [f"M{i:02}" for i in range(32)])
+                         [f"M{i:02}" for i in range(34)])
         for module in catalog:
             files = self.client.get("/api/content/" + module["id"]).json()
             self.assertIn("## ", files["README.md"])

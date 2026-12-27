@@ -1,0 +1,48 @@
+.drills {
+  overflow-wrap: anywhere;
+}
+.drills .evidence-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+.drills :is(input:not([type='checkbox']), textarea, select) {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+.drills textarea {
+  display: block;
+  min-height: 6rem;
+  margin-top: 0.5rem;
+}
+.drills table {
+  width: 100%;
+  text-align: left;
+  table-layout: fixed;
+}
+.drills :is(td, th) {
+  padding: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.drills label {
+  display: block;
+  margin: 0.9rem 0;
+}
+.drills .panel {
+  min-width: 0;
+  padding: 1.2rem;
+  margin-top: 0.8rem;
+}
+.drills legend {
+  font-weight: 700;
+}
+.drills summary {
+  cursor: pointer;
+  color: var(--accent);
+}

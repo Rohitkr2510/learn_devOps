@@ -146,3 +146,10 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **Write journal** is a record of confirmed changes that can be replayed during recovery.
 - **RTO (recovery time objective)** is the target time to restore service after a disruption.
 - **RPO (recovery point objective)** is the maximum acceptable loss of recent history, expressed as time.
+
+## Performance and resilience terms
+
+- **p95** means the 95th percentile. At least 95 percent of observations are at or below this value.
+- **ms** means milliseconds. One second contains 1,000 milliseconds.
+- **Redelivery** means offering a job again when its earlier completion is uncertain.
+- **Fault injection** deliberately introduces a controlled failure to observe recovery.

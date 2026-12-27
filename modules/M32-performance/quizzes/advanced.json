@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Why reserve room below measured capacity?",
+    "choices": [
+      "It eliminates errors",
+      "It guarantees identical timings",
+      "Bursts can build a queue"
+    ],
+    "answer": 2,
+    "hint": "If 20 passes and 40 fails, reserving 20 percent of 20 gives a planning rate of 16 requests per second.",
+    "explanation": "Bursts can build a queue. Try an extra step of 25 in a private copy. Explain how a longer burst can change the result near saturation."
+  }
+]
