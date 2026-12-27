@@ -74,7 +74,7 @@ def request(port, path, body=None):
         client.close()
 
 
-def deployment(config, name, root):
+def deployment(config, name, root, drill=None):
     # No browser-provided strings become commands, paths or arbitrary upstream addresses.
     endpoint = config["host"] + ":" + config["port"]
     if endpoint == "127.0.0.1:8080":
@@ -98,6 +98,8 @@ def deployment(config, name, root):
         status, body = request(port, "/health")
         checks = [(status == 200 and json.loads(body).get("status") == "ok",
                    f"GET /health → {status} through {endpoint}")]
+        if drill and checks[0][0]:
+            return drill(compose, port, nginx, root)
         if "restore" not in config:
             return checks
         checks.append((request(port, "/secret")[0] == 403, "Private route must return 403"))

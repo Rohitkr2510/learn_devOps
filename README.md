@@ -49,6 +49,8 @@ Use the [monitoring setup guide](00-start-here/06-local-runner.md#observe-a-slow
 
 ## Secure and recover the task service
 
+Choose **Performance and chaos** to [measure capacity](modules/M32-performance/README.md) and [interrupt a worker](modules/M33-chaos/README.md). Open **Incidents** to [practice 120 simulations](incidents/README.md) or rehearse a live Docker outage from Bash.
+
 Choose **Security and recovery** to [inspect an image](modules/M28-supply-chain/README.md), [rotate a practice certificate](modules/M29-identity/README.md), [test a PostgreSQL restore](modules/M30-database/README.md) and [recover after deletion](modules/M31-disaster-recovery/README.md).
 
 For a single end-to-end exercise, follow the [recovery rehearsal](00-start-here/06-local-runner.md#security-and-recovery). It uses the repaired task image, disposable identities and temporary databases. It saves a component inventory and recovery results on your computer.

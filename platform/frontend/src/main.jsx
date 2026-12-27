@@ -60,7 +60,9 @@ const tabs = {
   help: [Wrench, 'Troubleshooting'],
 }
 const moduleTabs = (m) => Object.entries(tabs).filter(([id]) => id !== 'pilot' || m.id === '04')
+import Incidents from './Incidents'
 const pages = {
+  incidents: [Activity, 'Incidents'],
   overview: [LayoutDashboard, 'Overview'],
   curriculum: [ListTree, 'Curriculum'],
   activity: [Activity, 'Lab activity'],
@@ -675,6 +677,7 @@ const tracks = [
   'Cloud and Kubernetes',
   'Observability and reliability',
   'Security and recovery',
+  'Performance and chaos',
   'Original labs',
 ]
 const group = (item) => (!item?.frames ? tracks.at(-1) : tracks[Math.max(0, item.level - 3)])
@@ -744,9 +747,9 @@ function App() {
   for (const item of course.modules) {
     if (item.frames)
       details[item.id] = [
-        [Terminal, Terminal, Network, Box, GitBranch, Network, Activity, ShieldCheck][item.level],
+        [Terminal, Terminal, Network, Box, GitBranch, Network, Activity, ShieldCheck, Activity][item.level],
         item.challenge,
-        ['blue', 'orange', 'purple', 'teal', 'orange', 'teal', 'purple', 'blue'][item.level],
+        ['blue', 'orange', 'purple', 'teal', 'orange', 'teal', 'purple', 'blue', 'teal'][item.level],
       ]
   }
   const path = { ...course, modules: course.modules.filter((item) => group(item) === expanded) }
@@ -754,7 +757,7 @@ function App() {
     <>
       <Header page={page} theme={theme} toggle={toggle} />
       <main className="wrap">
-        {!m && page !== 'activity' && (
+        {!m && page !== 'activity' && page !== 'incidents' && (
           <div className="row" style={{ marginBottom: '1.4rem' }}>
             {tracks.map((value) => (
               <button
@@ -788,6 +791,8 @@ function App() {
             run={run}
             refresh={refresh}
           />
+        ) : page === 'incidents' ? (
+          <Incidents api={api} />
         ) : page === 'curriculum' ? (
           <Curriculum course={path} open={open} />
         ) : page === 'activity' ? (

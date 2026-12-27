@@ -28,6 +28,14 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result.returncode, code, result.stdout)
         return result.stdout
 
+    def test_capacity_and_chaos(self):
+        for key, answer, marker in (("M32", "2", "First breach"), ("M33", "3", "Committed 6 | pending 0")):
+            self.cli("lab", "start", key)
+            self.assertIn("[RETRY]", self.cli("lab", "verify", key, "--choice", "1", code=1))
+            self.assertIn(marker, self.cli("lab", "verify", key, "--choice", answer))
+            self.cli("lab", "stop", key)
+            self.assertFalse(self.root.exists())
+
     def test_beginner_path(self):
         for index, solution in enumerate("2312312312312312"):
             key = f"M{index:02}"

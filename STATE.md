@@ -24,7 +24,9 @@ P08 adds [Observability and reliability](00-start-here/06-local-runner.md#observ
 
 P09 adds [Security and recovery](00-start-here/06-local-runner.md#security-and-recovery) for M28–M31. Four lessons and 12 quiz questions cover image inventory, certificate rotation, streaming replication and application recovery. The end-to-end drill detected the synthetic marker, rejected the restricted reader twice and recovered three records after replaying one journal entry. Use `./devops prepare-recovery` before `./devops recovery-drill`.
 
-Next platform task is P10, covering M32–M33 and the 120-fault incident library. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
+P10 adds M32 and M33 with six quiz questions and [120 incident simulations](incidents/README.md). In Ubuntu on Windows the load test first exceeded 150 milliseconds at 40 requests per second. The worker saved six distinct results after redelivery. All 120 recovery and interruption checks passed. Live Docker INC-001 produced three 502 responses, recovered the original task and passed cleanup in both modes.
+
+Next platform task is P11, covering M34–M35, five capstones and independent exams. Keep Phase 4 automation independent and retain the planned Phase 5 lesson mapping to M16–M17.
 
 ## Current Phase
 

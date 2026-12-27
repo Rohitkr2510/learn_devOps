@@ -16,7 +16,7 @@ Milestone tracker (GSD-style persistent roadmap) for `learn_devOps`.
 - [x] P07 — Verify local [access policy](modules/M20-cloud/README.md), pod replacement, persistent storage and [GitOps recovery](modules/M23-gitops/README.md) in disposable labs.
 - [x] P08 — Correlate a [slow-task alert](modules/M24-metrics/README.md) with logs and traces, measure recovery and make a [release decision](modules/M27-reliability/README.md).
 - [x] P09 — Verify [image inventory](modules/M28-supply-chain/README.md), role restrictions and certificate rotation, database replication and [application recovery](modules/M31-disaster-recovery/README.md).
-- [ ] P10 — Deliver M32–M33 and the 120-fault incident library.
+- [x] P10 — Measure capacity in M32, interrupt a worker in M33 and replay the [120 incident simulations](incidents/README.md).
 - [ ] Deliver M34–M35 in the remaining platform milestones.
 - [ ] Verify exams, capstones and disconnected installation in P11–P12.
 

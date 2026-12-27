@@ -1,0 +1,611 @@
+[
+  {
+    "id": "INC-061",
+    "category": "Infrastructure as Code",
+    "impact": "Resources appear in the wrong practice region",
+    "key": "region_input",
+    "healthy": "local-east",
+    "broken": "local-west",
+    "log": "Environment override points west",
+    "repair": "Apply the approved region variable"
+  },
+  {
+    "id": "INC-062",
+    "category": "Infrastructure as Code",
+    "impact": "Web machines skip configuration",
+    "key": "inventory_group",
+    "healthy": "web",
+    "broken": "workers",
+    "log": "Play targets only the worker group",
+    "repair": "Correct the play inventory group"
+  },
+  {
+    "id": "INC-063",
+    "category": "Infrastructure as Code",
+    "impact": "Each run adds a duplicate setting",
+    "key": "configuration_mode",
+    "healthy": "copy",
+    "broken": "append",
+    "log": "Second configuration run reports changes",
+    "repair": "Declare the complete file content once"
+  },
+  {
+    "id": "INC-064",
+    "category": "Infrastructure as Code",
+    "impact": "Provisioning fails on a fresh workspace",
+    "key": "resource_order",
+    "healthy": "network-first",
+    "broken": "service-first",
+    "log": "Service references an unavailable network",
+    "repair": "Express the network dependency"
+  },
+  {
+    "id": "INC-065",
+    "category": "Infrastructure as Code",
+    "impact": "A plan would discard a data volume",
+    "key": "storage_policy",
+    "healthy": "retain",
+    "broken": "replace",
+    "log": "Volume marked for replacement",
+    "repair": "Preserve the data resource and review the plan"
+  },
+  {
+    "id": "INC-066",
+    "category": "Kubernetes",
+    "impact": "A pod stays Pending with idle nodes",
+    "key": "node_selector",
+    "healthy": "general",
+    "broken": "absent",
+    "log": "No node matches the pool selector",
+    "repair": "Use an existing node pool label"
+  },
+  {
+    "id": "INC-067",
+    "category": "Kubernetes",
+    "impact": "The scheduler refuses a new workload",
+    "key": "cpu_request_milli",
+    "healthy": "250",
+    "broken": "64000",
+    "log": "Requested processor capacity exceeds every node",
+    "repair": "Right-size the processor request"
+  },
+  {
+    "id": "INC-068",
+    "category": "Kubernetes",
+    "impact": "A pod is killed during startup",
+    "key": "memory_limit_mib",
+    "healthy": "256",
+    "broken": "24",
+    "log": "Container terminated for exceeding memory",
+    "repair": "Restore the verified pod memory limit",
+    "intermittent": true
+  },
+  {
+    "id": "INC-069",
+    "category": "Kubernetes",
+    "impact": "A rollout stalls before the process starts",
+    "key": "pull_tag",
+    "healthy": "stable",
+    "broken": "missing",
+    "log": "ImagePullBackOff on an unpublished version",
+    "repair": "Restore the available image version"
+  },
+  {
+    "id": "INC-070",
+    "category": "Kubernetes",
+    "impact": "A Service has no endpoints",
+    "key": "service_selector",
+    "healthy": "tasks",
+    "broken": "jobs",
+    "log": "Service labels match no task pods",
+    "repair": "Match the Service selector to pod labels"
+  },
+  {
+    "id": "INC-071",
+    "category": "Kubernetes",
+    "impact": "Cluster requests get connection refused",
+    "key": "target_port",
+    "healthy": "8000",
+    "broken": "8080",
+    "log": "Service target and container port disagree",
+    "repair": "Send Service traffic to the application port"
+  },
+  {
+    "id": "INC-072",
+    "category": "Kubernetes",
+    "impact": "New copies never receive traffic",
+    "key": "readiness_route",
+    "healthy": "/health",
+    "broken": "/status",
+    "log": "Readiness check returns 404",
+    "repair": "Probe the implemented health route"
+  },
+  {
+    "id": "INC-073",
+    "category": "Kubernetes",
+    "impact": "The pod restarts before initialization finishes",
+    "key": "liveness_delay",
+    "healthy": "30",
+    "broken": "0",
+    "log": "Liveness checks start during initialization",
+    "repair": "Allow the startup interval before liveness checks",
+    "intermittent": true
+  },
+  {
+    "id": "INC-074",
+    "category": "Kubernetes",
+    "impact": "Storage provisioning stalls",
+    "key": "claim_class",
+    "healthy": "standard",
+    "broken": "missing",
+    "log": "Requested storage class is unavailable",
+    "repair": "Select the local storage class"
+  },
+  {
+    "id": "INC-075",
+    "category": "Kubernetes",
+    "impact": "Data mount cannot attach",
+    "key": "claim_reference",
+    "healthy": "records",
+    "broken": "record",
+    "log": "Named claim was not found",
+    "repair": "Reference the existing records claim"
+  },
+  {
+    "id": "INC-076",
+    "category": "Kubernetes",
+    "impact": "A release is invisible to its Service",
+    "key": "namespace",
+    "healthy": "tasks",
+    "broken": "default",
+    "log": "Deployment and Service are in separate namespaces",
+    "repair": "Deploy to the task namespace"
+  },
+  {
+    "id": "INC-077",
+    "category": "Kubernetes",
+    "impact": "New pods use default storage",
+    "key": "config_key",
+    "healthy": "TASK_STORE",
+    "broken": "TASK_STORAGE",
+    "log": "Expected configuration key missing",
+    "repair": "Restore the expected storage key"
+  },
+  {
+    "id": "INC-078",
+    "category": "Kubernetes",
+    "impact": "A rolling update cannot add a new copy",
+    "key": "rollout_surge",
+    "healthy": "1",
+    "broken": "0",
+    "log": "No surge allowed while unavailable count is zero",
+    "repair": "Permit one temporary extra copy"
+  },
+  {
+    "id": "INC-079",
+    "category": "Kubernetes",
+    "impact": "Scaling stops at one replica under load",
+    "key": "autoscale_max",
+    "healthy": "6",
+    "broken": "1",
+    "log": "Autoscaler ceiling reached",
+    "repair": "Restore the tested replica ceiling",
+    "intermittent": true
+  },
+  {
+    "id": "INC-080",
+    "category": "Kubernetes",
+    "impact": "Planned maintenance cannot drain a node",
+    "key": "disruption_min",
+    "healthy": "1",
+    "broken": "3",
+    "log": "Disruption policy requires more pods than exist",
+    "repair": "Align minimum availability with healthy copies"
+  },
+  {
+    "id": "INC-081",
+    "category": "Kubernetes",
+    "impact": "Dedicated workers remain unscheduled",
+    "key": "toleration",
+    "healthy": "batch",
+    "broken": "none",
+    "log": "Worker lacks the batch pool toleration",
+    "repair": "Restore the approved workload toleration"
+  },
+  {
+    "id": "INC-082",
+    "category": "Kubernetes",
+    "impact": "GitOps cannot render templates",
+    "key": "chart_path",
+    "healthy": "chart",
+    "broken": "charts",
+    "log": "Chart path missing in the selected revision",
+    "repair": "Select the tracked chart directory"
+  },
+  {
+    "id": "INC-083",
+    "category": "Kubernetes",
+    "impact": "A live image change persists",
+    "key": "sync_policy",
+    "healthy": "self-heal",
+    "broken": "manual",
+    "log": "Automatic reconciliation is disabled",
+    "repair": "Re-enable automatic drift repair"
+  },
+  {
+    "id": "INC-084",
+    "category": "Kubernetes",
+    "impact": "Initial comparison fails on a new cluster",
+    "key": "repo_ready",
+    "healthy": "yes",
+    "broken": "no",
+    "log": "Repository service not ready during sync",
+    "repair": "Wait for repository readiness before applying"
+  },
+  {
+    "id": "INC-085",
+    "category": "Kubernetes",
+    "impact": "The controller refuses the application",
+    "key": "project_scope",
+    "healthy": "training",
+    "broken": "missing",
+    "log": "Referenced project does not exist",
+    "repair": "Create the restricted training project first"
+  },
+  {
+    "id": "INC-086",
+    "category": "Database",
+    "impact": "Connections queue during task reads",
+    "key": "pool_slots",
+    "healthy": "20",
+    "broken": "1",
+    "log": "Connection pool exhausted",
+    "repair": "Restore the bounded pool capacity",
+    "intermittent": true
+  },
+  {
+    "id": "INC-087",
+    "category": "Database",
+    "impact": "New requests fail on a missing column",
+    "key": "schema_version",
+    "healthy": "3",
+    "broken": "2",
+    "log": "Application expects schema version 3",
+    "repair": "Apply the reviewed compatible migration"
+  },
+  {
+    "id": "INC-088",
+    "category": "Database",
+    "impact": "Task search slows as rows accumulate",
+    "key": "query_index",
+    "healthy": "present",
+    "broken": "missing",
+    "log": "Full scan replaces indexed lookup",
+    "repair": "Restore the task lookup index"
+  },
+  {
+    "id": "INC-089",
+    "category": "Database",
+    "impact": "Recently written tasks disappear on reads",
+    "key": "standby_lag_seconds",
+    "healthy": "1",
+    "broken": "180",
+    "log": "Standby replay is behind the primary",
+    "repair": "Restore streaming and wait for catch-up",
+    "intermittent": true
+  },
+  {
+    "id": "INC-090",
+    "category": "Database",
+    "impact": "Updates wait behind an old transaction",
+    "key": "transaction_age_seconds",
+    "healthy": "2",
+    "broken": "600",
+    "log": "Long transaction holds a write lock",
+    "repair": "Finish the stalled practice transaction",
+    "intermittent": true
+  },
+  {
+    "id": "INC-091",
+    "category": "Database",
+    "impact": "New tasks collide with restored records",
+    "key": "sequence_next",
+    "healthy": "4",
+    "broken": "1",
+    "log": "Sequence overlaps existing identifiers",
+    "repair": "Advance the sequence beyond restored keys"
+  },
+  {
+    "id": "INC-092",
+    "category": "Database",
+    "impact": "Database archiving stalls",
+    "key": "archive_space_mib",
+    "healthy": "512",
+    "broken": "0",
+    "log": "Archive destination is full",
+    "repair": "Restore archive space and confirm writes"
+  },
+  {
+    "id": "INC-093",
+    "category": "Database",
+    "impact": "Task creation reports a read-only error",
+    "key": "read_target",
+    "healthy": "primary",
+    "broken": "standby",
+    "log": "Writes routed to the standby",
+    "repair": "Send mutations to the writable primary"
+  },
+  {
+    "id": "INC-094",
+    "category": "Database",
+    "impact": "A clean restore fails on permissions",
+    "key": "backup_owner",
+    "healthy": "learner",
+    "broken": "retired",
+    "log": "Archive references a missing owner",
+    "repair": "Restore with the destination owner"
+  },
+  {
+    "id": "INC-095",
+    "category": "Database",
+    "impact": "Normal searches are cancelled",
+    "key": "query_deadline_ms",
+    "healthy": "500",
+    "broken": "5",
+    "log": "Statement timeout below baseline",
+    "repair": "Restore the tested query deadline",
+    "intermittent": true
+  },
+  {
+    "id": "INC-096",
+    "category": "Observability",
+    "impact": "Monitoring shows a blank chart",
+    "key": "scrape_path",
+    "healthy": "/metrics",
+    "broken": "/metric",
+    "log": "Scrape returns 404",
+    "repair": "Use the instrumented metrics endpoint"
+  },
+  {
+    "id": "INC-097",
+    "category": "Observability",
+    "impact": "A short latency spike goes unseen",
+    "key": "scrape_seconds",
+    "healthy": "1",
+    "broken": "60",
+    "log": "Collection interval exceeds the exercise window",
+    "repair": "Shorten the sample interval",
+    "intermittent": true
+  },
+  {
+    "id": "INC-098",
+    "category": "Observability",
+    "impact": "A sustained incident raises no alert",
+    "key": "alert_seconds",
+    "healthy": "2",
+    "broken": "600",
+    "log": "Pending duration exceeds the incident",
+    "repair": "Restore the training evaluation window"
+  },
+  {
+    "id": "INC-099",
+    "category": "Observability",
+    "impact": "Loki receives no service events",
+    "key": "log_glob",
+    "healthy": "*.log",
+    "broken": "*.txt",
+    "log": "Collector pattern matches no files",
+    "repair": "Match the actual log filenames"
+  },
+  {
+    "id": "INC-100",
+    "category": "Observability",
+    "impact": "Log stream count spikes",
+    "key": "stream_label",
+    "healthy": "service",
+    "broken": "trace_id",
+    "log": "A unique label is created for every request",
+    "repair": "Keep trace identifiers in log bodies"
+  },
+  {
+    "id": "INC-101",
+    "category": "Observability",
+    "impact": "One request appears as separate traces",
+    "key": "trace_context",
+    "healthy": "forwarded",
+    "broken": "dropped",
+    "log": "Proxy omitted the parent context",
+    "repair": "Propagate trace context across the proxy"
+  },
+  {
+    "id": "INC-102",
+    "category": "Observability",
+    "impact": "Tempo receives no web exporter spans",
+    "key": "trace_endpoint",
+    "healthy": "4318",
+    "broken": "4317",
+    "log": "Exporter protocol and receiver port differ",
+    "repair": "Use the web receiver port"
+  },
+  {
+    "id": "INC-103",
+    "category": "Observability",
+    "impact": "No diagnostic traces are retained",
+    "key": "sample_percent",
+    "healthy": "100",
+    "broken": "0",
+    "log": "Sampler drops every practice request",
+    "repair": "Restore sampling for the drill",
+    "intermittent": true
+  },
+  {
+    "id": "INC-104",
+    "category": "Observability",
+    "impact": "The incident report omits slow reads",
+    "key": "budget_window",
+    "healthy": "100",
+    "broken": "10",
+    "log": "Window excludes earlier observations",
+    "repair": "Recompute the full measurement window"
+  },
+  {
+    "id": "INC-105",
+    "category": "Observability",
+    "impact": "Grafana panels show source errors",
+    "key": "dashboard_source",
+    "healthy": "metrics",
+    "broken": "retired",
+    "log": "Dashboard points at an obsolete source",
+    "repair": "Reference the provisioned metrics source"
+  },
+  {
+    "id": "INC-106",
+    "category": "Security configuration",
+    "impact": "A reader can request a certificate",
+    "key": "reader_grant",
+    "healthy": "read",
+    "broken": "issue",
+    "log": "Role includes an unintended permission",
+    "repair": "Restore read-only scope and test denial"
+  },
+  {
+    "id": "INC-107",
+    "category": "Security configuration",
+    "impact": "Service identity is rejected",
+    "key": "certificate_state",
+    "healthy": "active",
+    "broken": "expired",
+    "log": "Certificate lifetime elapsed",
+    "repair": "Rotate the test certificate and verify the replacement"
+  },
+  {
+    "id": "INC-108",
+    "category": "Security configuration",
+    "impact": "Image policy blocks promotion",
+    "key": "runtime_user",
+    "healthy": "10001",
+    "broken": "0",
+    "log": "Task process requests administrator identity",
+    "repair": "Use the approved unprivileged account"
+  },
+  {
+    "id": "INC-109",
+    "category": "Security configuration",
+    "impact": "The training marker blocks an image",
+    "key": "credential_source",
+    "healthy": "runtime",
+    "broken": "embedded",
+    "log": "Practice settings contain a synthetic credential",
+    "repair": "Rebuild without embedded credentials"
+  },
+  {
+    "id": "INC-110",
+    "category": "Security configuration",
+    "impact": "A replaced login still works in the fixture",
+    "key": "retired_login",
+    "healthy": "denied",
+    "broken": "accepted",
+    "log": "Previous credential remains active",
+    "repair": "Retire the former practice credential"
+  },
+  {
+    "id": "INC-111",
+    "category": "Disaster recovery",
+    "impact": "Restore point misses recent writes",
+    "key": "snapshot_age_hours",
+    "healthy": "1",
+    "broken": "48",
+    "log": "Latest backup exceeded the recovery window",
+    "repair": "Select a verified recent snapshot"
+  },
+  {
+    "id": "INC-112",
+    "category": "Disaster recovery",
+    "impact": "One acknowledged write is missing after restore",
+    "key": "journal_replay",
+    "healthy": "complete",
+    "broken": "skipped",
+    "log": "Snapshot predates the confirmed journal entry",
+    "repair": "Replay the missing record exactly once"
+  },
+  {
+    "id": "INC-113",
+    "category": "Disaster recovery",
+    "impact": "A restored title differs despite equal counts",
+    "key": "restore_validation",
+    "healthy": "rows",
+    "broken": "count",
+    "log": "Validation checks only row totals",
+    "repair": "Compare ordered records against the source"
+  },
+  {
+    "id": "INC-114",
+    "category": "Disaster recovery",
+    "impact": "Rebuilt application starts without storage",
+    "key": "recovery_order",
+    "healthy": "database-first",
+    "broken": "app-first",
+    "log": "Database unavailable when the application starts",
+    "repair": "Restore storage before starting the service"
+  },
+  {
+    "id": "INC-115",
+    "category": "Disaster recovery",
+    "impact": "Recovery exceeds the practice target",
+    "key": "restore_seconds",
+    "healthy": "60",
+    "broken": "900",
+    "log": "Restore pipeline misses the time objective",
+    "repair": "Use the rehearsed restore sequence and remeasure"
+  },
+  {
+    "id": "INC-116",
+    "category": "Combined production failures",
+    "impact": "Gateway outage and absent monitoring after release",
+    "parts": [
+      "INC-001",
+      "INC-096"
+    ]
+  },
+  {
+    "id": "INC-117",
+    "category": "Combined production failures",
+    "impact": "Pods return without data during recovery",
+    "parts": [
+      "INC-070",
+      "INC-075",
+      "INC-112"
+    ]
+  },
+  {
+    "id": "INC-118",
+    "category": "Combined production failures",
+    "impact": "Deployment stalls and rollback repeats the outage",
+    "parts": [
+      "INC-053",
+      "INC-069",
+      "INC-073"
+    ]
+  },
+  {
+    "id": "INC-119",
+    "category": "Combined production failures",
+    "impact": "Read traffic fails during a credential cutover",
+    "parts": [
+      "INC-031",
+      "INC-089",
+      "INC-107"
+    ]
+  },
+  {
+    "id": "INC-120",
+    "category": "Combined production failures",
+    "impact": "Rebuilt service serves stale tasks with missing traces",
+    "parts": [
+      "INC-008",
+      "INC-089",
+      "INC-101",
+      "INC-112"
+    ]
+  }
+]

@@ -33,7 +33,7 @@ def catalog():
         if meta.get("draft"):
             continue
         key = meta["id"]
-        if key in modules or not re.fullmatch(r"0[1-4]|M(?:[0-2][0-9]|3[01])", key):
+        if key in modules or not re.fullmatch(r"0[1-4]|M(?:[0-2][0-9]|3[0-3])", key):
             raise ValueError(f"Duplicate or unsupported lab {key}")
         if not isinstance(meta.get("title"), str) or not isinstance(meta.get("tools"), list) or not all(
             isinstance(tool, str) and re.fullmatch(r"[a-z0-9-]+", tool) for tool in meta["tools"]
@@ -87,7 +87,7 @@ def allocate(ports):
 
 def prerequisites(meta, env):
     missing = [t for t in meta["tools"] if not shutil.which(t, path=env["PATH"])]
-    if meta["id"] in ("03", "M13") and not available(["python3", "-c", "import fastapi, uvicorn"], env):
+    if meta["id"] in ("03", "M13", "M32") and not available(["python3", "-c", "import fastapi, uvicorn"], env):
         missing.append("FastAPI and Uvicorn (run ./devops setup)")
     if "docker" in meta["tools"] and not missing:
         for args in (["docker", "info"], ["docker", "compose", "version"]):
@@ -405,6 +405,8 @@ def arguments():
     for action in ("doctor", "modules", "setup", "stop"):
         commands.add_parser(action, parents=[options] if action == "stop" else [])
     commands.add_parser("prepare-recovery", help="cache the local security and database tools")
+    from scripts import incidents
+    incidents.arguments(commands)
     commands.add_parser("recovery-drill", help="run M28 through M31 and save inventory and recovery reports")
     commands.add_parser("prepare-observability", help="cache the monitoring stack and task instrumentation")
     commands.add_parser("observe", help="rehearse a local incident and inspect it in Grafana")
@@ -432,6 +434,9 @@ def arguments():
 def main():
     args = arguments()
     try:
+        if args.command == "incident":
+            from scripts import incidents
+            return incidents.main(args)
         modules = catalog()
         if args.command == "modules":
             for key, meta in modules.items():

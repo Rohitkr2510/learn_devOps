@@ -1,0 +1,613 @@
+[
+  {
+    "id": "INC-001",
+    "category": "Docker",
+    "impact": "Every task request returns 502 after a Compose deployment",
+    "key": "upstream_port",
+    "healthy": "8000",
+    "broken": "8001",
+    "log": "Proxy connection refused on api:8001",
+    "repair": "Restore the API listener port in the proxy"
+  },
+  {
+    "id": "INC-002",
+    "category": "Docker",
+    "impact": "The web proxy fails to start",
+    "key": "service_name",
+    "healthy": "api",
+    "broken": "backend",
+    "log": "Upstream backend was not found on the app network",
+    "repair": "Point the upstream at the registered Compose service"
+  },
+  {
+    "id": "INC-003",
+    "category": "Docker",
+    "impact": "A replacement container never starts",
+    "key": "image_tag",
+    "healthy": "stable",
+    "broken": "retired",
+    "log": "Registry manifest retired is missing",
+    "repair": "Pin the last published release tag"
+  },
+  {
+    "id": "INC-004",
+    "category": "Docker",
+    "impact": "The application exits on launch",
+    "key": "workdir",
+    "healthy": "/app",
+    "broken": "/tmp",
+    "log": "Cannot import app.main from /tmp",
+    "repair": "Restore the application working directory"
+  },
+  {
+    "id": "INC-005",
+    "category": "Docker",
+    "impact": "A running container stays unhealthy",
+    "key": "health_path",
+    "healthy": "/health",
+    "broken": "/ready",
+    "log": "Probe received 404 on /ready",
+    "repair": "Align the probe with the implemented route"
+  },
+  {
+    "id": "INC-006",
+    "category": "Docker",
+    "impact": "Saved tasks disappear after recreation",
+    "key": "mount_target",
+    "healthy": "/data",
+    "broken": "/scratch",
+    "log": "Database writes bypass the named volume",
+    "repair": "Mount the volume at the database directory"
+  },
+  {
+    "id": "INC-007",
+    "category": "Docker",
+    "impact": "The importer restarts during a batch",
+    "key": "memory_mib",
+    "healthy": "384",
+    "broken": "32",
+    "log": "Exit 137 and memory limit reached",
+    "repair": "Restore the tested container memory limit",
+    "intermittent": true
+  },
+  {
+    "id": "INC-008",
+    "category": "Docker",
+    "impact": "Cold deployments fail until manually retried",
+    "key": "startup_order",
+    "healthy": "healthy",
+    "broken": "started",
+    "log": "Database started but still initializing",
+    "repair": "Wait for a successful database health check",
+    "intermittent": true
+  },
+  {
+    "id": "INC-009",
+    "category": "Docker",
+    "impact": "Proxy and application lose contact",
+    "key": "network",
+    "healthy": "tasks",
+    "broken": "isolated",
+    "log": "No shared network between services",
+    "repair": "Join both services to the application network"
+  },
+  {
+    "id": "INC-010",
+    "category": "Docker",
+    "impact": "External checks cannot reach the gateway",
+    "key": "published_port",
+    "healthy": "8080",
+    "broken": "8081",
+    "log": "Listener published on the wrong host port",
+    "repair": "Restore the advertised port mapping"
+  },
+  {
+    "id": "INC-011",
+    "category": "Linux",
+    "impact": "The logger stops recording requests",
+    "key": "log_free_mib",
+    "healthy": "1024",
+    "broken": "0",
+    "log": "No space left on the log filesystem",
+    "repair": "Rotate archived logs and reclaim capacity"
+  },
+  {
+    "id": "INC-012",
+    "category": "Linux",
+    "impact": "New session files fail despite free bytes",
+    "key": "free_inodes",
+    "healthy": "20000",
+    "broken": "0",
+    "log": "No free inode on the session filesystem",
+    "repair": "Archive small files and release unused entries"
+  },
+  {
+    "id": "INC-013",
+    "category": "Linux",
+    "impact": "The service cannot read its own settings",
+    "key": "config_mode",
+    "healthy": "600",
+    "broken": "000",
+    "log": "Permission denied opening owner configuration",
+    "repair": "Restore owner read and write permission"
+  },
+  {
+    "id": "INC-014",
+    "category": "Linux",
+    "impact": "Writes stop after a data migration",
+    "key": "data_owner",
+    "healthy": "app",
+    "broken": "root",
+    "log": "Service user does not own its data directory",
+    "repair": "Assign the practice data directory to the service account"
+  },
+  {
+    "id": "INC-015",
+    "category": "Linux",
+    "impact": "Sockets stop opening at peak traffic",
+    "key": "file_limit",
+    "healthy": "4096",
+    "broken": "16",
+    "log": "Too many open files",
+    "repair": "Restore the measured descriptor limit"
+  },
+  {
+    "id": "INC-016",
+    "category": "Linux",
+    "impact": "The task daemon is missing after restart",
+    "key": "unit_enabled",
+    "healthy": "yes",
+    "broken": "no",
+    "log": "Unit disabled at boot",
+    "repair": "Enable the task unit at startup",
+    "intermittent": true
+  },
+  {
+    "id": "INC-017",
+    "category": "Linux",
+    "impact": "The supervisor cannot launch the worker",
+    "key": "unit_command",
+    "healthy": "/opt/tasks/run",
+    "broken": "/opt/old/run",
+    "log": "Executable missing at old install path",
+    "repair": "Restore the current unit executable path"
+  },
+  {
+    "id": "INC-018",
+    "category": "Linux",
+    "impact": "Exports fail to create output files",
+    "key": "working_mount",
+    "healthy": "rw",
+    "broken": "ro",
+    "log": "Read-only filesystem on export path",
+    "repair": "Restore the writable export mount"
+  },
+  {
+    "id": "INC-019",
+    "category": "Linux",
+    "impact": "Nightly archives never appear",
+    "key": "scheduler_user",
+    "healthy": "backup",
+    "broken": "guest",
+    "log": "Scheduled job cannot enter the backup directory",
+    "repair": "Run the timer under the backup identity"
+  },
+  {
+    "id": "INC-020",
+    "category": "Linux",
+    "impact": "Event order differs across hosts",
+    "key": "clock_offset_seconds",
+    "healthy": "0",
+    "broken": "600",
+    "log": "Clock skew exceeds five minutes",
+    "repair": "Restore clock synchronization"
+  },
+  {
+    "id": "INC-021",
+    "category": "Linux",
+    "impact": "Response time spikes during compression",
+    "key": "cpu_quota",
+    "healthy": "2",
+    "broken": "0.1",
+    "log": "CPU throttling rises during the batch",
+    "repair": "Restore the worker processor quota",
+    "intermittent": true
+  },
+  {
+    "id": "INC-022",
+    "category": "Linux",
+    "impact": "Interactive commands stall",
+    "key": "swap_pressure",
+    "healthy": "low",
+    "broken": "high",
+    "log": "Sustained page swapping detected",
+    "repair": "Reduce competing memory demand"
+  },
+  {
+    "id": "INC-023",
+    "category": "Linux",
+    "impact": "Non-owner jobs fail to make temporary files",
+    "key": "temp_mode",
+    "healthy": "1777",
+    "broken": "0700",
+    "log": "Shared temporary directory inaccessible",
+    "repair": "Restore the shared directory sticky permissions"
+  },
+  {
+    "id": "INC-024",
+    "category": "Linux",
+    "impact": "Historical evidence vanishes each night",
+    "key": "log_retention_days",
+    "healthy": "7",
+    "broken": "0",
+    "log": "Rotation retains no archives",
+    "repair": "Keep seven days of rotated logs"
+  },
+  {
+    "id": "INC-025",
+    "category": "Linux",
+    "impact": "Worker stays down after a transient failure",
+    "key": "service_restart",
+    "healthy": "on-failure",
+    "broken": "never",
+    "log": "Supervisor restart policy disabled",
+    "repair": "Restore bounded restart on failure"
+  },
+  {
+    "id": "INC-026",
+    "category": "Networking and DNS",
+    "impact": "The task hostname reaches a retired instance",
+    "key": "task_address",
+    "healthy": "10.0.0.8",
+    "broken": "10.0.0.9",
+    "log": "Address record differs from service inventory",
+    "repair": "Publish the assigned task address"
+  },
+  {
+    "id": "INC-027",
+    "category": "Networking and DNS",
+    "impact": "Private names stop resolving",
+    "key": "resolver",
+    "healthy": "internal",
+    "broken": "external",
+    "log": "Public resolver has no private zone",
+    "repair": "Select the internal resolver",
+    "intermittent": true
+  },
+  {
+    "id": "INC-028",
+    "category": "Networking and DNS",
+    "impact": "The service cannot reach its next subnet",
+    "key": "gateway",
+    "healthy": "10.0.0.1",
+    "broken": "10.0.1.1",
+    "log": "Default route points outside the local subnet",
+    "repair": "Restore the subnet gateway"
+  },
+  {
+    "id": "INC-029",
+    "category": "Networking and DNS",
+    "impact": "Some clients still reach yesterday’s deployment",
+    "key": "dns_ttl",
+    "healthy": "60",
+    "broken": "86400",
+    "log": "Cached answers retain the previous address",
+    "repair": "Refresh stale records and restore the short cutover lifetime",
+    "intermittent": true
+  },
+  {
+    "id": "INC-030",
+    "category": "Networking and DNS",
+    "impact": "Only local checks can reach the worker",
+    "key": "listen_scope",
+    "healthy": "service",
+    "broken": "loopback",
+    "log": "Listener bound to loopback only",
+    "repair": "Bind the listener to the private service interface"
+  },
+  {
+    "id": "INC-031",
+    "category": "Networking and DNS",
+    "impact": "Long task queries return 504",
+    "key": "proxy_timeout_ms",
+    "healthy": "2000",
+    "broken": "50",
+    "log": "Gateway deadline expires before the response",
+    "repair": "Restore the measured upstream timeout",
+    "intermittent": true
+  },
+  {
+    "id": "INC-032",
+    "category": "Networking and DNS",
+    "impact": "Browser refuses the local service identity",
+    "key": "tls_name",
+    "healthy": "tasks.test",
+    "broken": "old.test",
+    "log": "Certificate name differs from requested host",
+    "repair": "Issue a matching test certificate",
+    "intermittent": true
+  },
+  {
+    "id": "INC-033",
+    "category": "Networking and DNS",
+    "impact": "New clients reject the service certificate",
+    "key": "trust_chain",
+    "healthy": "complete",
+    "broken": "missing-intermediate",
+    "log": "Issuer chain is incomplete",
+    "repair": "Serve the complete certificate chain"
+  },
+  {
+    "id": "INC-034",
+    "category": "Networking and DNS",
+    "impact": "The list route returns 404",
+    "key": "route_prefix",
+    "healthy": "/tasks",
+    "broken": "/task",
+    "log": "Proxy rewrote the plural path",
+    "repair": "Preserve the task route prefix"
+  },
+  {
+    "id": "INC-035",
+    "category": "Networking and DNS",
+    "impact": "Larger task imports return 413",
+    "key": "request_limit_kib",
+    "healthy": "1024",
+    "broken": "4",
+    "log": "Payload exceeds gateway body limit",
+    "repair": "Restore the documented import size allowance"
+  },
+  {
+    "id": "INC-036",
+    "category": "Networking and DNS",
+    "impact": "Gateway requests fail during the handshake",
+    "key": "proxy_scheme",
+    "healthy": "http",
+    "broken": "https",
+    "log": "Plain upstream listener received encrypted traffic",
+    "repair": "Match the internal protocol to the upstream"
+  },
+  {
+    "id": "INC-037",
+    "category": "Networking and DNS",
+    "impact": "Large transfers stall across the tunnel",
+    "key": "packet_size",
+    "healthy": "1400",
+    "broken": "9000",
+    "log": "Frames exceed the tunnel limit",
+    "repair": "Restore the supported packet size",
+    "intermittent": true
+  },
+  {
+    "id": "INC-038",
+    "category": "Networking and DNS",
+    "impact": "Traffic multiplies during a partial failure",
+    "key": "retry_limit",
+    "healthy": "2",
+    "broken": "40",
+    "log": "Client retries dominate the request stream",
+    "repair": "Bound retries and use a delay",
+    "intermittent": true
+  },
+  {
+    "id": "INC-039",
+    "category": "Networking and DNS",
+    "impact": "Browser requests fail from the new frontend",
+    "key": "origin_allowlist",
+    "healthy": "app.test",
+    "broken": "old.test",
+    "log": "Origin check rejects the current interface",
+    "repair": "Allow the exact approved frontend origin"
+  },
+  {
+    "id": "INC-040",
+    "category": "Networking and DNS",
+    "impact": "The gateway returns a default site",
+    "key": "host_header",
+    "healthy": "tasks.test",
+    "broken": "default.test",
+    "log": "Virtual host did not match",
+    "repair": "Forward the intended host name"
+  },
+  {
+    "id": "INC-041",
+    "category": "Git",
+    "impact": "Deployment contains unfinished changes",
+    "key": "release_branch",
+    "healthy": "main",
+    "broken": "draft",
+    "log": "Release job checked out the draft branch",
+    "repair": "Use the reviewed release branch"
+  },
+  {
+    "id": "INC-042",
+    "category": "Git",
+    "impact": "A configuration file fails parsing after merge",
+    "key": "merge_state",
+    "healthy": "resolved",
+    "broken": "conflict",
+    "log": "Conflict markers remain in the settings",
+    "repair": "Resolve both contributors’ changes and retest"
+  },
+  {
+    "id": "INC-043",
+    "category": "Git",
+    "impact": "Version calculation cannot find the last tag",
+    "key": "history_depth",
+    "healthy": "full",
+    "broken": "1",
+    "log": "Shallow checkout lacks the release ancestor",
+    "repair": "Fetch the required release history"
+  },
+  {
+    "id": "INC-044",
+    "category": "Git",
+    "impact": "Fresh clones lack the deployment definition",
+    "key": "tracked_manifest",
+    "healthy": "present",
+    "broken": "ignored",
+    "log": "Ignore rule excluded the manifest",
+    "repair": "Track the intended deployment manifest"
+  },
+  {
+    "id": "INC-045",
+    "category": "Git",
+    "impact": "A fix disappears after switching branches",
+    "key": "release_revision",
+    "healthy": "approved",
+    "broken": "previous",
+    "log": "Approved commit missing from the release lineage",
+    "repair": "Recover the reviewed commit onto the release branch"
+  },
+  {
+    "id": "INC-046",
+    "category": "Continuous integration and delivery",
+    "impact": "A failing build is promoted",
+    "key": "test_gate",
+    "healthy": "required",
+    "broken": "optional",
+    "log": "Test result was ignored by the release job",
+    "repair": "Require passing tests before promotion"
+  },
+  {
+    "id": "INC-047",
+    "category": "Continuous integration and delivery",
+    "impact": "Production bytes differ from tested bytes",
+    "key": "artifact_source",
+    "healthy": "tested",
+    "broken": "rebuilt",
+    "log": "Image identifier changed after approval",
+    "repair": "Promote the tested image by immutable identifier"
+  },
+  {
+    "id": "INC-048",
+    "category": "Continuous integration and delivery",
+    "impact": "Automated tests fail before collection",
+    "key": "runner_version",
+    "healthy": "3.12",
+    "broken": "3.9",
+    "log": "Runner interpreter is below project requirements",
+    "repair": "Select the supported Python runtime"
+  },
+  {
+    "id": "INC-049",
+    "category": "Continuous integration and delivery",
+    "impact": "A dependency upgrade has no effect",
+    "key": "cache_key",
+    "healthy": "lockfile",
+    "broken": "constant",
+    "log": "Restored dependency cache predates lockfile",
+    "repair": "Key the cache by the dependency lockfile"
+  },
+  {
+    "id": "INC-050",
+    "category": "Continuous integration and delivery",
+    "impact": "An older release replaces a newer one",
+    "key": "deploy_order",
+    "healthy": "serialized",
+    "broken": "parallel",
+    "log": "Two deploy jobs completed out of order",
+    "repair": "Serialize releases per environment"
+  },
+  {
+    "id": "INC-051",
+    "category": "Continuous integration and delivery",
+    "impact": "A delayed approval cannot retrieve the build",
+    "key": "artifact_days",
+    "healthy": "7",
+    "broken": "1",
+    "log": "Artifact expired before deployment",
+    "repair": "Retain builds through the approval window"
+  },
+  {
+    "id": "INC-052",
+    "category": "Continuous integration and delivery",
+    "impact": "A broken task list passes the release gate",
+    "key": "probe_route",
+    "healthy": "/tasks",
+    "broken": "/health",
+    "log": "Health endpoint works while user reads fail",
+    "repair": "Check an end-to-end task read"
+  },
+  {
+    "id": "INC-053",
+    "category": "Continuous integration and delivery",
+    "impact": "Rollback repeats the same outage",
+    "key": "rollback_tag",
+    "healthy": "previous-good",
+    "broken": "candidate",
+    "log": "Rollback target matches failed candidate",
+    "repair": "Select the previous verified release"
+  },
+  {
+    "id": "INC-054",
+    "category": "Continuous integration and delivery",
+    "impact": "A normal build is cancelled early",
+    "key": "job_minutes",
+    "healthy": "15",
+    "broken": "1",
+    "log": "Job reached the one-minute deadline",
+    "repair": "Restore the measured job time allowance"
+  },
+  {
+    "id": "INC-055",
+    "category": "Continuous integration and delivery",
+    "impact": "Staging reports no deployment",
+    "key": "release_target",
+    "healthy": "staging",
+    "broken": "sandbox",
+    "log": "Release ran against the wrong environment",
+    "repair": "Select the intended staging target",
+    "intermittent": true
+  },
+  {
+    "id": "INC-056",
+    "category": "Infrastructure as Code",
+    "impact": "A plan proposes replacing unrelated resources",
+    "key": "state_scope",
+    "healthy": "staging",
+    "broken": "development",
+    "log": "State key points to a different environment",
+    "repair": "Select the staging state before planning"
+  },
+  {
+    "id": "INC-057",
+    "category": "Infrastructure as Code",
+    "impact": "A generated inventory loses one host",
+    "key": "replica_input",
+    "healthy": "2",
+    "broken": "1",
+    "log": "Temporary override persists",
+    "repair": "Apply reviewed replica defaults and re-plan"
+  },
+  {
+    "id": "INC-058",
+    "category": "Infrastructure as Code",
+    "impact": "Fresh plans disagree across machines",
+    "key": "provider_lock",
+    "healthy": "pinned",
+    "broken": "missing",
+    "log": "Provider resolution changed between runs",
+    "repair": "Restore the reviewed provider lockfile"
+  },
+  {
+    "id": "INC-059",
+    "category": "Infrastructure as Code",
+    "impact": "Two plans overwrite shared changes",
+    "key": "state_lock",
+    "healthy": "enabled",
+    "broken": "disabled",
+    "log": "Concurrent state updates are permitted",
+    "repair": "Enable state locking and serialize applies"
+  },
+  {
+    "id": "INC-060",
+    "category": "Infrastructure as Code",
+    "impact": "The apply uses an outdated change",
+    "key": "plan_revision",
+    "healthy": "current",
+    "broken": "stale",
+    "log": "Saved plan predates the last configuration commit",
+    "repair": "Regenerate and review the current plan"
+  }
+]

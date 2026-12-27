@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "What does traffic rate count?",
+    "choices": [
+      "Requests arriving per second",
+      "Saved tasks",
+      "Processor cores"
+    ],
+    "answer": 0,
+    "hint": "Each step schedules 20 reads of the local task list.",
+    "explanation": "Requests arriving per second. Each step schedules 20 reads of the local task list."
+  }
+]

@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from scripts import lab_runner as runner, practice
+from scripts import lab_runner as runner, practice, incidents
 
 ROOT = runner.ROOT
 UI = ROOT / "platform/frontend/dist"
@@ -205,6 +205,44 @@ def grade(key: str, task: str, data: practice.Submission):
         db.execute("""INSERT INTO assessments(module,task,version,score,passed,result)
                       VALUES(?,?,?,?,?,?)""", (key, task, data.version, result["score"],
                                                result["passed"], json.dumps(result)))
+    return result
+
+
+class IncidentAttempt(BaseModel):
+    diagnosis: list[str] = Field(max_length=6)
+    repairs: list[str] = Field(max_length=6)
+    verify: bool
+    cause: str = Field(max_length=500)
+    prevention: str = Field(max_length=500)
+
+
+@app.get("/api/incidents")
+def library():
+    return [dict(id=k, category=v["category"], impact=v["impact"]) for k, v in incidents.CASES.items()]
+
+
+@app.get("/api/incidents/{key}")
+def incident(key: str):
+    if key not in incidents.CASES:
+        raise HTTPException(404, "Unknown incident")
+    with incidents.fixture(key) as (_, _, evidence), database() as db:
+        last = db.execute("""SELECT result FROM assessments WHERE module='M33'
+                           AND task=? ORDER BY id DESC LIMIT 1""", (key,)).fetchone()
+        return dict(**evidence, previous=json.loads(last[0]) if last else None)
+
+
+@app.post("/api/incidents/{key}")
+def respond(key: str, data: IncidentAttempt):
+    if key not in incidents.CASES:
+        raise HTTPException(404, "Unknown incident")
+    if not set(data.diagnosis + data.repairs) <= {row["key"] for row in incidents.settings(key)}:
+        raise HTTPException(422, "Use settings from this exercise")
+    result = incidents.grade(key, data.diagnosis, data.repairs, data.verify)
+    result.update(cause=data.cause, prevention=data.prevention)
+    with database() as db:
+        db.execute("""INSERT INTO assessments(module,task,version,score,passed,result)
+                      VALUES('M33',?,'1',?,?,?)""", (key, result["score"], result["score"] == 80,
+                                                    json.dumps(result)))
     return result
 
 

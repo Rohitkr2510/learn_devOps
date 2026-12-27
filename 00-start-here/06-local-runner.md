@@ -11,7 +11,7 @@ Use Bash in the repository root on Linux or macOS. On Windows, open Ubuntu under
 ./devops doctor
 ```
 
-The first four entries should look like this. The expanded path continues from M00 to M31.
+The first four entries should look like this. The expanded path continues from M00 to M33.
 
 ```text
 01  Linux and shell  (30s)
@@ -196,3 +196,7 @@ Look for `[PASS] Recovery rehearsal` and the printed reports directory. The comm
 Open `recovery.json` in the printed folder. Expect `verified_rows` of 3, `missing_after_restore` of 1 and `unrecovered` of 0. The elapsed time varies with your computer. The timer starts before practice containers are removed and ends after checking the rebuilt service. These measurements cover a small local exercise. They do not predict a production outage duration.
 
 The rehearsal deletes the temporary archive, practice databases and journal on normal exit. It keeps the two reports and the prepared tool images. The reports contain inventory metadata and recovery evidence. They do not include issued private keys or database passwords. Dashboard progress is tracked separately.
+
+## Performance and chaos
+
+After setup run `./devops lab start M32`. Expect three choices. Run `./devops lab verify M32 --choice N` with your number for N. Look for the first breach and a planning rate. Run `./devops lab stop M32` and expect session removal. Repeat with M33 to check pending and completed tasks. Try the [incident terminal](../incidents/README.md) next.
