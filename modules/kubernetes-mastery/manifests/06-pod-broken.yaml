@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: km-pod-broken, labels: {app: km-pod-broken}}
+spec:
+  containers:
+    - name: web
+      image: nginx:doesnotexist-km
+      ports: [{containerPort: 80}]
