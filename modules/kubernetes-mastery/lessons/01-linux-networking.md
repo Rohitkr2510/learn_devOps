@@ -1,10 +1,12 @@
 # 01 · Linux & networking prerequisites
 
 ## Objective
+
 Understand process, port, IP address, DNS and HTTP well enough that Kubernetes
 networking later feels obvious.
 
 ## Lecture
+
 - **Process**: a running program. Containers are just isolated processes.
 - **Port**: a numbered door on a machine (0–65535). One process listens on one
   port, e.g. a web app on 8000, Postgres on 5432, Nginx on 80.
@@ -31,6 +33,7 @@ flowchart LR
 ```
 
 ## Demo (no Docker needed)
+
 ```bash
 python3 -m http.server 8000 &      # serve current folder
 curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8000/   # 200
@@ -42,17 +45,20 @@ nslookup localhost                 # name -> 127.0.0.1
 ```
 
 ## Break it / fix it
+
 `curl http://127.0.0.1:9999` → "Connection refused" = nothing listens there.
 That is different from a **timeout** (packets dropped / firewall / wrong IP)
 and from **502** (proxy reached, backend dead). Naming the failure class is
 half of troubleshooting — remember these three.
 
 ## Interview questions
+
 1. *Connection refused vs timeout?* Refused = host reachable, port closed.
    Timeout = no reply at all (firewall, routing, host down).
 2. *Why bind 0.0.0.0 in a container?* So traffic forwarded into the container
    network namespace is accepted, not only loopback.
 
 ## Checklist
+
 - [ ] I served a page with python and curled it
 - [ ] I can explain port, DNS, 200/404/502, refused vs timeout

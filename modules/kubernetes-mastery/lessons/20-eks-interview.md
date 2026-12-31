@@ -1,12 +1,14 @@
 # 20 · EKS mapping & your honest interview story
 
 ## Objective
+
 Map local Kind knowledge to Amazon EKS and answer "do you have Kubernetes
 experience?" honestly and strongly.
 
 ## Lecture: Kind → EKS translation
+
 | Local (this track) | EKS production |
-|---|---|
+| --- | --- |
 | Kind control plane in Docker | AWS-managed control plane (HA, patched) |
 | Worker container | EC2 node group / Fargate / Karpenter nodes |
 | ingress-nginx | AWS Load Balancer Controller → ALB |
@@ -24,6 +26,7 @@ EKS access entries; upgrade order (control plane → addons → nodes);
 private vs public API endpoint; Pod Identity (newer IRSA successor).
 
 ## Your honest story (use your own numbers, do not inflate)
+>
 > "At TCS my Jenkins pipelines build Docker images and deploy to EKS using
 > AWS commands across 1,000+ microservices; cluster operations are owned by
 > a separate AWS team, so I did not operate production clusters. To close
@@ -37,11 +40,13 @@ That answer converts a gap into evidence of initiative. Never claim
 production cluster ownership you did not have.
 
 ## Demo
+
 ```bash
 kubectl explain deployment.spec.strategy   # docs offline, no cluster needed
 # Draw your TCS pipeline -> ECR -> EKS flow on paper; label who owns each box.
 ```
 
 ## Checklist
+
 - [ ] I can map 8 Kind concepts to EKS equivalents
 - [ ] I practised the honest story out loud in under 60 seconds

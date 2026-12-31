@@ -1,9 +1,11 @@
 # 19 · Troubleshooting playbook
 
 ## Objective
+
 Debug any broken pod/service with a fixed order, under interview pressure.
 
 ## The order (memorise)
+
 ```bash
 kubectl get pods -n <ns> -o wide          # STATUS tells the class
 kubectl describe pod <pod> -n <ns>        # Events at bottom = gold
@@ -14,7 +16,7 @@ kubectl exec -it <pod> -- sh              # DNS, curl, env, files
 ```
 
 | Symptom | Usual causes | First check |
-|---|---|---|
+| --- | --- | --- |
 | Pending | no node fits: requests too big, taints, PVC unbound | describe pod Events |
 | ImagePullBackOff | bad tag, private registry/no pull secret, rate limit | describe Events, image name |
 | CrashLoopBackOff | app exits: bad config, missing env/secret, port clash | logs --previous |
@@ -29,6 +31,7 @@ kubectl exec -it <pod> -- sh              # DNS, curl, env, files
 | PVC Pending | no StorageClass/capacity | describe pvc |
 
 ## Demo: break five things on purpose
+
 ```bash
 kubectl apply -f modules/kubernetes-mastery/manifests/19-broken.yaml
 kubectl get pods -l lab=broken
@@ -36,9 +39,11 @@ kubectl get pods -l lab=broken
 ```
 
 ## Interview answer shape
+
 "First `get pods` to classify, `describe` for Events, `logs --previous` for
 app error, then endpoints/DNS for traffic. I fix the cause, not restart
 blindly — restarts hide evidence." Say this calmly; it is what seniors do.
 
 ## Checklist
+
 - [ ] Diagnosed all five broken pods without looking at answers first

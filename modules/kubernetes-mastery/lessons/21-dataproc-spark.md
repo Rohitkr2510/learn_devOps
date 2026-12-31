@@ -7,6 +7,7 @@
 > maps. Main track remains Kubernetes.
 
 ## Lecture
+
 **Apache Spark**: distributed data processing; a **driver** coordinates
 **executors** that process partitions in parallel. **Dataproc** (GCP) runs
 Spark/Hadoop clusters managed for you (also Dataproc Serverless, and
@@ -30,6 +31,7 @@ flowchart LR
 ```
 
 ## Demo (conceptual + local Docker, optional)
+
 ```bash
 docker run --rm -it apache/spark:3.5.0 /opt/spark/bin/pyspark --version
 # On Kind, operator path (heavy images; only on a laptop with 8GB+ free):
@@ -37,14 +39,17 @@ docker run --rm -it apache/spark:3.5.0 /opt/spark/bin/pyspark --version
 # helm upgrade --install spark-operator spark-operator/spark-operator -n spark --create-namespace
 kubectl apply --dry-run=client -f modules/kubernetes-mastery/manifests/21-spark-app.yaml
 ```
+
 The sample SparkApplication validates as YAML; applying it needs the operator
 CRD installed first — expected error without it is "no matches for kind".
 
 ## Interview questions
+
 1. *Dataproc vs Databricks vs Spark on EKS?* GCP managed Spark vs lakehouse
    platform vs self-managed on Kubernetes.
 2. *Driver vs executor?* Coordinates vs computes partitions.
 3. *Why RBAC for Spark on K8s?* Driver creates executor pods via API.
 
 ## Checklist
+
 - [ ] I can place Dataproc/Databricks/Spark-on-K8s correctly in one sentence each

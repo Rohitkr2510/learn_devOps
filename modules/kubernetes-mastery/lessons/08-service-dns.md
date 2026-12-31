@@ -1,10 +1,12 @@
 # 08 · Service & cluster DNS — stable names for mortal pods
 
 ## Objective
+
 Expose pods inside/outside the cluster and explain ClusterIP, NodePort,
 LoadBalancer, headless services, endpoints and DNS names.
 
 ## Lecture
+
 Pods die and IPs change, so a **Service** gives a stable virtual IP + DNS name
 and load-balances across ready pods matching its **selector**. kube-proxy
 programs node rules (iptables/IPVS) to forward Service IP → a pod IP.
@@ -27,6 +29,7 @@ flowchart LR
 ```
 
 ## Demo
+
 ```bash
 kubectl apply -f modules/kubernetes-mastery/manifests/07-deployment.yaml
 kubectl apply -f modules/kubernetes-mastery/manifests/08-service.yaml
@@ -37,15 +40,18 @@ kubectl port-forward svc/km-web 8080:80 &  curl http://127.0.0.1:8080/; kill %1
 ```
 
 ## Break it / fix it
+
 Change Service selector to `app: wrong` → endpoints empty, curl hangs/refused.
 Debug order: `get svc` → `get endpoints` (empty?) → `get pods --show-labels`
 (selector mismatch) → readiness. Memorise this chain; it is the #1 K8s bug.
 
 ## Interview questions
+
 1. *Service vs Ingress?* Service = L4 stable IP/DNS + balancing; Ingress = L7 HTTP routing.
 2. *How does traffic reach a pod?* DNS→ClusterIP→kube-proxy rules→ready endpoint pod.
 3. *Why endpoints empty?* Selector mismatch or no ready pods.
 
 ## Checklist
+
 - [ ] Curled a Service by DNS name from another pod
 - [ ] I can debug empty endpoints in order
