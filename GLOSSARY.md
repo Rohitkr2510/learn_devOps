@@ -161,3 +161,7 @@ Every DevOps term and acronym used in this repo, explained in **one plain senten
 - **Readiness gate** means a check that must pass before a service receives traffic.
 - **Drain** means to stop sending new requests to a copy before changing it.
 - **Capstone** means a project that combines skills from several lessons.
+- **Kind (Kubernetes in Docker):** A tool that runs a real local Kubernetes cluster with each node as a Docker container, for $0 learning.
+- **HPA (Horizontal Pod Autoscaler):** A controller that adds or removes pod replicas based on metrics such as CPU use.
+- **IRSA (IAM Roles for Service Accounts):** On EKS, mapping a Kubernetes ServiceAccount to an AWS IAM role so pods get scoped AWS permissions.
+- **Dataproc:** Google Cloud's managed Apache Spark/Hadoop service; separate from Kubernetes, with a Dataproc-on-GKE option.
