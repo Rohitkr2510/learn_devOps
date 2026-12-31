@@ -1,0 +1,6 @@
+replicaCount: 2
+api: {image: km-api, tag: "1.0", port: 8000}
+nginx: {image: nginx, tag: 1.27-alpine, replicas: 1}
+postgres: {image: postgres, tag: 16-alpine, database: km, user: km, storage: 1Gi}
+ingress: {enabled: true, host: km.local, className: nginx}
+hpa: {enabled: true, minReplicas: 2, maxReplicas: 6, cpuTarget: 50}
