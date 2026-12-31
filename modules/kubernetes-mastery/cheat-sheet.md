@@ -1,4 +1,5 @@
 # kubectl cheat sheet
+
 ```bash
 kubectl get pods -A -o wide            # all pods
 kubectl get deploy,svc,ingress,pvc,hpa -n km
@@ -22,5 +23,6 @@ kind create cluster --name km --config manifests/kind-config.yaml
 kind load docker-image km-api:1.0 --name km
 kind delete cluster --name km
 ```
+
 Aliases people use: `k=kubectl`, `-n` namespace, `-l app=x` label selector,
 `-o yaml/jsonpath`, `--watch`. In interviews, say full commands.

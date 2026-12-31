@@ -1,7 +1,9 @@
 # Troubleshooting — Kubernetes Mastery
+
 Start with lesson 19 order: get → describe Events → logs --previous → endpoints/DNS.
+
 | Problem | Fix |
-|---|---|
+| --- | --- |
 | docker: cannot connect to daemon | Start Docker Desktop / systemctl start docker |
 | kind create: port 80 in use | Stop local web server or change hostPort in kind-config |
 | ImagePullBackOff for km-api | Build image then `kind load docker-image km-api:1.0 --name km`; pullPolicy IfNotPresent |

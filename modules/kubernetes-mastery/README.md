@@ -24,7 +24,7 @@ Kind (Kubernetes in Docker). No cloud account, no credit card, no money.
 ## Map
 
 | # | Lesson | You will be able to explain |
-|---|--------|------------------------------|
+| --- | -------- | ------------------------------ |
 | 00 | [Roadmap & setup check](lessons/00-roadmap.md) | what you need, $0 tools |
 | 01 | [Linux & networking prerequisites](lessons/01-linux-networking.md) | process, port, IP, DNS, curl |
 | 02 | [Docker from zero](lessons/02-docker-basics.md) | image vs container, Dockerfile, layers |
