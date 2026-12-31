@@ -56,3 +56,4 @@ Next platform task is P12, covering offline distribution, disconnected installat
 
 - GitHub CLI (`gh`) is not installed locally (PR creation and GitHub-side settings use the web UI until `gh` is installed).
 - Dependabot `devcontainers` failed on `ghcr.io/devcontainers/features/docker-in-docker:2` (`unknown_error`); upgraded to `:4` (`4.1.4` latest) on `fix/ci-markdownlint-and-state` — re-verify Dependabot after merging to `main`.
+Kubernetes Mastery track added on branch `feat/kubernetes-mastery` under `modules/kubernetes-mastery/` (23 lessons, capstone Helm chart, 120-question interview bank). Static verification passed (YAML parse, kubeconform, helm lint/template); live Kind run still required on a Docker machine. Not pushed; awaiting Rohit approval.

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: km-api, labels: {app: km-api}}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: km-api}}
+  template:
+    metadata: {labels: {app: km-api}}
+    spec:
+      containers:
+        - name: api
+          image: "{{ .Values.api.image }}:{{ .Values.api.tag }}"
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: {{ .Values.api.port }}}]
+          envFrom: [{configMapRef: {name: km-config}}]
+          env:
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: km-secret, key: database-url}}
+          readinessProbe: {httpGet: {path: /, port: {{ .Values.api.port }}}, initialDelaySeconds: 2, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /, port: {{ .Values.api.port }}}, initialDelaySeconds: 10, periodSeconds: 10}
+          resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {memory: 256Mi}}
+          securityContext: {runAsNonRoot: true, allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: km-api}
+spec: {selector: {app: km-api}, ports: [{port: 8000, targetPort: {{ .Values.api.port }}}]}

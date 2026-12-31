@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: km-config}
+data: {APP_NAME: km-capstone, APP_MODE: learning}
+---
+apiVersion: v1
+kind: Secret
+metadata: {name: km-secret}
+type: Opaque
+stringData:
+  postgres-password: change-me-local-only
+  database-url: postgres://km:change-me-local-only@km-db:5432/km
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: km-nginx}
+data:
+  default.conf: |
+    server { listen 80; location / { proxy_pass http://km-api:8000; proxy_set_header Host $host; } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: km-nginx, labels: {app: km-nginx}}
+spec:
+  replicas: {{ .Values.nginx.replicas }}
+  selector: {matchLabels: {app: km-nginx}}
+  template:
+    metadata: {labels: {app: km-nginx}}
+    spec:
+      containers:
+        - name: nginx
+          image: "{{ .Values.nginx.image }}:{{ .Values.nginx.tag }}"
+          ports: [{containerPort: 80}]
+          readinessProbe: {httpGet: {path: /, port: 80}, initialDelaySeconds: 2, periodSeconds: 5}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 128Mi}}
+          volumeMounts: [{name: conf, mountPath: /etc/nginx/conf.d, readOnly: true}]
+      volumes: [{name: conf, configMap: {name: km-nginx}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: km-nginx}
+spec: {selector: {app: km-nginx}, ports: [{port: 80, targetPort: 80}]}
+{{- if .Values.ingress.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: km}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths: [{path: /, pathType: Prefix, backend: {service: {name: km-nginx, port: {number: 80}}}}]
+{{- end }}
+{{- if .Values.hpa.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: km-api}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: km-api}
+  minReplicas: {{ .Values.hpa.minReplicas }}
+  maxReplicas: {{ .Values.hpa.maxReplicas }}
+  metrics: [{type: Resource, resource: {name: cpu, target: {type: Utilization, averageUtilization: {{ .Values.hpa.cpuTarget }}}}}]
+{{- end }}
