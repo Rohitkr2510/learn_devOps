@@ -1,19 +1,19 @@
 # DevOps Interview Experiences Bank
 
-First batch: **110 questions**, **14 companies**, **12 modules**. Built 2026-12-31 from public sources; questions paraphrased, answers original. Do not claim production Kubernetes/Prometheus/Grafana/GitLab — Rohit pipelines deploy to EKS, cluster ops separate, now learning Kind/Helm.
+**118 questions**, **18 companies**, **12 modules**. Built 2026-12-31, updated 2027-01-01 from public sources; questions paraphrased, answers original. Do not claim production Kubernetes/Prometheus/Grafana/GitLab — Rohit pipelines deploy to EKS, cluster ops separate, now learning Kind/Helm.
 
 ## By module
 
-- [linux](by-module/linux.md) — 10
+- [linux](by-module/linux.md) — 12
 - [docker](by-module/docker.md) — 10
 - [kubernetes](by-module/kubernetes.md) — 12
-- [aws](by-module/aws.md) — 10
-- [jenkins-cicd](by-module/jenkins-cicd.md) — 10
-- [terraform](by-module/terraform.md) — 10
+- [aws](by-module/aws.md) — 12
+- [jenkins-cicd](by-module/jenkins-cicd.md) — 11
+- [terraform](by-module/terraform.md) — 11
 - [observability](by-module/observability.md) — 8
-- [networking](by-module/networking.md) — 8
+- [networking](by-module/networking.md) — 9
 - [git](by-module/git.md) — 6
-- [python-scripting](by-module/python-scripting.md) — 8
+- [python-scripting](by-module/python-scripting.md) — 9
 - [system-design-sre](by-module/system-design-sre.md) — 10
 - [hr-behavioral](by-module/hr-behavioral.md) — 8
 
@@ -33,7 +33,11 @@ First batch: **110 questions**, **14 companies**, **12 modules**. Built 2026-12-
 - [Flipkart](by-company/flipkart.md) — 5
 - [Swiggy](by-company/swiggy.md) — 2
 - [Apple](by-company/apple.md) — 1
+- [Oracle](by-company/oracle.md) — 2
+- [Zscaler](by-company/zscaler.md) — 2
+- [Walmart](by-company/walmart.md) — 3
+- [Adobe](by-company/adobe.md) — 1
 
 ## Daily update
 
-See [DAILY-UPDATE.md](DAILY-UPDATE.md). Sources accessed 2026-12-31; each question carries its source URL and verified/unverified flag.
+See [DAILY-UPDATE.md](DAILY-UPDATE.md). Sources accessed 2026-12-31 to 2027-01-01; each question carries its source URL and verified/unverified flag.
