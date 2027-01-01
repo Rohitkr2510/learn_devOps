@@ -16,7 +16,7 @@ Questions: 8 · Accessed: 2026-12-31 · Answers are original paraphrases in Rohi
 - **60–90s answer:** Exit error unset var pipe failure, safer scripts traps cleanup.
 - **Deep dive / follow-up:** Quoting arrays shellcheck.
 - **Rohit honest angle:** Automation scripts.
-- **Source:** <https://codementee.io/blog/linux-troubleshooting-interview-questions>
+- **Source:** <https://www.geeksforgeeks.org/devops/devops-interview-questions/>
 
 ## 3. Automate AWS cleanup boto3 safely?
 

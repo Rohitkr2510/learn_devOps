@@ -8,7 +8,7 @@ Questions: 8 · Accessed: 2026-12-31 · Answers are original paraphrases in Rohi
 - **60–90s answer:** Refused = host reached, no listener/firewall reject. Timeout = packets dropped, SG/route/firewall.
 - **Deep dive / follow-up:** ss -ltnp, curl localhost, dig, nc, traceroute layer by layer.
 - **Rohit honest angle:** Strong networking basics to learn deeper.
-- **Source:** <https://codementee.io/blog/linux-troubleshooting-interview-questions>
+- **Source:** <https://www.geeksforgeeks.org/devops/devops-interview-questions/>
 
 ## 2. Image cleanup / disk full on agent?
 
