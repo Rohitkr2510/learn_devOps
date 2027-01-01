@@ -65,3 +65,11 @@ Questions: 8 · Accessed: 2026-12-31 · Answers are original paraphrases in Rohi
 - **Deep dive / follow-up:** nc dig ss, RDS SG source.
 - **Rohit honest angle:** Layer method.
 - **Source:** <https://sottena.com/interview-questions/devops/>
+
+## 9. Network segmentation for a hybrid-cloud estate?
+
+- **Company:** Zscaler · **Round:** Technical panel (reported pattern) · **Module:** networking · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** Segment by trust and function, not one flat network: separate accounts/VPCs per environment, public/private/data subnets, security groups referencing groups not broad CIDRs, private endpoints for AWS services, controlled egress through NAT/firewall, VPN/Direct Connect with route and DNS control for on-prem, and default-deny between segments with only named flows allowed.
+- **Deep dive / follow-up:** Microsegmentation, NetworkPolicy in Kubernetes (learning), flow logs to prove what actually talks.
+- **Rohit honest angle:** VPC/subnet/NAT work in AWS is defensible; hybrid network design at enterprise scale is theory, say so.
+- **Source:** <https://knok.work/blog/zscaler-devops-engineer-interview.html>

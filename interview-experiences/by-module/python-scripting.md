@@ -65,3 +65,11 @@ Questions: 8 · Accessed: 2026-12-31 · Answers are original paraphrases in Rohi
 - **Deep dive / follow-up:** 10GB file.
 - **Rohit honest angle:** Coding round prep.
 - **Source:** <https://www.glassdoor.com/Interview/Amazon-Devops-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,22.htm>
+
+## 9. Database backup script — how do you prove the backup works?
+
+- **Company:** Oracle · **Round:** Technical (scenario guide) · **Module:** python-scripting · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** Timestamped dump to a .partial file with set -Eeuo pipefail, check exit status, require non-empty, sha256 checksum, rename only on success, log result, copy off-host encrypted, apply retention. The real proof is a periodic restore into a test database, because a file can exist and still be corrupt. Credentials come from a secret store, never hardcoded.
+- **Deep dive / follow-up:** pg_dump custom format and pg_restore --list, RPO/RTO, backup failure alerting.
+- **Rohit honest angle:** Scripting and automation are strengths; claim restore testing as practice, not a production DBA role.
+- **Source:** <https://medium.com/@arvindverma021/oracle-devops-cloud-engineer-interview-questions-and-answers-17-real-world-scenarios-for-4-8-4a3092ceebb1>
