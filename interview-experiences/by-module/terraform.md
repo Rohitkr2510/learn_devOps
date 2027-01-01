@@ -81,3 +81,11 @@ Questions: 10 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **Deep dive / follow-up:** Immutable infra Packer.
 - **Rohit honest angle:** AWS context.
 - **Source:** <https://medium.com/@arvindverma021/capgemini-devops-engineer-interview-experience-29-practical-questions-with-production-based-529d7f0a5749>
+
+## 11. Reuse an existing VPC in Terraform without hardcoding IDs?
+
+- **Company:** Walmart · **Round:** Technical round 3 (candidate post) · **Module:** terraform · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** Look it up with a data source filtered by tag or name, pass its ID into the module, and read subnets with a data source filtered by VPC and tier tag. Variables carry environment differences, remote state stays locked, and plan output is reviewed so a wrong lookup shows before apply. Import is for bringing a resource under management, not for referencing one another team owns.
+- **Deep dive / follow-up:** Data source vs remote state outputs, tag governance, for_each over subnet maps.
+- **Rohit honest angle:** Terraform plan dry-runs and multi-environment work are real; give his 2 hours to 5 minutes example only if asked for impact.
+- **Source:** <https://www.linkedin.com/posts/praveen-singampalli_my-walmart-interview-experience-for-senior-activity-7370647281919987712-xYgl>

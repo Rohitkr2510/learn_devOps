@@ -16,7 +16,7 @@ Questions: 10 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **60–90s answer:** df -h, du by directory, find large logs, check deleted-but-open files with lsof, clean safely, add rotation/alert.
 - **Deep dive / follow-up:** Never blind rm; truncate/rotate, expand volume, retention policy.
 - **Rohit honest angle:** Docker image cleanup angle from pipelines.
-- **Source:** <https://codementee.io/blog/linux-troubleshooting-interview-questions>
+- **Source:** <https://www.geeksforgeeks.org/devops/devops-interview-questions/>
 
 ## 3. Connection refused vs timed out?
 
@@ -24,7 +24,7 @@ Questions: 10 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **60–90s answer:** Refused = host reached, no listener/firewall reject. Timeout = packets dropped, SG/route/firewall.
 - **Deep dive / follow-up:** ss -ltnp, curl localhost, dig, nc, traceroute layer by layer.
 - **Rohit honest angle:** Strong networking basics to learn deeper.
-- **Source:** <https://codementee.io/blog/linux-troubleshooting-interview-questions>
+- **Source:** <https://www.geeksforgeeks.org/devops/devops-interview-questions/>
 
 ## 4. Service will not start, steps?
 
@@ -32,7 +32,7 @@ Questions: 10 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **60–90s answer:** systemctl status, journalctl, config test, port conflict, env/permissions.
 - **Deep dive / follow-up:** Reload vs restart, unit file, dependencies.
 - **Rohit honest angle:** Jenkins agent/service experience.
-- **Source:** <https://codementee.io/blog/linux-troubleshooting-interview-questions>
+- **Source:** <https://www.geeksforgeeks.org/devops/devops-interview-questions/>
 
 ## 5. chmod 755 and chown meaning?
 
@@ -81,3 +81,19 @@ Questions: 10 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **Deep dive / follow-up:** Fork/exec, container PID1 reaping.
 - **Rohit honest angle:** Docker PID1 angle.
 - **Source:** <https://www.hirist.com/blog/top-50-sre-interview-questions-and-answers/>
+
+## 11. Linux host swapping heavily — how do you investigate?
+
+- **Company:** Oracle · **Round:** Technical (scenario guide, 4-8 years band) · **Module:** linux · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** I would not restart first. I check free -h and swapon for actual swap use, vmstat si/so for active swapping rather than old pages sitting in swap, then top/ps sorted by memory to find the process, and dmesg/journal for OOM kills. Then I correlate with recent deploys or load: is it a leak, a bigger workload, or wrong limits? Fix the cause — limit, scale, or code fix — and watch si/so return to near zero.
+- **Deep dive / follow-up:** Available vs free memory, cgroup memory limits for containers, vm.swappiness, major page faults.
+- **Rohit honest angle:** Linux troubleshooting from release/agent hosts is real; deep kernel tuning is learning, say so.
+- **Source:** <https://medium.com/@arvindverma021/oracle-devops-cloud-engineer-interview-questions-and-answers-17-real-world-scenarios-for-4-8-4a3092ceebb1>
+
+## 12. What actually happens when you run a command in a terminal?
+
+- **Company:** Adobe · **Round:** Technical (Noida SRE, 2021 report) · **Module:** linux · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** The shell parses the line, expands variables and globs, checks aliases, functions and builtins, then searches PATH directories in order for an executable. It forks a child, sets up redirections and pipes, execs the program, and the parent waits and reports the exit code. PATH can be set per user in ~/.bashrc or ~/.profile, or for all users in /etc/profile or /etc/environment depending on shell and login type.
+- **Deep dive / follow-up:** Exec vs fork, exit codes in pipelines and pipefail, hash caching of command paths.
+- **Rohit honest angle:** Daily Linux shell work; explain plainly, this is a fundamentals-depth question.
+- **Source:** <https://www.jointaro.com/interviews/companies/adobe/experiences/site-reliability-engineer-noida-august-1-2021-no-offer-positive-e170c548/>

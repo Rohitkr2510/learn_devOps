@@ -8,7 +8,7 @@ Questions: 27 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **60–90s answer:** df -h, du by directory, find large logs, check deleted-but-open files with lsof, clean safely, add rotation/alert.
 - **Deep dive / follow-up:** Never blind rm; truncate/rotate, expand volume, retention policy.
 - **Rohit honest angle:** Docker image cleanup angle from pipelines.
-- **Source:** <https://codementee.io/blog/linux-troubleshooting-interview-questions>
+- **Source:** <https://www.geeksforgeeks.org/devops/devops-interview-questions/>
 
 ## 2. Service will not start, steps?
 
@@ -16,7 +16,7 @@ Questions: 27 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **60–90s answer:** systemctl status, journalctl, config test, port conflict, env/permissions.
 - **Deep dive / follow-up:** Reload vs restart, unit file, dependencies.
 - **Rohit honest angle:** Jenkins agent/service experience.
-- **Source:** <https://codementee.io/blog/linux-troubleshooting-interview-questions>
+- **Source:** <https://www.geeksforgeeks.org/devops/devops-interview-questions/>
 
 ## 3. kill vs kill -9?
 
@@ -176,7 +176,7 @@ Questions: 27 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **60–90s answer:** Exit error unset var pipe failure, safer scripts traps cleanup.
 - **Deep dive / follow-up:** Quoting arrays shellcheck.
 - **Rohit honest angle:** Automation scripts.
-- **Source:** <https://codementee.io/blog/linux-troubleshooting-interview-questions>
+- **Source:** <https://www.geeksforgeeks.org/devops/devops-interview-questions/>
 
 ## 23. FastAPI health endpoint and async?
 
