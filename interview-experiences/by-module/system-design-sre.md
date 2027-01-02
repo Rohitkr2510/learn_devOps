@@ -81,3 +81,27 @@ Questions: 10 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **Deep dive / follow-up:** Feature flags.
 - **Rohit honest angle:** Template governance parallel.
 - **Source:** <https://www.hirist.com/blog/top-50-sre-interview-questions-and-answers/>
+
+## 11. How do you keep DevOps consistent across cloud and on-premises?
+
+- **Company:** Cisco · **Round:** Technical (reported pattern) · **Module:** system-design-sre · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** I keep one delivery contract and let the target differ underneath: the same versioned artefact, the same quality and security gates, and environment differences only in declared configuration. Infrastructure is described as code where possible, secrets come from a vault rather than files, and every deploy emits the same version, health and audit signals so support looks identical. Where on-premises cannot match cloud, for example scaling or managed services, I name the gap explicitly and design a fallback instead of pretending both are the same.
+- **Deep dive / follow-up:** Network reachability, artefact mirroring for restricted sites, drift checks, and who patches the underlying hosts.
+- **Rohit honest angle:** His pipelines deploy across AWS services and to EKS; true on-premises fleet operations are not his production claim, so frame this as design plus release discipline.
+- **Source:** <https://knok.work/blog/cisco-devops-engineer-interview.html>
+
+## 12. What does chaos engineering prove, and how do you run it safely?
+
+- **Company:** Netflix · **Round:** Reliability (reported pattern) · **Module:** system-design-sre · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** It proves whether the resilience we designed actually works, rather than assuming backups, retries and failover behave under stress. I start with a hypothesis and a steady-state measure such as success rate or latency, inject one controlled failure in a limited blast radius, watch the user-facing signals, and stop automatically if guardrails break. The output is a fix list with owners, not a dramatic outage. I would begin in staging or with a tiny production slice, never by randomly breaking production.
+- **Deep dive / follow-up:** Game days, dependency failure versus instance failure, error-budget gating, and proving rollback before the experiment.
+- **Rohit honest angle:** DR exercises to both regions and incident releases are adjacent real experience; formal chaos tooling is not a production claim for him.
+- **Source:** <https://medium.com/@arvindverma021/netflix-sre-interview-questions-and-answers-18-production-scenarios-every-reliability-engineer-62c354db3819>
+
+## 13. Where does the bulkhead pattern help in microservices?
+
+- **Company:** Netflix · **Round:** Reliability (reported pattern) · **Module:** system-design-sre · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** It isolates resources so one slow dependency cannot consume everything. If a single downstream starts timing out, separate connection pools, concurrency limits and queues per dependency mean that path saturates on its own while unrelated traffic keeps flowing. I pair it with short timeouts, limited retries with backoff, and a circuit breaker, because isolation alone still lets a queue grow forever. The trade-off is more pools to size and monitor, so I would apply it first on critical and historically flaky paths.
+- **Deep dive / follow-up:** Thread-pool versus semaphore isolation, queue sizing, load shedding, and measuring saturation per dependency.
+- **Rohit honest angle:** Design knowledge grounded in his microservices release work; he has not owned bulkhead tuning in production, so present it as reasoning, not a war story.
+- **Source:** <https://medium.com/@arvindverma021/netflix-sre-interview-questions-and-answers-18-production-scenarios-every-reliability-engineer-62c354db3819>

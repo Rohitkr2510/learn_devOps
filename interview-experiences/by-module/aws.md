@@ -97,3 +97,11 @@ Questions: 10 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **Deep dive / follow-up:** Endpoint policies, PrivateLink, AMI pipeline with Jenkins.
 - **Rohit honest angle:** AMI/pipeline thinking fits his Jenkins strength; SSM depth is learning.
 - **Source:** <https://www.linkedin.com/posts/praveen-singampalli_my-walmart-interview-experience-for-senior-activity-7370647281919987712-xYgl>
+
+## 13. How do you design a service to survive losing one Availability Zone?
+
+- **Company:** Netflix · **Round:** Reliability (reported pattern) · **Module:** aws · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** Replicas must already run in more than one zone, with the load balancer sending traffic only to healthy targets and enough spare capacity in the surviving zones to absorb the shift. Data is the harder half: the database needs a Multi-AZ or replicated setup with a tested failover, and anything stored on a single instance disk is treated as disposable. Then I test it by draining a zone in a controlled exercise, because untested failover usually fails on capacity, DNS caching or a forgotten single-zone dependency.
+- **Deep dive / follow-up:** Topology spread and anti-affinity, PodDisruptionBudgets, stateful workloads, and cost of idle headroom.
+- **Rohit honest angle:** AWS deployment and DR work are real; his pipelines deploy to EKS while cluster operations sit with a separate team, so keep Kubernetes mechanics as learning.
+- **Source:** <https://medium.com/@arvindverma021/netflix-sre-interview-questions-and-answers-18-production-scenarios-every-reliability-engineer-62c354db3819>
