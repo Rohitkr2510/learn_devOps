@@ -65,3 +65,11 @@ Questions: 8 · Accessed: 2026-12-31 · Answers are original paraphrases in Rohi
 - **Deep dive / follow-up:** Producer ack, DLQ.
 - **Rohit honest angle:** Kinesis deploy only honest.
 - **Source:** <https://platformsignals.dev/articles/the-sre-interview-gauntlet-slis-prometheus-kubernetes-and-system-design/>
+
+## 9. How would you observe both applications and a fleet of network devices?
+
+- **Company:** Cisco · **Round:** Technical (reported pattern) · **Module:** observability · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** I would use one incident view but two signal families. Applications give request rate, errors, latency and saturation with trace and log correlation. Devices give interface errors, packet loss, CPU, memory and reachability, collected by polling or streaming telemetry with the device and site as labels. Both feed the same alert routing and runbooks, and dashboards join them by service and location so an application error spike can be checked against the network path underneath it. Alerts stay on user impact, not on every noisy device counter.
+- **Deep dive / follow-up:** Cardinality control, clock synchronisation, telemetry sampling, and separating a device fault from an application fault.
+- **Rohit honest angle:** CloudWatch and release verification are real; Prometheus/Grafana and network-device telemetry are learning, not production, and he should say so.
+- **Source:** <https://knok.work/blog/cisco-devops-engineer-interview.html>

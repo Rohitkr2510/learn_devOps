@@ -81,3 +81,11 @@ Questions: 10 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **Deep dive / follow-up:** Isolation/security tradeoff.
 - **Rohit honest angle:** AWS ECS/EKS context.
 - **Source:** <https://www.glassdoor.com/Interview/Amazon-Devops-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,22.htm>
+
+## 11. How do you stop a vulnerable container image reaching production?
+
+- **Company:** Cisco · **Round:** Technical (reported pattern) · **Module:** docker · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** The gate sits before promotion, not after deployment. Images are built from pinned, minimal base images, scanned in the pipeline for known vulnerabilities and secrets, and the scan result is tied to the immutable digest. Critical findings fail the build or need a recorded, time-bound exception with an owner. Only the approved digest is promoted between environments, the registry restricts who can push, and rescanning continues after release because a clean image today can gain a disclosed vulnerability tomorrow.
+- **Deep dive / follow-up:** SBOM, image signing, base-image refresh cadence, and false-positive handling without weakening the gate.
+- **Rohit honest angle:** Docker builds, ECR flow and pipeline scanning gates are his real work; signing and SBOM are design knowledge to label as such.
+- **Source:** <https://knok.work/blog/cisco-devops-engineer-interview.html>

@@ -89,3 +89,11 @@ Questions: 10 · Accessed: 2026-12-31 · Answers are original paraphrases in Roh
 - **Deep dive / follow-up:** Admission checks verifying signatures, secret rotation, break-glass access with expiry.
 - **Rohit honest angle:** Jenkins templates, Checkmarx-style gates and ECR flow are real; image signing/OIDC are design knowledge, label them as such.
 - **Source:** <https://knok.work/blog/zscaler-devops-engineer-interview.html>
+
+## 12. How do you get productive fast on an unfamiliar proprietary pipeline?
+
+- **Company:** Cisco · **Round:** Technical (reported pattern) · **Module:** jenkins-cicd · **Verified source:** no — unverified/aggregated
+- **60–90s answer:** I first map the pipeline to stages I already know: source trigger, build, test, scan, artefact, deploy, verify and notify. Then I read one successful and one failed run end to end, note where credentials, agents and approvals live, and make a small safe change through the normal review path. I document the differences from Jenkins instead of forcing Jenkins habits onto it, and ask who owns the shared templates. That is how I would learn any internal tool: understand the contract, prove one small change, then automate.
+- **Deep dive / follow-up:** Shared-library ownership, versioning of pipeline code, escape hatches when the platform team is the bottleneck.
+- **Rohit honest angle:** Real base: 60 Jenkins templates and hundreds of shared-library functions at TCS; proprietary-tool adaptation is the transferable part, do not invent Cisco tooling experience.
+- **Source:** <https://knok.work/blog/cisco-devops-engineer-interview.html>
